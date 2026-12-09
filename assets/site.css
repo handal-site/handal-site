@@ -19,7 +19,7 @@
 #handal .hero-copy .sub { font-family:'Cormorant Garamond',serif; font-size:clamp(15px,1.3vw,19px); margin-top:26px; letter-spacing:.06em; }
 #handal .hero-copy .sub i { font-style:italic; }
 #handal .hero-copy .ko { font-family:'Noto Serif KR',serif; font-size:clamp(17px,1.6vw,23px); line-height:1.6; margin-top:6px; letter-spacing:.08em; }
-#handal .hero-bottom { position:absolute; z-index:2; left:4vw; right:4vw; bottom:34px; display:flex; justify-content:space-between; align-items:center; }
+#handal .hero-bottom { position:absolute; z-index:2; left:4vw; right:calc(4vw + 120px); bottom:34px; display:flex; justify-content:space-between; align-items:center; }
 #handal .scroll { font-family:'Cormorant Garamond',serif; font-size:15px; letter-spacing:.2em; display:flex; align-items:center; gap:12px; }
 #handal .scroll i { display:block; width:1px; height:44px; background:currentColor; transform-origin:top; animation:hd-drip 2.2s var(--ease) infinite; }
 @keyframes hd-drip { 0% { transform:scaleY(0); } 50% { transform:scaleY(1); transform-origin:top; } 51% { transform-origin:bottom; } 100% { transform:scaleY(0); transform-origin:bottom; } }
@@ -159,7 +159,7 @@
 #handal .stagger > * { opacity:0; transform:translateY(30px); transition:opacity 1s ease, transform 1.1s var(--ease); transition-delay:calc(var(--i) * .15s); }
 #handal .stagger.on > * { opacity:1; transform:none; }
 @media (max-width:760px) {
-  #handal .hero-bottom { flex-direction:column; gap:16px; }
+  #handal .hero-bottom { flex-direction:column; gap:16px; right:4vw; bottom:96px; }
   #handal .now { grid-template-columns:1fr; gap:56px; }
   #handal .steps { grid-template-columns:1fr 1fr; row-gap:30px; }
   #handal .steps div:nth-child(3) { padding-left:0; border-left:0; }

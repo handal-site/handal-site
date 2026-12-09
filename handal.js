@@ -34,7 +34,7 @@
     document.head.appendChild(el);
   });
   let shared;
-  const CSS = BASE + 'assets/site.css?v=10';
+  const CSS = BASE + 'assets/site.css?v=11';
   const loadShared = () => shared ||= Promise.all([
     add('link', { rel: 'stylesheet', href: CSS }),
     add('link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Noto+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@400;600;700&display=swap' }),
@@ -86,11 +86,9 @@ async function start(root) {
     </div>`;
   root.prepend(head);
   head.querySelector('.hd-menu').addEventListener('click', () => head.classList.toggle('open'));
-  // 첫 화면을 지나면 메뉴에 검은 바탕을 깔아 글씨가 잘 보이게
-  const solid = () => {
-    const hero = root.querySelector('.hero, .page-hero');
-    head.classList.toggle('solid', !hero || hero.getBoundingClientRect().bottom < 130);
-  };
+  // 조금만 내려도 메뉴를 밝은 바탕·검정 글씨로 바꿔 아래 칸과 뚜렷하게 나눔
+  const hasHero = !!root.querySelector('.hero, .page-hero');
+  const solid = () => head.classList.toggle('solid', !hasHero || scrollY > 10);
   solid(); addEventListener('scroll', solid, { passive: true });
 
   // ── 움직임 효과 ──
