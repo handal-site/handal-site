@@ -64,7 +64,7 @@
 #handal .kit .copy .over-i { color:var(--cream); opacity:.85; }
 #handal .kit .copy h2 { font-family:'Noto Serif KR',serif; font-weight:700; font-size:clamp(28px,3.2vw,42px); line-height:1.45; margin:10px 0 24px; }
 #handal .kit .copy p { font-family:'Noto Serif KR',serif; font-size:17px; line-height:1.9; opacity:.9; }
-#handal .vertical { position:absolute; z-index:2; left:4vw; top:50%; transform:translateY(-50%); writing-mode:vertical-rl; font-family:'Cormorant Garamond',serif; font-size:clamp(40px,5vw,72px); letter-spacing:.15em; color:var(--cream); opacity:.9; }
+#handal .vertical { position:absolute; z-index:2; white-space:nowrap; left:4vw; top:50%; transform:translateY(-50%); writing-mode:vertical-rl; font-family:'Cormorant Garamond',serif; font-size:clamp(40px,5vw,72px); letter-spacing:.15em; color:var(--cream); opacity:.9; }
 /* 책 소개 */
 #handal .now { display:grid; grid-template-columns:minmax(240px,420px) 1fr; gap:90px; align-items:center; }
 #handal .cover-box { box-shadow:0 30px 60px rgba(43,39,35,.28); }
@@ -177,3 +177,29 @@
   #handal .rise .ln > span, #handal .blur, #handal .wipe, #handal .wipe img, #handal .draw, #handal .draw-before::before, #handal .up, #handal .stagger > * { transition:none; transform:none; opacity:1; filter:none; clip-path:none; }
   #handal .scroll i { animation:none; }
 }
+
+/* ── 색: 검정·노랑·빨강 (2026-12-10 확정). 위의 종이색 값을 덮어씁니다 ── */
+#handal { --paper:#121212; --ink:#F2EEE6; --brown:#F2C230; --line:#2C2C2C; --red:#D7262E; --cream:#F2EEE6; --mute:#9B978F; --yellow:#F2C230; --black:#121212; }
+#handal .hero, #handal .page-hero { background:#000; }
+#handal .hero .bg::after, #handal .page-hero .bg::after { background:linear-gradient(rgba(0,0,0,.7), rgba(0,0,0,.5) 45%, rgba(0,0,0,.88)); }
+#handal .hero-copy .over, #handal .page-hero .over { color:var(--yellow); }
+#handal .kit .frame::after { background:linear-gradient(90deg, rgba(0,0,0,.88), rgba(0,0,0,.4) 55%, rgba(0,0,0,0)); }
+#handal .kit .copy .over-i, #handal .vertical { color:var(--yellow); opacity:1; }
+#handal .big-steps p, #handal .trio p, #handal details p { color:#BDB8AF; }
+#handal .cover-box { box-shadow:0 30px 60px rgba(0,0,0,.6); }
+#handal .tag { color:var(--red); }
+/* 버튼: 노랑 바탕 검정 글씨 */
+#handal .pill.dark { background:var(--yellow); color:var(--black); border-color:var(--yellow); }
+#handal .pill.dark:hover { background:var(--red); border-color:var(--red); color:#fff; }
+#handal .hero .pill:hover, #handal .pill.line:hover { background:var(--yellow); color:var(--black); border-color:var(--yellow); }
+/* 리워드 칸: 노랑 바탕 (폴리스 라인 느낌) */
+#handal .tint { background:var(--yellow); color:var(--black); }
+#handal .tint .tag { color:var(--black); }
+#handal .tint .over-i { color:var(--red); }
+#handal .tint .ship { color:#4a3f10; }
+#handal .tint .ship b { color:var(--black); }
+#handal .tint .card { background:var(--black); color:var(--ink); border-color:var(--black); }
+#handal .tint .card.rec { border:2px solid var(--red); }
+#handal .tint .pill.dark { background:var(--black); color:var(--yellow); border-color:var(--black); }
+#handal .tint .pill.dark:hover { background:var(--red); color:#fff; border-color:var(--red); }
+#handal .warn { border-color:var(--red); }

@@ -26,7 +26,7 @@
   let shared;
   const loadShared = () => shared ||= Promise.all([
     add('link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Noto+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@400;600;700&display=swap' }),
-    add('link', { rel: 'stylesheet', href: BASE + 'assets/site.css?v=4' }),
+    add('link', { rel: 'stylesheet', href: BASE + 'assets/site.css?v=6' }),
     add('script', { src: BASE + 'assets/books.js?v=' + Date.now() }), // 매달 바뀌니 늘 새로 받음
   ]);
   find();
