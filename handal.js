@@ -34,7 +34,7 @@
     document.head.appendChild(el);
   });
   let shared;
-  const CSS = BASE + 'assets/site.css?v=8';
+  const CSS = BASE + 'assets/site.css?v=9';
   const loadShared = () => shared ||= Promise.all([
     add('link', { rel: 'stylesheet', href: CSS }),
     add('link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Noto+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@400;600;700&display=swap' }),
@@ -73,6 +73,25 @@ async function start(root) {
   root.querySelectorAll('img[src], source[src]').forEach(el => el.setAttribute('src', abs(el.getAttribute('src'))));
   root.querySelectorAll('a[href^="@"]').forEach(a => a.href = link(a.getAttribute('href').slice(1)));
   root.querySelectorAll('video').forEach(v => { v.querySelector('source').addEventListener('error', () => v.remove()); v.load(); });
+
+  // 머리 메뉴 (코르디아식): 가운데 작은 로고, 메뉴는 양쪽, 아래 가는 선. 영상 위에 투명하게 얹힘
+  const a = (name, label) => `<a href="${link(name)}"${name === page ? ' class="here"' : ''}>${label}</a>`;
+  const head = document.createElement('header');
+  head.className = 'hd-head';
+  head.innerHTML = `<div class="hd-bar">
+      <nav class="hd-l">${a('home', '홈')}${a('book', '이달의 책')}${a('how', '읽는 법')}</nav>
+      <a class="hd-logo" href="${link('home')}"><b>한달</b><small>HANDAL · ONE CASE A MONTH</small></a>
+      <nav class="hd-r">${a('answer', '정답')}${a('contact', '문의')}<a class="hd-fund" href="${(window.BOOKS || [])[0]?.link || '#'}" target="_blank" rel="noopener">후원하기</a></nav>
+      <button class="hd-menu" aria-label="메뉴 열기"><i></i><i></i></button>
+    </div>`;
+  root.prepend(head);
+  head.querySelector('.hd-menu').addEventListener('click', () => head.classList.toggle('open'));
+  // 첫 화면을 지나면 메뉴에 검은 바탕을 깔아 글씨가 잘 보이게
+  const solid = () => {
+    const hero = root.querySelector('.hero, .page-hero');
+    head.classList.toggle('solid', !hero || hero.getBoundingClientRect().bottom < 90);
+  };
+  solid(); addEventListener('scroll', solid, { passive: true });
 
   // ── 움직임 효과 ──
   // 줄마다 올라오게 <br> 기준으로 나눔
