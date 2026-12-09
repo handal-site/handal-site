@@ -13,9 +13,19 @@
 
   // 아임웹이 위젯을 화면에 그릴 때까지 기다렸다가 시작.
   // PC 위젯과 모바일 위젯이 한 페이지에 함께 있어도 각각 채웁니다.
-  const find = () => document.querySelectorAll('#handal:not([data-ready])').forEach(root => {
-    root.dataset.ready = '1'; start(root);
-  });
+  // 아임웹 PC 위젯은 격리된 상자(shadow root) 안에 그려져서, 그 안까지 찾아봅니다.
+  const watched = new WeakSet();
+  const scan = node => {
+    node.querySelectorAll('#handal:not([data-ready])').forEach(root => { root.dataset.ready = '1'; start(root); });
+    node.querySelectorAll('*').forEach(el => {
+      const sr = el.shadowRoot;
+      if (!sr) return;
+      if (!watched.has(sr)) { watched.add(sr); new MutationObserver(find).observe(sr, { childList: true, subtree: true }); }
+      scan(sr);
+    });
+  };
+  let queued = false;
+  const find = () => { if (!queued) { queued = true; setTimeout(() => { queued = false; scan(document); }, 50); } };
 
   // 글꼴·모양·책 정보는 한 번만 받음
   const add = (tag, attrs) => new Promise(ok => {
@@ -24,12 +34,13 @@
     document.head.appendChild(el);
   });
   let shared;
+  const CSS = BASE + 'assets/site.css?v=7';
   const loadShared = () => shared ||= Promise.all([
+    add('link', { rel: 'stylesheet', href: CSS }),
     add('link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Noto+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@400;600;700&display=swap' }),
-    add('link', { rel: 'stylesheet', href: BASE + 'assets/site.css?v=6' }),
     add('script', { src: BASE + 'assets/books.js?v=' + Date.now() }), // 매달 바뀌니 늘 새로 받음
   ]);
-  find();
+  scan(document);
   new MutationObserver(find).observe(document.documentElement, { childList: true, subtree: true });
 
 async function start(root) {
@@ -39,7 +50,13 @@ async function start(root) {
   const link = name => local ? (name === 'home' ? 'index' : name) + '.html' : LINKS[name];
   const abs = u => /^(https?:|data:|\/|#|mailto:|tel:)/.test(u) ? u : BASE + u;
 
-  await loadShared();
+  // 격리된 상자 안이면 모양(CSS)도 그 상자 안에 넣어야 들음
+  const box = root.getRootNode();
+  const boxCss = box instanceof ShadowRoot && !box.querySelector('link[data-handal]') && new Promise(ok => {
+    const l = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: CSS, onload: ok, onerror: ok });
+    l.dataset.handal = '1'; box.prepend(l);
+  });
+  await Promise.all([loadShared(), boxCss]);
   const html = await fetch(BASE + 'pages/' + page + '.html?v=' + Date.now()).then(r => r.text());
 
   // 사진·영상 주소를 깃허브 주소로 바꿔 넣고, 페이지 안의 글 채우기 코드를 실행
