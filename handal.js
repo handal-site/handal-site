@@ -121,11 +121,13 @@ async function start(root, outer) {
   // 깊이감(사진이 조금 느리게 움직임). '동작 줄이기' 설정에서는 끔
   // 아임웹 칸 폭을 넘어 화면 양옆 끝까지 채움 (아임웹 레이아웃이 늦게 자리 잡아도 계속 맞춤)
   const bleed = () => {
-    const w = document.documentElement.clientWidth;
+    // 아임웹은 창 폭에 따라 화면 전체를 줄이거나 키움(body zoom). 그만큼 나눠서 계산
+    const z = outer.currentCSSZoom || 1;
+    const w = document.documentElement.clientWidth / z;
     Object.assign(outer.style, { display: 'block', maxWidth: 'none', marginLeft: '0px', width: w + 'px' });
-    outer.style.marginLeft = -outer.getBoundingClientRect().left + 'px';
+    outer.style.marginLeft = -outer.getBoundingClientRect().left / z + 'px';
     // 첫 화면은 아임웹 메뉴 높이만큼 줄여서 한 화면에 딱 맞게
-    root.style.setProperty('--top', Math.max(0, outer.getBoundingClientRect().top + scrollY) + 'px');
+    root.style.setProperty('--top', Math.max(0, outer.getBoundingClientRect().top + scrollY) / z + 'px');
   };
   bleed(); addEventListener('resize', bleed); outer.parentElement && new ResizeObserver(bleed).observe(outer.parentElement);
 
