@@ -34,7 +34,7 @@
     document.head.appendChild(el);
   });
   let shared;
-  const CSS = BASE + 'assets/site.css?v=11';
+  const CSS = BASE + 'assets/site.css?v=12';
   const loadShared = () => shared ||= Promise.all([
     add('link', { rel: 'stylesheet', href: CSS }),
     add('link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Noto+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@400;600;700&display=swap' }),
@@ -74,14 +74,14 @@ async function start(root) {
   root.querySelectorAll('a[href^="@"]').forEach(a => a.href = link(a.getAttribute('href').slice(1)));
   root.querySelectorAll('video').forEach(v => { v.querySelector('source').addEventListener('error', () => v.remove()); v.load(); });
 
-  // 머리 메뉴 (코르디아식): 가운데 작은 로고, 메뉴는 양쪽, 아래 가는 선. 영상 위에 투명하게 얹힘
+  // 머리 메뉴 (코르디아식): 가운데 로고(누르면 홈), 메뉴는 양쪽에 둘씩, 아래 선. 영상 위에 투명하게 얹힘
   const a = (name, label) => `<a href="${link(name)}"${name === page ? ' class="here"' : ''}>${label}</a>`;
   const head = document.createElement('header');
   head.className = 'hd-head';
   head.innerHTML = `<div class="hd-bar">
-      <nav class="hd-l">${a('home', '홈')}${a('book', '이달의 책')}${a('how', '읽는 법')}</nav>
+      <nav class="hd-l">${a('book', '이달의 책')}${a('how', '읽는 법')}</nav>
       <a class="hd-logo" href="${link('home')}"><b>한달</b><small>HANDAL · ONE CASE A MONTH</small></a>
-      <nav class="hd-r">${a('answer', '정답')}${a('contact', '문의')}<a class="hd-fund" href="${(window.BOOKS || [])[0]?.link || '#'}" target="_blank" rel="noopener">후원하기</a></nav>
+      <nav class="hd-r">${a('answer', '정답')}${a('contact', '문의')}</nav>
       <button class="hd-menu" aria-label="메뉴 열기"><i></i><i></i></button>
     </div>`;
   root.prepend(head);
