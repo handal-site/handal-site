@@ -7,13 +7,28 @@
 (() => {
   // 아임웹 메뉴 주소. 아임웹에서 메뉴 주소를 다르게 정했으면 여기만 고칩니다.
   const LINKS = { home: '/', book: '/book', how: '/how', answer: '/answer', contact: '/contact' };
+  if (window.__handalOn) return; // 두 번 불려도 한 번만 동작
+  window.__handalOn = true;
   const BASE = document.currentScript.src.replace(/[^/]*$/, '');
 
-  // HEAD에서 먼저 불리므로, 아임웹이 위젯을 화면에 그릴 때까지 기다렸다가 시작
-  const find = () => {
-    const root = document.getElementById('handal');
-    if (root && !root.dataset.ready) { root.dataset.ready = '1'; start(root); }
-  };
+  // 아임웹이 위젯을 화면에 그릴 때까지 기다렸다가 시작.
+  // PC 위젯과 모바일 위젯이 한 페이지에 함께 있어도 각각 채웁니다.
+  const find = () => document.querySelectorAll('#handal:not([data-ready])').forEach(root => {
+    root.dataset.ready = '1'; start(root);
+  });
+
+  // 글꼴·모양·책 정보는 한 번만 받음
+  const add = (tag, attrs) => new Promise(ok => {
+    const el = Object.assign(document.createElement(tag), attrs);
+    el.onload = ok; el.onerror = ok;
+    document.head.appendChild(el);
+  });
+  let shared;
+  const loadShared = () => shared ||= Promise.all([
+    add('link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Noto+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@400;600;700&display=swap' }),
+    add('link', { rel: 'stylesheet', href: BASE + 'assets/site.css?v=4' }),
+    add('script', { src: BASE + 'assets/books.js?v=' + Date.now() }), // 매달 바뀌니 늘 새로 받음
+  ]);
   find();
   new MutationObserver(find).observe(document.documentElement, { childList: true, subtree: true });
 
@@ -24,23 +39,18 @@ async function start(root) {
   const link = name => local ? (name === 'home' ? 'index' : name) + '.html' : LINKS[name];
   const abs = u => /^(https?:|data:|\/|#|mailto:|tel:)/.test(u) ? u : BASE + u;
 
-  const add = (tag, attrs) => new Promise(ok => {
-    const el = Object.assign(document.createElement(tag), attrs);
-    el.onload = ok; el.onerror = ok;
-    document.head.appendChild(el);
-  });
-  document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Noto+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@400;600;700&display=swap' }));
-  await Promise.all([
-    add('link', { rel: 'stylesheet', href: BASE + 'assets/site.css?v=3' }),
-    add('script', { src: BASE + 'assets/books.js?v=' + Date.now() }), // 매달 바뀌니 늘 새로 받음
-  ]);
+  await loadShared();
   const html = await fetch(BASE + 'pages/' + page + '.html?v=' + Date.now()).then(r => r.text());
 
   // 사진·영상 주소를 깃허브 주소로 바꿔 넣고, 페이지 안의 글 채우기 코드를 실행
   root.innerHTML = html.replace(/(src)="(?!\$)([^"]+)"/g, (m, a, u) => `${a}="${abs(u)}"`);
+  // 글 채우기 코드는 이 위젯 안의 칸(id)만 보게 함 (PC·모바일 위젯이 같은 id를 가져서)
+  const n = (window.__handal ||= []).push(root) - 1;
+  const vars = [...root.querySelectorAll('[id]')].map(el => el.id).filter(id => /^[a-zA-Z_]\w*$/.test(id))
+    .map(id => `const ${id} = __r.querySelector('#${id}');`).join('');
   root.querySelectorAll('script').forEach(old => {
     const s = document.createElement('script');
-    s.textContent = '(() => {\n' + old.textContent + '\n})();';
+    s.textContent = `((__r) => {${vars}\n${old.textContent}\n})(window.__handal[${n}]);`;
     old.replaceWith(s);
   });
   root.querySelectorAll('img[src], source[src]').forEach(el => el.setAttribute('src', abs(el.getAttribute('src'))));
