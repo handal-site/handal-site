@@ -34,7 +34,7 @@
     document.head.appendChild(el);
   });
   let shared;
-  const CSS = BASE + 'assets/site.css?v=9';
+  const CSS = BASE + 'assets/site.css?v=10';
   const loadShared = () => shared ||= Promise.all([
     add('link', { rel: 'stylesheet', href: CSS }),
     add('link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Noto+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@400;600;700&display=swap' }),
@@ -89,7 +89,7 @@ async function start(root) {
   // 첫 화면을 지나면 메뉴에 검은 바탕을 깔아 글씨가 잘 보이게
   const solid = () => {
     const hero = root.querySelector('.hero, .page-hero');
-    head.classList.toggle('solid', !hero || hero.getBoundingClientRect().bottom < 90);
+    head.classList.toggle('solid', !hero || hero.getBoundingClientRect().bottom < 130);
   };
   solid(); addEventListener('scroll', solid, { passive: true });
 

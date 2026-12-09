@@ -13,7 +13,7 @@
 #handal .hero video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 #handal .hero .bg::after, #handal .page-hero .bg::after { content:''; position:absolute; inset:0; background:linear-gradient(rgba(58,38,24,.62), rgba(58,38,24,.5) 45%, rgba(40,26,16,.8)); }
 @keyframes hd-zoom { from { transform:scale(1); } to { transform:scale(1.1); } }
-#handal .hero-copy { position:absolute; z-index:2; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding-top:40px; }
+#handal .hero-copy { position:absolute; z-index:2; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding-top:120px; }
 #handal .hero-copy .over { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:clamp(24px,3vw,44px); margin-bottom:-.15em; }
 #handal .hero-copy h1 { font-family:'Cormorant Garamond',serif; font-weight:500; font-size:clamp(72px,14vw,220px); line-height:.9; letter-spacing:.02em; }
 #handal .hero-copy .sub { font-family:'Cormorant Garamond',serif; font-size:clamp(15px,1.3vw,19px); margin-top:26px; letter-spacing:.06em; }
@@ -27,7 +27,7 @@
 #handal .page-hero { position:relative; height:62vh; min-height:420px; overflow:hidden; background:#2b2017; color:var(--cream); }
 #handal .page-hero .bg { position:absolute; inset:-10% 0; background:url(../images/common_board.jpg) center/cover; }
 #handal .page-hero video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-#handal .page-hero .hero-copy { padding-top:70px; }
+#handal .page-hero .hero-copy { padding-top:110px; }
 #handal .page-hero h1 { font-family:'Cormorant Garamond',serif; font-weight:500; font-size:clamp(44px,9vw,130px); line-height:.95; letter-spacing:.04em; }
 #handal .page-hero .ko { margin-top:18px; }
 /* 버튼 */
@@ -205,29 +205,33 @@
 #handal .warn { border-color:var(--red); }
 
 /* ── 머리 메뉴 (코르디아식, 2026-12-10). 아임웹 기본 머리는 '상단 숨김'으로 끔 ── */
-#handal .hd-head { position:fixed; inset:0 0 auto; z-index:50; padding:22px 3vw 0; color:var(--cream); transition:background .5s, padding .5s; }
-#handal .hd-bar { display:grid; grid-template-columns:1fr auto 1fr; align-items:end; gap:3vw; padding-bottom:12px; border-bottom:1px solid rgba(242,238,230,.75); transition:padding .5s, border-color .5s; }
-#handal .hd-head nav { display:flex; align-items:center; justify-content:space-between; font-size:13px; letter-spacing:.18em; padding-bottom:2px; }
+#handal .hd-head { position:fixed; inset:0 0 auto; z-index:50; padding:26px 3vw 0; color:var(--cream); transition:background .45s, color .45s, padding .45s, box-shadow .45s; }
+#handal .hd-bar { display:grid; grid-template-columns:1fr auto 1fr; align-items:end; gap:3vw; padding-bottom:14px; border-bottom:2px solid currentColor; transition:padding .45s; }
+#handal .hd-head nav { display:flex; align-items:center; justify-content:space-between; font-size:16px; font-weight:500; letter-spacing:.2em; padding-bottom:2px; }
 #handal .hd-head nav a { position:relative; white-space:nowrap; }
-#handal .hd-head nav a::after { content:''; position:absolute; left:0; right:0; bottom:-6px; height:1px; background:var(--yellow); transform:scaleX(0); transition:transform .4s var(--ease); }
+#handal .hd-head nav a::after { content:''; position:absolute; left:0; right:0; bottom:-8px; height:2px; background:currentColor; transform:scaleX(0); transition:transform .4s var(--ease); }
 #handal .hd-head nav a:hover::after, #handal .hd-head nav a.here::after { transform:none; }
 #handal .hd-head nav a.here { color:var(--yellow); }
-#handal .hd-fund { border:1px solid currentColor; border-radius:999px; padding:5px 16px; letter-spacing:.12em; }
+#handal .hd-head.solid nav a.here { color:var(--red); }
+#handal .hd-fund { border:1.5px solid currentColor; border-radius:999px; padding:7px 20px; letter-spacing:.12em; }
 #handal .hd-fund::after { display:none; }
 #handal .hd-fund:hover { background:var(--yellow); color:var(--black); border-color:var(--yellow); }
 #handal .hd-logo { text-align:center; line-height:1; }
-#handal .hd-logo b { display:block; font-family:'Noto Serif KR',serif; font-weight:700; font-size:24px; letter-spacing:.32em; padding-left:.32em; }
-#handal .hd-logo small { display:block; margin-top:7px; font-family:'Cormorant Garamond',serif; font-size:10px; letter-spacing:.32em; opacity:.85; }
-#handal .hd-head.solid { background:rgba(18,18,18,.94); padding-top:12px; }
-#handal .hd-head.solid .hd-bar { border-bottom-color:transparent; padding-bottom:10px; }
+#handal .hd-logo b { display:block; font-family:'Noto Serif KR',serif; font-weight:700; font-size:42px; letter-spacing:.28em; padding-left:.28em; }
+#handal .hd-logo small { display:block; margin-top:9px; font-family:'Cormorant Garamond',serif; font-weight:600; font-size:12px; letter-spacing:.34em; }
+/* 내리면: 밝은 바탕 + 검정 글씨로 영상·검은 칸과 뚜렷하게 나뉨 */
+#handal .hd-head.solid { background:var(--cream); color:var(--black); padding-top:16px; box-shadow:0 2px 14px rgba(0,0,0,.25); }
+#handal .hd-head.solid .hd-bar { padding-bottom:12px; }
+#handal .hd-head.solid .hd-fund:hover { background:var(--black); color:var(--yellow); border-color:var(--black); }
 #handal .hd-menu { display:none; }
 @media (max-width:900px) {
   #handal .hd-head { padding:14px 5vw 0; }
   #handal .hd-bar { grid-template-columns:1fr auto 1fr; padding-bottom:10px; }
   #handal .hd-logo { grid-column:2; grid-row:1; }
-  #handal .hd-logo b { font-size:20px; }
-  #handal .hd-logo small { font-size:9px; }
-  #handal .hd-menu { display:block; grid-column:3; grid-row:1; justify-self:end; align-self:center; width:28px; height:16px; position:relative; background:none; border:0; color:inherit; cursor:pointer; }
+  #handal .hd-logo b { font-size:28px; }
+  #handal .hd-logo small { font-size:10px; margin-top:6px; }
+  #handal .hd-head nav { color:var(--cream); }
+  #handal .hd-menu { display:block; grid-column:3; grid-row:1; justify-self:end; align-self:center; width:30px; height:16px; position:relative; background:none; border:0; color:inherit; cursor:pointer; }
   #handal .hd-menu i { position:absolute; left:0; right:0; height:1px; background:currentColor; transition:transform .4s var(--ease), top .4s var(--ease); }
   #handal .hd-menu i:nth-child(1) { top:3px; } #handal .hd-menu i:nth-child(2) { top:12px; }
   #handal .hd-head.open .hd-menu i:nth-child(1) { top:8px; transform:rotate(30deg); }
@@ -237,6 +241,7 @@
   #handal .hd-l { top:0; bottom:50%; padding-top:120px; justify-content:flex-end !important; padding-bottom:13px !important; }
   #handal .hd-r { top:50%; bottom:0; justify-content:flex-start !important; padding-top:13px; }
   #handal .hd-head.open nav { opacity:1; pointer-events:auto; }
+  #handal .hd-head.open { color:var(--cream); background:transparent; box-shadow:none; }
   #handal .hd-head.open .hd-bar { border-bottom-color:transparent; }
   #handal .hd-fund { font-family:'Noto Sans KR',sans-serif; font-size:15px; padding:8px 26px; }
 }
