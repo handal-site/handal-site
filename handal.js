@@ -1,15 +1,23 @@
-// 한달 홈페이지 위젯. 아임웹 "코드" 위젯에 아래 두 줄만 붙여넣으면 그 페이지가 나옵니다.
+// 한달 홈페이지 위젯.
+// 아임웹 사이트 전체 HEAD 코드에 이 파일을 한 번 불러 두고,
+// 페이지마다 "코드" 위젯 HTML 칸에 한 줄만 넣으면 그 페이지가 나옵니다.
 //   <div id="handal" data-page="home"></div>
-//   <script src="(깃허브 주소)/handal.js"></script>
 // data-page: home(홈) · book(이달의 책) · how(읽는 법) · answer(정답) · contact(문의)
 // 글·사진·영상은 모두 깃허브에 있어서, 바꿀 때 아임웹은 건드리지 않아도 됩니다.
-(async () => {
+(() => {
   // 아임웹 메뉴 주소. 아임웹에서 메뉴 주소를 다르게 정했으면 여기만 고칩니다.
   const LINKS = { home: '/', book: '/book', how: '/how', answer: '/answer', contact: '/contact' };
-
   const BASE = document.currentScript.src.replace(/[^/]*$/, '');
-  const root = document.getElementById('handal');
-  if (!root) return;
+
+  // HEAD에서 먼저 불리므로, 아임웹이 위젯을 화면에 그릴 때까지 기다렸다가 시작
+  const find = () => {
+    const root = document.getElementById('handal');
+    if (root && !root.dataset.ready) { root.dataset.ready = '1'; start(root); }
+  };
+  find();
+  new MutationObserver(find).observe(document.documentElement, { childList: true, subtree: true });
+
+async function start(root) {
   const page = root.dataset.page || 'home';
   // 내 컴퓨터 미리보기(…/book.html)에서는 .html 파일끼리 잇습니다
   const local = /\.html$/.test(location.pathname);
@@ -62,6 +70,15 @@
   });
 
   // 깊이감(사진이 조금 느리게 움직임). '동작 줄이기' 설정에서는 끔
+  // 아임웹 칸 폭을 넘어 화면 양옆 끝까지 채움 (아임웹 레이아웃이 늦게 자리 잡아도 계속 맞춤)
+  const bleed = () => {
+    const w = document.documentElement.clientWidth;
+    root.style.marginLeft = '0px';
+    root.style.width = w + 'px';
+    root.style.marginLeft = -root.getBoundingClientRect().left + 'px';
+  };
+  bleed(); addEventListener('resize', bleed); new ResizeObserver(bleed).observe(root.parentElement);
+
   if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   const speedEls = [...root.querySelectorAll('[data-speed]')];
   (function frame() {
@@ -79,4 +96,5 @@
     });
     requestAnimationFrame(frame);
   })();
+}
 })();
