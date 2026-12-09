@@ -250,3 +250,10 @@
 #handal .tint summary:focus:not(:focus-visible) { outline:none; }
 /* 노랑 칸 안의 검은 카드는 다시 밝은 글씨 */
 #handal .tint .card { --ink:#F2EEE6; --mute:#9B978F; --line:#2C2C2C; color:var(--ink); }
+
+/* 책장: 휴대폰에서도 한 줄에 두 권 */
+@media (max-width:760px) {
+  #handal .shelf { grid-template-columns:repeat(2,1fr); gap:28px 16px; }
+  #handal .shelf h4 { font-size:16px; }
+  #handal .shelf small { font-size:11px; }
+}
