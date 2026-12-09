@@ -240,3 +240,13 @@
   #handal .hd-head.open { color:var(--cream); background:transparent; box-shadow:none; }
   #handal .hd-head.open .hd-bar { border-bottom-color:transparent; }
 }
+
+/* ── 노랑 칸 안: 글씨·선을 검정 계열로 (밝은 회색 글씨가 노랑 위에서 안 보여서, 2026-12-10) ── */
+#handal .tint { --ink:#121212; --line:rgba(18,18,18,.3); --mute:#4d4212; color:#121212; }
+#handal .tint .big-steps p, #handal .tint .trio p, #handal .tint details p, #handal .tint .lead { color:#2a2a2a; }
+#handal .tint .trio div { border-color:#121212; }
+#handal .tint .trio h3, #handal .tint .over-i, #handal .tint .big-steps b { color:var(--red); }
+#handal .tint .rule { background:#121212; }
+#handal .tint summary:focus:not(:focus-visible) { outline:none; }
+/* 노랑 칸 안의 검은 카드는 다시 밝은 글씨 */
+#handal .tint .card { --ink:#F2EEE6; --mute:#9B978F; --line:#2C2C2C; color:var(--ink); }

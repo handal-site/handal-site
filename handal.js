@@ -14,9 +14,19 @@
   // 아임웹이 위젯을 화면에 그릴 때까지 기다렸다가 시작.
   // PC 위젯과 모바일 위젯이 한 페이지에 함께 있어도 각각 채웁니다.
   // 아임웹 PC 위젯은 격리된 상자(shadow root) 안에 그려져서, 그 안까지 찾아봅니다.
+  // 찾은 자리(아임웹 div)마다 우리만의 격리된 상자를 하나 더 만들어 그 안에 그립니다.
+  // 그래야 아임웹 모바일 위젯처럼 상자 밖에 있어도 아임웹 CSS가 폭·글자·메뉴를 건드리지 못합니다.
   const watched = new WeakSet();
+  const mount = outer => {
+    outer.dataset.ready = '1';
+    const sr = outer.shadowRoot || outer.attachShadow({ mode: 'open' });
+    const inner = document.createElement('div');
+    inner.id = 'handal'; inner.dataset.page = outer.dataset.page || 'home'; inner.dataset.ready = '1';
+    sr.append(inner);
+    start(inner, outer);
+  };
   const scan = node => {
-    node.querySelectorAll('#handal:not([data-ready])').forEach(root => { root.dataset.ready = '1'; start(root); });
+    node.querySelectorAll('#handal:not([data-ready])').forEach(mount);
     node.querySelectorAll('*').forEach(el => {
       const sr = el.shadowRoot;
       if (!sr) return;
@@ -34,28 +44,23 @@
     document.head.appendChild(el);
   });
   let shared;
-  const CSS = BASE + 'assets/site.css?v=12';
+  const CSS = BASE + 'assets/site.css?v=13';
   const loadShared = () => shared ||= Promise.all([
-    add('link', { rel: 'stylesheet', href: CSS }),
     add('link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Noto+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@400;600;700&display=swap' }),
     add('script', { src: BASE + 'assets/books.js?v=' + Date.now() }), // 매달 바뀌니 늘 새로 받음
   ]);
   scan(document);
   new MutationObserver(find).observe(document.documentElement, { childList: true, subtree: true });
 
-async function start(root) {
+async function start(root, outer) {
   const page = root.dataset.page || 'home';
   // 내 컴퓨터 미리보기(…/book.html)에서는 .html 파일끼리 잇습니다
   const local = /\.html$/.test(location.pathname);
   const link = name => local ? (name === 'home' ? 'index' : name) + '.html' : LINKS[name];
   const abs = u => /^(https?:|data:|\/|#|mailto:|tel:)/.test(u) ? u : BASE + u;
 
-  // 격리된 상자 안이면 모양(CSS)도 그 상자 안에 넣어야 들음
-  const box = root.getRootNode();
-  const boxCss = box instanceof ShadowRoot && !box.querySelector('link[data-handal]') && new Promise(ok => {
-    const l = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: CSS, onload: ok, onerror: ok });
-    l.dataset.handal = '1'; box.prepend(l);
-  });
+  // 모양(CSS)은 우리 상자 안에 넣어야 들음
+  const boxCss = new Promise(ok => root.getRootNode().prepend(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: CSS, onload: ok, onerror: ok })));
   await Promise.all([loadShared(), boxCss]);
   const html = await fetch(BASE + 'pages/' + page + '.html?v=' + Date.now()).then(r => r.text());
 
@@ -117,13 +122,12 @@ async function start(root) {
   // 아임웹 칸 폭을 넘어 화면 양옆 끝까지 채움 (아임웹 레이아웃이 늦게 자리 잡아도 계속 맞춤)
   const bleed = () => {
     const w = document.documentElement.clientWidth;
-    root.style.marginLeft = '0px';
-    root.style.width = w + 'px';
-    root.style.marginLeft = -root.getBoundingClientRect().left + 'px';
+    Object.assign(outer.style, { display: 'block', maxWidth: 'none', marginLeft: '0px', width: w + 'px' });
+    outer.style.marginLeft = -outer.getBoundingClientRect().left + 'px';
     // 첫 화면은 아임웹 메뉴 높이만큼 줄여서 한 화면에 딱 맞게
-    root.style.setProperty('--top', Math.max(0, root.getBoundingClientRect().top + scrollY) + 'px');
+    root.style.setProperty('--top', Math.max(0, outer.getBoundingClientRect().top + scrollY) + 'px');
   };
-  bleed(); addEventListener('resize', bleed); new ResizeObserver(bleed).observe(root.parentElement);
+  bleed(); addEventListener('resize', bleed); outer.parentElement && new ResizeObserver(bleed).observe(outer.parentElement);
 
   if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   const speedEls = [...root.querySelectorAll('[data-speed]')];
