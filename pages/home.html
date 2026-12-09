@@ -1,0 +1,88 @@
+<div class="hero">
+  <div class="bg" data-speed="0.3">
+    <div class="still"></div>
+    <!-- 영상 파일을 video/hero.mp4로 넣으면 그림 대신 영상이 나옵니다 -->
+    <video autoplay muted loop playsinline preload="auto"><source src="video/hero.mp4?v=2" type="video/mp4"></video>
+  </div>
+  <div class="hero-copy">
+    <div class="over rise">Every month,</div>
+    <h1 class="rise">ONE<br>CASE</h1>
+    <div class="sub blur">A mystery in <i>one hundred</i> loose pages</div>
+    <div class="ko rise">매달, 한 권의 사건<br>순서를 맞추는 사람만 범인을 만납니다</div>
+  </div>
+  <div class="hero-bottom">
+    <a class="scroll" href="#about"><i></i>SCROLL</a>
+    <div class="pills">
+      <a class="pill" href="@book">이달의 책</a>
+      <a class="pill" id="heroLink" target="_blank" rel="noopener">후원하기</a>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="tag up">ABOUT HANDAL</div>
+  <div class="center">
+    <div class="over-i rise">Published monthly by</div>
+    <h2 class="blur">한 달</h2>
+    <div class="rule draw"></div>
+    <p class="lead rise">매달 한 권, 순서가 뒤섞인 추리소설을 만듭니다.<br>쪽 번호도, 날짜도 없습니다.<br>단서는 오직 문장 안에 있습니다.</p>
+  </div>
+  <div class="steps stagger draw-before">
+    <div><b>01</b>바인더에서 낱장을 꺼냅니다. 처음부터 순서가 섞여 있습니다.</div>
+    <div><b>02</b>한 장씩 읽으며 단서를 모읍니다.</div>
+    <div><b>03</b>앞뒤가 이어지는 장을 찾아 바인더에 다시 끼웁니다.</div>
+    <div><b>04</b>순서가 맞으면 책 속에 숨은 한 문장이 나타납니다.</div>
+  </div>
+  <div class="center up" style="margin-top:70px"><a class="more" href="@how">읽는 법 자세히</a></div>
+</section>
+
+<section class="kit">
+  <div class="frame wipe from-bottom">
+    <img src="images/common_board.jpg" alt="보드에 낱장을 압정으로 꽂고 색실로 이은 모습" data-speed="0.12">
+  </div>
+  <div class="copy">
+    <div class="over-i rise">Think like a detective</div>
+    <h2 class="rise">낱장을 벽에 꽂고,<br>실로 시간을 이어 보세요.</h2>
+    <p class="up">다섯 색의 실과 압정으로 사건마다 색을 정해 이으면<br>흩어진 백 장의 흐름이 한눈에 보입니다.</p>
+  </div>
+  <div class="vertical blur">CASE FILE</div>
+</section>
+
+<div class="tint">
+<section>
+  <div class="tag up">THIS MONTH</div>
+  <div class="now">
+    <div class="cover-box wipe"><img id="nowCover" alt=""></div>
+    <div>
+      <div class="over-i rise" id="nowNo"></div>
+      <h3 class="blur" id="nowTitle"></h3>
+      <div class="story rise" id="nowStory"></div>
+      <div class="pills up" style="margin-top:44px">
+        <a class="pill dark" href="@book">이달의 책 보기</a>
+        <a class="pill line" id="nowLink" target="_blank" rel="noopener">후원하러 가기</a>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<section>
+  <div class="tag up">BOOKSHELF</div>
+  <div class="center" style="margin-bottom:90px">
+    <div class="over-i rise">The cases so far</div>
+    <h2 class="blur">한달의 책들</h2>
+  </div>
+  <div class="shelf stagger" id="shelfList"></div>
+</section>
+
+<script>
+  const now = BOOKS[0];
+  nowCover.src = now.cover; nowCover.alt = now.title + ' 표지';
+  nowNo.textContent = 'Case No. ' + BOOKS.length;
+  nowTitle.textContent = now.title;
+  nowStory.innerHTML = now.story.join('<br>');
+  nowLink.href = heroLink.href = now.link;
+  shelfList.innerHTML = BOOKS.map((b, i) =>
+    `<a class="book" href="${i === 0 ? '@book' : b.link}"><div class="img"><img src="${b.cover}" alt="${b.title} 표지"></div><h4>${b.title}</h4><small>Case No. ${BOOKS.length - i}${i === 0 ? ' · 이달의 책' : ''}</small></a>`
+  ).join('') + `<div class="book"><div class="empty">Coming next month</div><h4>&nbsp;</h4></div>`;
+</script>

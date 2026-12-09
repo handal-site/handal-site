@@ -1,0 +1,82 @@
+// 한달 홈페이지 위젯. 아임웹 "코드" 위젯에 아래 두 줄만 붙여넣으면 그 페이지가 나옵니다.
+//   <div id="handal" data-page="home"></div>
+//   <script src="(깃허브 주소)/handal.js"></script>
+// data-page: home(홈) · book(이달의 책) · how(읽는 법) · answer(정답) · contact(문의)
+// 글·사진·영상은 모두 깃허브에 있어서, 바꿀 때 아임웹은 건드리지 않아도 됩니다.
+(async () => {
+  // 아임웹 메뉴 주소. 아임웹에서 메뉴 주소를 다르게 정했으면 여기만 고칩니다.
+  const LINKS = { home: '/', book: '/book', how: '/how', answer: '/answer', contact: '/contact' };
+
+  const BASE = document.currentScript.src.replace(/[^/]*$/, '');
+  const root = document.getElementById('handal');
+  if (!root) return;
+  const page = root.dataset.page || 'home';
+  // 내 컴퓨터 미리보기(…/book.html)에서는 .html 파일끼리 잇습니다
+  const local = /\.html$/.test(location.pathname);
+  const link = name => local ? (name === 'home' ? 'index' : name) + '.html' : LINKS[name];
+  const abs = u => /^(https?:|data:|\/|#|mailto:|tel:)/.test(u) ? u : BASE + u;
+
+  const add = (tag, attrs) => new Promise(ok => {
+    const el = Object.assign(document.createElement(tag), attrs);
+    el.onload = ok; el.onerror = ok;
+    document.head.appendChild(el);
+  });
+  document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Noto+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@400;600;700&display=swap' }));
+  await Promise.all([
+    add('link', { rel: 'stylesheet', href: BASE + 'assets/site.css?v=3' }),
+    add('script', { src: BASE + 'assets/books.js?v=' + Date.now() }), // 매달 바뀌니 늘 새로 받음
+  ]);
+  const html = await fetch(BASE + 'pages/' + page + '.html?v=' + Date.now()).then(r => r.text());
+
+  // 사진·영상 주소를 깃허브 주소로 바꿔 넣고, 페이지 안의 글 채우기 코드를 실행
+  root.innerHTML = html.replace(/(src)="(?!\$)([^"]+)"/g, (m, a, u) => `${a}="${abs(u)}"`);
+  root.querySelectorAll('script').forEach(old => {
+    const s = document.createElement('script');
+    s.textContent = '(() => {\n' + old.textContent + '\n})();';
+    old.replaceWith(s);
+  });
+  root.querySelectorAll('img[src], source[src]').forEach(el => el.setAttribute('src', abs(el.getAttribute('src'))));
+  root.querySelectorAll('a[href^="@"]').forEach(a => a.href = link(a.getAttribute('href').slice(1)));
+  root.querySelectorAll('video').forEach(v => { v.querySelector('source').addEventListener('error', () => v.remove()); v.load(); });
+
+  // ── 움직임 효과 ──
+  // 줄마다 올라오게 <br> 기준으로 나눔
+  root.querySelectorAll('.rise').forEach(el => {
+    el.innerHTML = el.innerHTML.split(/<br\s*\/?>/i)
+      .map((line, i) => `<span class="ln"><span style="transition-delay:${i * .12}s">${line}</span></span>`).join('');
+  });
+  root.querySelectorAll('.stagger').forEach(el => [...el.children].forEach((c, i) => c.style.setProperty('--i', i)));
+
+  // 화면 아래 15% 지점에 닿으면 효과 시작 (한 번만)
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -15% 0px' });
+  const heroCopy = root.querySelector('.hero-copy');
+  const heroEls = [...root.querySelectorAll('.hero-copy > *, .hero-bottom')];
+  root.querySelectorAll('.rise,.blur,.wipe,.draw,.draw-before,.up,.stagger').forEach(el => heroEls.includes(el) || io.observe(el));
+
+  // 처음 열 때: 화면이 밝아지고 첫 화면 글씨가 차례로 올라옴
+  requestAnimationFrame(() => {
+    root.classList.add('loaded');
+    heroEls.forEach((el, i) => setTimeout(() => el.classList.add('on'), 400 + i * 280));
+  });
+
+  // 깊이감(사진이 조금 느리게 움직임). '동작 줄이기' 설정에서는 끔
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const speedEls = [...root.querySelectorAll('[data-speed]')];
+  (function frame() {
+    const vh = innerHeight;
+    if (heroCopy) {
+      const top = -heroCopy.parentElement.getBoundingClientRect().top;
+      if (top > -vh && top < vh * 1.2) {
+        heroCopy.style.transform = `translateY(${Math.max(0, top) * .35}px)`;
+        heroCopy.style.opacity = Math.max(0, 1 - Math.max(0, top) / (vh * .6));
+      }
+    }
+    speedEls.forEach(el => {
+      const r = el.parentElement.getBoundingClientRect();
+      if (r.bottom > -200 && r.top < vh + 200) el.style.transform = `translate3d(0,${(r.top + r.height / 2 - vh / 2) * -el.dataset.speed}px,0)`;
+    });
+    requestAnimationFrame(frame);
+  })();
+})();

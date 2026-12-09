@@ -1,0 +1,28 @@
+<div class="page-hero">
+  <div class="bg" data-speed="0.3"><video autoplay muted loop playsinline preload="auto"><source src="video/board.mp4?v=2" type="video/mp4"></video></div>
+  <div class="hero-copy">
+    <div class="over rise">Case closed</div>
+    <h1 class="rise">ANSWERS</h1>
+    <div class="ko rise">정답은 배송 1달 뒤 이곳에서 공개합니다</div>
+  </div>
+</div>
+
+<section>
+  <div class="tag up">BEFORE YOU LOOK</div>
+  <div class="warn up">아직 푸는 중이라면 잠깐 멈춰 주세요.<br>정답은 "정답 보기"를 눌러야 나타납니다.</div>
+  <div class="answers stagger" id="list"></div>
+</section>
+
+<script>
+  list.innerHTML = BOOKS.map((b, i) => `
+    <div class="answer">
+      <img src="${b.cover}" alt="${b.title} 표지">
+      <div>
+        <div class="no">Case No. ${BOOKS.length - i}</div>
+        <h3>${b.title}</h3>
+        ${b.answer.text
+          ? `<p class="secret">${b.answer.text}</p><button class="pill line" onclick="this.previousElementSibling.classList.add('show'); this.remove()">정답 보기</button>`
+          : `<div class="state">${b.answer.date} 공개 예정</div>`}
+      </div>
+    </div>`).join('');
+</script>
