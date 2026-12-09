@@ -34,7 +34,7 @@
     document.head.appendChild(el);
   });
   let shared;
-  const CSS = BASE + 'assets/site.css?v=7';
+  const CSS = BASE + 'assets/site.css?v=8';
   const loadShared = () => shared ||= Promise.all([
     add('link', { rel: 'stylesheet', href: CSS }),
     add('link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Noto+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@400;600;700&display=swap' }),
@@ -103,6 +103,8 @@ async function start(root) {
     root.style.marginLeft = '0px';
     root.style.width = w + 'px';
     root.style.marginLeft = -root.getBoundingClientRect().left + 'px';
+    // 첫 화면은 아임웹 메뉴 높이만큼 줄여서 한 화면에 딱 맞게
+    root.style.setProperty('--top', Math.max(0, root.getBoundingClientRect().top + scrollY) + 'px');
   };
   bleed(); addEventListener('resize', bleed); new ResizeObserver(bleed).observe(root.parentElement);
 
