@@ -21,7 +21,8 @@
 </div>
 
 <script>
-  info.innerHTML = [['E-MAIL', CONTACT.email], ['INSTAGRAM', CONTACT.instagram], ['HOURS', CONTACT.hours]]
+  info.innerHTML = [['E-MAIL', `<a href="mailto:${CONTACT.email}">${CONTACT.email}</a>`],
+    ['KAKAOTALK', `<a href="${CONTACT.kakaoLink}" target="_blank" rel="noopener">${CONTACT.kakao}</a>`]]
     .map(([k, v]) => `<div><b>${k}</b><span>${v}</span></div>`).join('');
   const b = BOOKS[0];
   faq.innerHTML = [

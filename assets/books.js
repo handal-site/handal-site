@@ -21,4 +21,4 @@ const BOOKS = [
 ];
 
 // 문의 정보 (빈칸은 채워 주세요)
-const CONTACT = { email: '[ ]', instagram: '[ ]', hours: '[ ]' };
+const CONTACT = { email: 'info@handal.kr', kakao: '@한달handal', kakaoLink: 'http://pf.kakao.com/_YxbBrX' };
