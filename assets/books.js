@@ -15,8 +15,9 @@ const BOOKS = [
     ],
     shipping: '3,000원',
     shipDate: '2027년 2월 22일',
+    video: 'video/seoul.mp4',  // '이달의 책' 페이지 첫 영상 (없으면 공통 영상)
     link: 'https://www.wadiz.io/web/wcomingsoon/rwd/436703',  // 와디즈 오픈예정 주소. 펀딩이 열리면 펀딩 주소로 바꾸기
-    answer: { date: '2027년 4월', text: '' },
+    answer: { date: '2027년 4월 1일', text: '' },  // 정답은 매월 1일 공개
   },
 ];
 
