@@ -15,7 +15,7 @@ const BOOKS = [
     ],
     shipping: '3,000원',
     shipDate: '2027년 2월 22일',
-    link: '#',              // 펀딩 주소 [ ]
+    link: 'https://www.wadiz.io/web/wcomingsoon/rwd/436703',  // 와디즈 오픈예정 주소. 펀딩이 열리면 펀딩 주소로 바꾸기
     answer: { date: '2027년 4월', text: '' },
   },
 ];
