@@ -79,7 +79,7 @@
     document.body.prepend(bar); mount(bar);
     document.head.append(Object.assign(document.createElement('style'), { textContent: '#doz_header_wrap{display:none!important}' })); // 아임웹 기본 머리 메뉴는 숨김
     add('link', { rel: 'stylesheet', href: BASE + 'assets/member.css?v=' + Date.now() }); // 로그인·회원가입 화면 모양
-    if (!/shop_view|shop_payment/.test(location.pathname)) darkMypage(); // 마이페이지·장바구니·재입고 알림 등 아임웹 화면
+    if (!/shop_view|shop_payment|login|site_join|find_/.test(location.pathname)) darkMypage(); // 마이페이지·장바구니·재입고 알림 등 아임웹 화면
   }
   const scanAll = node => { scan(node); shop(); pay(); };
   scanAll(document);
@@ -228,16 +228,21 @@ async function start(root, outer) {
   // 마이페이지: 아임웹이 밝은 색으로 그려서, 밝은 바탕은 어둡게·어두운 글씨는 밝게 바꿈 (선택자를 몰라도 되게 색으로 판단)
   function darkMypage() {
     const lum = (c, any) => { const m = c.match(/[\d.]+/g); if (!m || (!any && m[3] !== undefined && +m[3] < .5)) return -1; return (0.299 * m[0] + 0.587 * m[1] + 0.114 * m[2]) / 255; };
+    const seen = new WeakSet();
+    // 아임웹 새 마이페이지는 웹 컴포넌트(shadow DOM) 안에 그려져서 그 안까지 들어가 봄
+    const all = (root, out = []) => { for (const el of root.querySelectorAll('*')) { out.push(el); if (el.shadowRoot) { watch(el.shadowRoot); all(el.shadowRoot, out); } } return out; };
     const fix = () => {
-      for (const el of [document.body, ...document.body.querySelectorAll('*')]) {
-        if (el.closest('#handal, svg') && el !== document.body) continue;
-        const cs = getComputedStyle(el), bg = lum(cs.backgroundColor), fg = lum(cs.color, true); // 글씨는 반투명이어도 바꿈
+      for (const el of [document.body, ...all(document.body)]) {
+        if (el !== document.body && el.closest('#handal, svg, .btn, button')) continue; // 우리 화면·아이콘·버튼은 그대로
+        const cs = getComputedStyle(el), bg = lum(cs.backgroundColor), fg = lum(cs.color, true);
         if (bg > .85) el.style.setProperty('background-color', el === document.body || bg < .97 ? '#121212' : '#1B1A18', 'important');
         if (fg >= 0 && fg < .55) el.style.setProperty('color', '#F2EEE6', 'important');
         if (lum(cs.borderTopColor) > .8 || lum(cs.borderBottomColor) > .8) el.style.setProperty('border-color', '#3A3833', 'important');
       }
     };
-    let t; new MutationObserver(() => { clearTimeout(t); t = setTimeout(fix, 150); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'] }); // 아임웹이 다시 그려도 또 바꿈
+    let t; const mo = new MutationObserver(() => { clearTimeout(t); t = setTimeout(fix, 150); });
+    function watch(root) { if (seen.has(root)) return; seen.add(root); mo.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'] }); }
+    watch(document.body);
     fix();
   }
 })();
