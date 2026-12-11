@@ -322,3 +322,11 @@
   #handal .hd-icons .desk-only { display:none; }
   #handal .hd-icons a { width:22px; height:22px; }
 }
+
+/* 자주 묻는 질문 분류 단추 */
+#handal .faq-cats { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:36px; }
+#handal .faq-cats button { font:inherit; font-size:15px; letter-spacing:.05em; padding:9px 20px; border-radius:999px; border:1px solid var(--line); background:none; color:inherit; cursor:pointer; transition:background .3s, color .3s, border-color .3s; }
+#handal .faq-cats button:hover { border-color:var(--yellow); }
+#handal .faq-cats button.on { background:var(--yellow); border-color:var(--yellow); color:#121212; font-weight:700; }
+#handal .faq-group { display:none; }
+#handal .faq-group.on { display:block; }
