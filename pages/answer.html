@@ -8,21 +8,52 @@
 </div>
 
 <section>
-  <div class="tag up">BEFORE YOU LOOK</div>
-  <div class="warn up">아직 푸는 중이라면 잠깐 멈춰 주세요.<br>정답은 "정답 보기"를 눌러야 나타납니다.</div>
-  <div class="answers stagger" id="list"></div>
+  <div id="listView">
+    <div class="tag up">BEFORE YOU LOOK</div>
+    <div class="warn up">아직 푸는 중이라면 잠깐 멈춰 주세요.<br>정답은 "정답 보기"를 눌러야 나타납니다.</div>
+    <div class="answers stagger" id="list"></div>
+  </div>
+  <div id="caseView" hidden></div>
 </section>
 
+<style>
+#handal #caseView { max-width:760px; margin:0 auto; text-align:center; }
+#handal #caseView img { width:180px; margin:0 auto 26px; box-shadow:0 16px 40px rgba(0,0,0,.5); }
+#handal #caseView .no { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:19px; color:var(--yellow); }
+#handal #caseView h2 { font-family:'Noto Serif KR',serif; font-size:34px; letter-spacing:.15em; margin:4px 0 46px; }
+#handal #caseView .how { font-size:16px; line-height:1.9; color:var(--mute); }
+#handal #caseView .sentence { margin:30px 0 44px; padding:40px 28px; border:1px solid var(--yellow); font-family:'Noto Serif KR',serif; font-size:clamp(20px,3vw,27px); line-height:1.9; word-break:keep-all; }
+#handal #caseView .back { cursor:pointer; background:none; font:inherit; }
+</style>
+
 <script>
-  list.innerHTML = BOOKS.map((b, i) => `
+  // 목록. 정답 보기 → 주소 끝이 #case-번호 인 책별 정답 화면 (뒤로 가기로 목록에 돌아옴)
+  const no = b => BOOKS.length - BOOKS.indexOf(b);
+  list.innerHTML = BOOKS.map(b => `
     <div class="answer">
       <img src="${b.cover}" alt="${b.title} 표지">
       <div>
-        <div class="no">Case No. ${BOOKS.length - i}</div>
+        <div class="no">Case No. ${no(b)}</div>
         <h3>${b.title}</h3>
         ${b.answer.text
-          ? `<p class="secret">${b.answer.text}</p><button class="pill line" onclick="this.previousElementSibling.classList.add('show'); this.remove()">정답 보기</button>`
+          ? `<a class="pill line" href="#case-${no(b)}" style="display:inline-block;margin-top:20px">정답 보기</a>`
           : `<div class="state">${b.answer.date} 공개 예정</div>`}
       </div>
     </div>`).join('');
+  const route = () => {
+    const m = location.hash.match(/^#case-(\d+)$/);
+    const b = m && BOOKS.find(x => no(x) == m[1] && x.answer.text);
+    listView.hidden = !!b; caseView.hidden = !b;
+    if (!b) return;
+    caseView.innerHTML = `
+      <img src="${b.cover}" alt="${b.title} 표지">
+      <div class="no">Case No. ${no(b)} · Answer</div>
+      <h2>${b.title}</h2>
+      <p class="how">순서를 바르게 맞춘 뒤<br>각 페이지 <b>위에서 5번째 줄의 첫 글자</b>를 1쪽부터 차례로 이으면</p>
+      <div class="sentence">${b.answer.text}</div>
+      <p class="how">이 문장이 됩니다. 끝까지 추리해 주셔서 고맙습니다.</p>
+      <a class="pill line back" href="#" style="display:inline-block;margin-top:40px">정답 목록으로</a>`;
+    caseView.scrollIntoView();
+  };
+  addEventListener('hashchange', route); route();
 </script>

@@ -44,7 +44,7 @@
     document.head.appendChild(el);
   });
   let shared;
-  const CSS = BASE + 'assets/site.css?v=17';
+  const CSS = BASE + 'assets/site.css?v=18';
   const loadShared = () => shared ||= Promise.all([
     add('link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Noto+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@400;600;700&display=swap' }),
     add('script', { src: BASE + 'assets/books.js?v=' + Date.now() }), // 매달 바뀌니 늘 새로 받음
@@ -73,11 +73,12 @@
     terms.before(box); mount(box);
   };
   // 우리 페이지가 아닌 곳(상품·장바구니·결제·로그인 등)에도 맨 위에 한달 메뉴를 붙임
-  if (!Object.values(LINKS).includes(location.pathname.replace(/\/$/, '') || '/') && document.body) {
+  if (!/\.html$/.test(location.pathname) && !Object.values(LINKS).includes(location.pathname.replace(/\/$/, '') || '/') && document.body) {
     const bar = Object.assign(document.createElement('div'), { id: 'handal' });
     bar.dataset.page = 'bar';
     document.body.prepend(bar); mount(bar);
     document.head.append(Object.assign(document.createElement('style'), { textContent: '#doz_header_wrap{display:none!important}' })); // 아임웹 기본 머리 메뉴는 숨김
+    add('link', { rel: 'stylesheet', href: BASE + 'assets/member.css?v=' + Date.now() }); // 로그인·회원가입 화면 모양
   }
   const scanAll = node => { scan(node); shop(); pay(); };
   scanAll(document);
@@ -120,11 +121,12 @@ async function start(root, outer) {
   };
   const pad = n => String(n).padStart(2, '0');
   root.querySelectorAll('.countdown').forEach(el => {
-    const open = ms(book.openAt), close = ms(book.closeAt);
+    const ev = 'event' in el.dataset;
+    const open = ms(ev ? EVENT.from : book.openAt), close = ms(ev ? EVENT.to : book.closeAt);
     if (isNaN(open) && isNaN(close)) return el.remove();
     const tick = () => {
       const now = Date.now();
-      const [label, to] = now < open ? [`${book.where || ''} 오픈까지`.trim(), open] : now < close ? ['구매 마감까지', close] : [];
+      const [label, to] = now < open ? [`${ev ? EVENT.name : book.where || ''} 오픈까지`.trim(), open] : now < close ? [ev ? `${EVENT.name} 마감까지` : '구매 마감까지', close] : [];
       if (!to) {
         el.innerHTML = `<span class="cd-label">${now >= close ? 'CASE CLOSED · 판매가 끝났습니다' : '지금 구매할 수 있습니다'}</span>`;
         return;

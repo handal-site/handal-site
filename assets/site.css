@@ -308,3 +308,9 @@
   #handal .hd-bar { gap:2vw; }
   #handal .hd-logo small { white-space:nowrap; }
 }
+
+/* 책장 도장: 판매 끝 / 할로윈 재오픈 */
+#handal .book .img { position:relative; }
+#handal .book .stamp { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%) rotate(-12deg); border:3px solid var(--red); color:var(--red); padding:8px 14px; font-family:'Cormorant Garamond',serif; font-weight:600; font-size:22px; line-height:1.05; letter-spacing:.12em; text-align:center; background:rgba(18,18,18,.55); white-space:nowrap; }
+#handal .book .stamp.ev { border-color:var(--yellow); color:var(--yellow); font-family:'Noto Serif KR',serif; font-size:16px; letter-spacing:.05em; }
+#handal .book.closed img { filter:grayscale(.85) brightness(.7); }

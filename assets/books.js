@@ -1,7 +1,11 @@
 // ─────────────────────────────────────────────
 // 매달 고치는 파일은 이것 하나입니다.
-// 새 책은 목록 맨 위에 하나 추가하세요. 맨 위 책이 '이달의 책'이 됩니다.
-// 정답을 공개할 때는 그 책의 answer.text에 정답 문장을 넣으면 정답 페이지에 나타납니다.
+// 새 책은 목록 맨 위에 하나 추가하세요. month: '2027-02' 처럼 달만 적으면
+//   · 그 달 1일 00:00에 '이달의 책'이 되고 (그 전에는 사이트에 안 보임 → 미리 넣어 둬도 됨)
+//   · 그 달 마지막 날 23:59:59에 판매가 끝나 CASE CLOSED가 되고
+//   · 다음 달 1일에 정답 공개일이 됩니다.
+// 정답 문장은 여기 미리 넣지 마세요(누구나 이 파일을 볼 수 있음). 아임웹/정답_비공개.txt에 적어 두면
+// 공개일 00:00에 내 컴퓨터의 예약 작업(아임웹/정답_공개하기.py)이 answer.text에 넣고 올립니다.
 // ─────────────────────────────────────────────
 const BOOKS = [
   {
@@ -28,3 +32,28 @@ const BOOKS = [
 
 // 문의 정보 (빈칸은 채워 주세요)
 const CONTACT = { email: 'info@handal.kr', kakao: '@한달handal', kakaoLink: 'http://pf.kakao.com/_YxbBrX' };
+
+// 할로윈 재오픈: 이 기간에만 books의 책들을 다시 팝니다 (그해 재고 남은 책 이름을 적기)
+const EVENT = { name: '할로윈 재오픈', from: '2027-10-25T00:00:00+09:00', to: '2027-10-31T23:59:59+09:00', books: [] };
+
+// ── 아래는 자동 계산 (고치지 않아도 됨) ──
+(() => {
+  const kst = (y, m, d) => new Date(Date.UTC(y, m - 1, d, -9)); // 한국 시간 y년 m월 d일 00:00
+  for (const b of BOOKS) {
+    b.answer ||= { text: '' };
+    if (!b.month) continue;
+    const [y, m] = b.month.split('-').map(Number);
+    b.openAt ||= kst(y, m, 1).toISOString();
+    b.closeAt ||= new Date(kst(y, m + 1, 1) - 1000).toISOString();
+    const next = new Date(+kst(y, m + 1, 1) + 9 * 3600e3); // 한국 날짜로 읽기
+    b.answer.date ||= `${next.getUTCFullYear()}년 ${next.getUTCMonth() + 1}월 1일`;
+  }
+  // 아직 시작하지 않은 달의 책은 숨김
+  for (let i = BOOKS.length - 1; i >= 0; i--) if (BOOKS[i].month && Date.parse(BOOKS[i].openAt) > Date.now()) BOOKS.splice(i, 1);
+  // 책 상태: 'open'(판매 중) · 'soon'(오픈 전) · 'event'(할로윈 재오픈 중) · 'closed'
+  const evOn = Date.now() >= Date.parse(EVENT.from) && Date.now() <= Date.parse(EVENT.to);
+  for (const b of BOOKS) {
+    const now = Date.now(), open = Date.parse(b.openAt), close = Date.parse(b.closeAt);
+    b.status = now < open ? 'soon' : !(now > close) ? 'open' : evOn && EVENT.books.includes(b.title) ? 'event' : 'closed';
+  }
+})();

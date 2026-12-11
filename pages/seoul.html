@@ -210,7 +210,7 @@
 </div>
 
 <script>
-  const b = BOOKS[0];
+  const b = BOOKS.find(x => x.detail === 'seoul') || BOOKS[0];
   answerNote.innerHTML = `정답은 <b class="y">${b.answer.date}</b>,<br>한달 홈페이지 정답 페이지에서 공개합니다.`;
   cards.innerHTML = b.rewards.map(r => `<div class="card${r.rec ? ' rec' : ''}"><small>${r.rec ? '추천' : '기본'}</small><h3>${r.name}</h3>
     <ul>${r.items.map(i => `<li>${i}</li>`).join('')}</ul><div class="price">${r.price}</div></div>`).join('');
