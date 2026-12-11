@@ -79,7 +79,11 @@
     document.body.prepend(bar); mount(bar);
     document.head.append(Object.assign(document.createElement('style'), { textContent: '#doz_header_wrap{display:none!important}' })); // 아임웹 기본 머리 메뉴는 숨김
     add('link', { rel: 'stylesheet', href: BASE + 'assets/member.css?v=' + Date.now() }); // 로그인·회원가입 화면 모양
-    if (!/shop_view|shop_payment|login|site_join|find_/.test(location.pathname)) darkMypage(); // 마이페이지·장바구니·재입고 알림 등 아임웹 화면
+    if (!/shop_view|shop_payment|login|site_join|find_/.test(location.pathname)) darkMypage();
+    else if (/login|site_join|find_/.test(location.pathname)) { // 아임웹이 노란 버튼 글씨를 흰색(!important)으로 직접 넣어서 검정으로 되돌림
+      const ink = () => document.querySelectorAll('.widget.login .btn-primary, .widget.login .btn-kakao').forEach(b => b.style.getPropertyValue('color') !== 'rgb(18, 18, 18)' && b.style.setProperty('color', '#121212', 'important'));
+      new MutationObserver(ink).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] }); ink();
+    } // 마이페이지·장바구니·재입고 알림 등 아임웹 화면
   }
   const scanAll = node => { scan(node); shop(); pay(); };
   scanAll(document);
