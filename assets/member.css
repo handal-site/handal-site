@@ -19,3 +19,12 @@ body .widget.login .btn:not(.btn-primary):not(.btn-naver):not(.btn-kakao) { back
 body .widget.login .btn-naver, body .widget.login .btn-kakao { font-weight:500; }
 body .widget.login a:not(.btn), body .widget.login label { color:#B9B4AB !important; font-size:14px; }
 body .widget.login a:not(.btn):hover { color:#F2C230 !important; }
+
+/* 체크 칸·동그라미 선택: 아임웹은 input을 숨기고 옆 span::before를 칸으로 그림. 고르면 노란 칸에 검정 체크 */
+body label input[type=checkbox] + span::before, body label input[type=radio] + span::before { background-color:#1B1A18 !important; border:1.5px solid #8A857D !important; }
+body label input[type=checkbox]:checked + span::before {
+  background:#F2C230 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='%23121212' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/80% no-repeat !important;
+  border-color:#F2C230 !important; }
+body label input[type=radio]:checked + span::before { background:#1B1A18 radial-gradient(circle, #F2C230 0 40%, transparent 45%) !important; border-color:#F2C230 !important; }
+/* 장바구니 '상품 둘러보기' 같은 아임웹 기본 버튼 */
+body .cart-brand-button { background:#F2C230 !important; color:#121212 !important; border-color:#F2C230 !important; }
