@@ -1,0 +1,232 @@
+<!-- 「서울」 자사몰 상품 상세 (handal.kr/shop_view?idx=23 의 상세정보 칸에 자동으로 들어감) -->
+<!-- 가격·배송비·발송일·정답 공개일은 assets/books.js 값을 그대로 씁니다 -->
+<style>
+#handal .pd { max-width:860px; margin:0 auto; text-align:center; }
+#handal .pd section { padding:110px 6%; max-width:none; }
+#handal .pd .alt { background:#1B1A18; }
+#handal .pd .label { font-size:12px; letter-spacing:.5em; color:var(--yellow); }
+#handal .pd .r { color:var(--red); }
+#handal .pd .y { color:var(--yellow); }
+#handal .pd h2 { font-family:'Noto Serif KR',serif; font-weight:700; font-size:clamp(24px,3.6vw,32px); line-height:1.55; }
+#handal .pd .big { font-family:'Noto Serif KR',serif; font-weight:600; font-size:clamp(19px,2.9vw,25px); line-height:1.75; }
+#handal .pd .mid { font-family:'Noto Serif KR',serif; font-size:clamp(16px,2.3vw,20px); line-height:1.85; }
+#handal .pd .small { font-size:15px; line-height:1.9; color:var(--mute); }
+#handal .pd .star { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:22px; color:var(--yellow); margin-bottom:8px; }
+#handal .pd .gap { height:56px; } #handal .pd .gap2 { height:32px; }
+#handal .pd img { width:100%; margin:0 auto; }
+#handal .pd .photo { box-shadow:0 20px 50px rgba(0,0,0,.55); }
+#handal .pd .bleed { width:calc(100% + 12%); margin:0 -6%; max-width:none; }
+/* 정보표 */
+#handal .pd .title { display:flex; align-items:flex-end; gap:22px; text-align:left; }
+#handal .pd .title b { font-family:'Noto Serif KR',serif; font-weight:700; font-size:clamp(72px,13vw,110px); line-height:1; color:var(--red); }
+#handal .pd .title span { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:18px; line-height:1.6; padding-bottom:10px; color:var(--mute); }
+#handal .pd .table { border:1px solid var(--line); text-align:left; margin-top:36px; }
+#handal .pd .row { display:flex; } #handal .pd .row + .row { border-top:1px solid var(--line); }
+#handal .pd .row > div { flex:1; padding:20px 22px; font-size:15.5px; line-height:1.9; }
+#handal .pd .row > div + div { border-left:1px solid var(--line); }
+#handal .pd .table em { display:block; font-style:normal; font-size:12px; letter-spacing:.25em; color:var(--yellow); margin-bottom:4px; }
+/* 단계 */
+#handal .pd .step { display:flex; gap:20px; align-items:flex-start; background:#1B1A18; padding:22px 26px; text-align:left; margin-top:12px; }
+#handal .pd .step b { font-family:'Cormorant Garamond',serif; font-size:34px; line-height:1; color:var(--yellow); min-width:22px; }
+#handal .pd .step p { font-size:16.5px; line-height:1.75; padding-top:4px; }
+#handal .pd .answer { border:1px solid var(--yellow); padding:32px 26px; margin-top:36px; }
+#handal .pd .answer p { font-size:16.5px; line-height:1.8; margin-top:8px; }
+/* 3칸 */
+#handal .pd .three { display:flex; gap:14px; text-align:left; }
+#handal .pd .three > div { flex:1; border:1px solid var(--line); padding:24px 20px; }
+#handal .pd .three h3 { font-family:'Noto Serif KR',serif; font-size:21px; color:var(--yellow); margin-bottom:10px; }
+#handal .pd .three p { font-size:14.5px; line-height:1.8; color:var(--mute); }
+/* 실·압정 */
+#handal .pd .kit { display:flex; justify-content:center; gap:56px; margin:40px 0 30px; font-size:15px; }
+#handal .pd .kit > div { display:flex; flex-direction:column; align-items:center; gap:12px; }
+#handal .pd .sw { display:flex; gap:12px; height:22px; align-items:center; }
+#handal .pd .sw i { display:block; width:44px; height:10px; }
+#handal .pd .sw.dot i { width:20px; height:20px; border-radius:50%; }
+/* 구성과 가격 */
+#handal .pd .cards { display:flex; gap:18px; text-align:left; margin-top:40px; }
+#handal .pd .card { flex:1; border:1px solid var(--line); padding:28px 24px; display:flex; flex-direction:column; }
+#handal .pd .card.rec { border-color:var(--yellow); }
+#handal .pd .card small { font-size:12px; letter-spacing:.3em; color:var(--mute); }
+#handal .pd .card.rec small { color:var(--yellow); }
+#handal .pd .card h3 { font-family:'Noto Serif KR',serif; font-size:23px; margin:6px 0 14px; }
+#handal .pd .card li { list-style:none; font-size:14.5px; line-height:1.9; color:var(--mute); }
+#handal .pd .card .price { font-family:'Noto Serif KR',serif; font-size:30px; font-weight:700; margin-top:auto; padding-top:22px; }
+#handal .pd .card.rec .price { color:var(--yellow); }
+#handal .pd .ship { margin-top:26px; font-size:15px; line-height:2; color:var(--mute); }
+#handal .pd .ship b { color:var(--ink); font-weight:500; margin-right:8px; }
+#handal .pd .list p { font-family:'Noto Serif KR',serif; font-size:clamp(16px,2.3vw,19px); line-height:2.3; }
+#handal .pd .author { border-top:2px solid var(--red); background:#1B1A18; padding:46px 26px; margin-top:36px; }
+#handal .pd .author p { font-family:'Noto Serif KR',serif; font-size:17px; line-height:2; }
+#handal .pd .notice { border:1px solid var(--line); text-align:left; padding:30px 28px; margin-top:22px; }
+#handal .pd .notice h3 { font-size:14px; letter-spacing:.2em; color:var(--yellow); margin:22px 0 6px; font-weight:500; }
+#handal .pd .notice h3:first-child { margin-top:0; }
+#handal .pd .notice p { font-size:14.5px; line-height:1.75; padding-left:12px; text-indent:-12px; margin:6px 0; color:var(--mute); }
+#handal .pd .notice p b { color:var(--ink); font-weight:500; }
+#handal .pd .notice a { color:var(--yellow); text-decoration:underline; }
+@media (max-width:600px) {
+  #handal .pd section { padding:80px 6%; }
+  #handal .pd .cards, #handal .pd .three { flex-direction:column; }
+  #handal .pd .row { flex-direction:column; } #handal .pd .row > div + div { border-left:0; border-top:1px solid var(--line); }
+  #handal .pd .kit { gap:28px; }
+}
+</style>
+
+<div class="pd">
+
+<section style="padding-top:80px">
+  <div class="label up">ORDER-PUZZLE MYSTERY</div>
+  <img src="images/seoul/cover.jpg" class="photo wipe" style="width:72%;margin:36px auto 48px" alt="서울 표지">
+  <div class="mid rise">백 장의 낱장, 다섯 번의 살인.<br>순서를 맞추는 사람만 <span class="r">범인</span>을 만납니다.</div>
+  <div class="countdown up"></div>
+</section>
+
+<section class="alt">
+  <h2 class="blur" style="letter-spacing:.12em">어느 비 오는 밤,</h2>
+  <div class="gap"></div>
+  <img src="images/seoul/hallway.jpg" class="up" style="width:84%" alt="비 오는 밤 복도">
+  <div class="gap"></div>
+  <div class="big rise">치킨을 기다리던 남자는<br><span class="r">노크 소리</span>에 문을 열었습니다.</div>
+  <div class="gap2"></div>
+  <div class="big rise">문밖에 선 사람은<br>배달원이 아니었습니다.</div>
+</section>
+
+<section style="padding-top:0">
+  <img src="images/seoul/map.jpg" class="bleed" style="height:520px;object-fit:cover;object-position:50% 58%" alt="강력반 벽의 지도와 빨간 핀">
+  <div class="gap"></div>
+  <div class="big rise">묵천경찰서 강력반 벽에는<br>낡은 지도 한 장이 붙어 있습니다.</div>
+  <div class="gap2"></div>
+  <div class="big rise">그 위에 <span class="r">빨간 핀</span>이 하나씩 늘어갑니다.</div>
+  <div class="gap2"></div>
+  <div class="small up">사건은 갈수록 깔끔해지고,<br>범인은 갈수록 능숙해집니다.</div>
+</section>
+
+<section class="alt">
+  <h2 class="rise">그런데 이 책은,<br><span class="y">100 페이지가 뒤죽박죽입니다.</span></h2>
+  <div class="gap"></div>
+  <img src="images/seoul/board.jpg" class="up" alt="보드에 꽂은 낱장과 색실">
+  <div class="gap"></div>
+  <div class="mid up" style="color:var(--mute)">쪽 번호도, 날짜도 없습니다.<br>단서는 오직 문장 안에 있습니다.</div>
+  <div class="gap2"></div>
+  <div class="big rise">백 장을 바른 순서로 맞추는 순간,<br>당신은 <span class="r">범인의 얼굴</span>을 보게 됩니다.</div>
+</section>
+
+<section style="text-align:left">
+  <div class="title up"><b>서울</b><span>한달 장편 · Case No. 1<br>The killer is still among us.</span></div>
+  <div class="table up">
+    <div class="row"><div><em>인원</em>1명 이상 (함께 추리 가능)</div><div><em>시간</em>약 3시간 (제한 없음)</div></div>
+    <div class="row"><div><em>구성</em>A5 낱장 100장 (단면 인쇄, 순서를 섞어 담음)<br>A5 6공 링 바인더 1개<br><span class="y">선택</span> 압정 50개 + 실 5색 (색마다&nbsp;5&nbsp;m)</div></div>
+    <div class="row"><div><em>권장 연령</em>15세 이상 (살인 사건을 다룹니다)</div></div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="star">How to read</div>
+  <h2 class="blur">이렇게 읽습니다</h2>
+  <div class="gap2"></div>
+  <div class="stagger">
+    <div class="step"><b>1</b><p>바인더에서 낱장을 꺼냅니다. 처음부터 순서가 섞여 있습니다.</p></div>
+    <div class="step"><b>2</b><p>한 장씩 읽으며 단서를 모읍니다. 형사 '나'의 눈으로 다섯 사건을 따라갑니다.</p></div>
+    <div class="step"><b>3</b><p>앞뒤가 이어지는 장을 찾아 바른 순서로 바인더에 다시 끼웁니다.</p></div>
+    <div class="step"><b>4</b><p>순서가 맞으면 책 속에 숨은 <span class="y">한 문장</span>이 나타납니다.</p></div>
+  </div>
+  <div class="answer up">
+    <div class="big">답은 책 안에 있습니다.</div>
+    <p id="answerNote"></p>
+  </div>
+  <div class="gap2"></div>
+  <div class="small up">혼자 천천히 읽어도 좋고,<br>여럿이 낱장을 나눠 들고 토론해도 좋습니다.</div>
+</section>
+
+<section>
+  <div class="star">Ring binder</div>
+  <h2 class="blur">다 풀고 나면, 한 권의 책이 됩니다</h2>
+  <div class="gap2"></div>
+  <div class="big rise"><span class="y">링 바인더</span>라서 가능합니다.</div>
+  <div class="gap"></div>
+  <div class="three stagger">
+    <div><h3>풀기</h3><p>낱장을 빼고 끼우며 마음대로 순서를 바꿉니다. 틀려도 얼마든지 다시.</p></div>
+    <div><h3>완성</h3><p>추리가 끝나면 정답 순서대로 정리해 두세요. 처음부터 끝까지 이어 읽는 소설이 됩니다.</p></div>
+    <div><h3>소장</h3><p>책장에 꽂아 두고, 다시 섞어 친구에게 문제를 내 보세요.</p></div>
+  </div>
+  <div class="gap"></div>
+  <div class="mid rise">한 번 읽고 끝나는 게임이 아니라,<br>내 손으로 완성한 <span class="y">한 권의 추리소설</span>이 남습니다.</div>
+</section>
+
+<section class="alt">
+  <div class="star">Think like a detective</div>
+  <h2 class="blur">형사처럼 추리하기</h2>
+  <div class="small">압정·실 세트 (선택)</div>
+  <div class="gap2"></div>
+  <div class="big rise">낱장을 벽이나 보드에 꽂고,<br><span class="r">실</span>로 시간을 이어 보세요.</div>
+  <div class="gap"></div>
+  <img src="images/seoul/set.jpg" class="bleed up" alt="압정과 색실 세트">
+  <div class="kit up">
+    <div><div class="sw"><i style="background:#E8C21E"></i><i style="background:#D93A2B"></i><i style="background:#2F7FD0"></i><i style="background:#2E8B4A"></i><i style="background:#FAFAF7"></i></div><span><b>실</b> 다섯 색 · 색마다 5&nbsp;m</span></div>
+    <div><div class="sw dot"><i style="background:#E8C21E"></i><i style="background:#D93A2B"></i><i style="background:#2F7FD0"></i><i style="background:#2E8B4A"></i><i style="background:#FAFAF7"></i></div><span><b>압정</b> 같은 다섯 색 · 50개</span></div>
+  </div>
+  <div class="mid up" style="font-size:17px">노랑·빨강·파랑·초록·하양, 다섯 빛깔의 실을 색마다 5&nbsp;m씩 드립니다.<br>다섯 사건에 한 색씩 정해 이으면 흐름이 한눈에 보입니다.<br>압정도 실과 같은 다섯 색을 섞어 50개 드립니다.</div>
+</section>
+
+<section>
+  <div class="star">Choose your case</div>
+  <h2 class="blur">구성과 가격</h2>
+  <img src="images/seoul/gift.jpg" class="photo up" style="margin-top:40px" alt="서울 구성품">
+  <div class="cards stagger" id="cards"></div>
+  <div class="ship up" id="ship"></div>
+  <div class="countdown up"></div>
+</section>
+
+<section class="alt">
+  <div class="star">For you</div>
+  <h2 class="blur">이런 분께 권합니다</h2>
+  <div class="gap2"></div>
+  <div class="list stagger">
+    <p>추리소설을 읽다 범인을 먼저 맞히고 싶었던 분</p>
+    <p>머더미스터리를 좋아하지만 사람 모으기가 어려운 분</p>
+    <p>휴대폰 없이 종이로 오래 몰입하고 싶은 분</p>
+  </div>
+</section>
+
+<section>
+  <div class="star">The author</div>
+  <h2 class="blur">만든 사람</h2>
+  <div class="author up">
+    <div style="font-family:'Noto Serif KR',serif;font-size:28px;font-weight:700;letter-spacing:.3em;margin-bottom:24px">한 달</div>
+    <p>추리소설을 좋아하는 평범한 직장인입니다.<br>8년 동안 추리소설을 읽고 또 읽었습니다.<br>그러다 생각했습니다.<br>"읽는 사람이 직접 맞춰 가는 이야기라면<br>더 재미있지 않을까?"<br><br>그래서 퍼즐과 추리소설을 하나로 엮었습니다.<br>흩어진 백 장 속에서, 범인을 찾아 주세요.</p>
+  </div>
+</section>
+
+<section class="alt" style="padding-top:80px">
+  <h2 style="font-size:24px">꼭 읽어 주세요</h2>
+  <div class="notice up" id="notice"></div>
+</section>
+
+</div>
+
+<script>
+  const b = BOOKS[0];
+  answerNote.innerHTML = `정답은 <b class="y">${b.answer.date}</b>,<br>한달 홈페이지 정답 페이지에서 공개합니다.`;
+  cards.innerHTML = b.rewards.map(r => `<div class="card${r.rec ? ' rec' : ''}"><small>${r.rec ? '추천' : '기본'}</small><h3>${r.name}</h3>
+    <ul>${r.items.map(i => `<li>${i}</li>`).join('')}</ul><div class="price">${r.price}</div></div>`).join('');
+  ship.innerHTML = `<b>배송비</b>${b.shipping}<br><b>발송 시작 예정</b>${b.shipDate}<br>한 권은 딱 한 달만 구매할 수 있습니다.`;
+  notice.innerHTML = `
+    <h3>책에 대해</h3>
+    <p>· <b>낱장이 섞여 있는 것은 파본이 아닙니다.</b> 처음부터 순서를 섞어 보내 드립니다.</p>
+    <p>· 정답지는 따로 들어 있지 않습니다. 정답은 ${b.answer.date} 홈페이지에서 공개합니다.</p>
+    <p>· 판매 기간이 끝나면 다시 판매하지 않습니다.</p>
+    <h3>배송</h3>
+    <p>· 배송비 ${b.shipping} · 대한민국 전 지역</p>
+    <p>· 발송 시작 예정일은 ${b.shipDate}입니다. 출고 뒤 주말·공휴일을 빼고 2~5일 걸립니다. (택배사 사정으로 늦어질 수 있습니다)</p>
+    <h3>교환</h3>
+    <p>· 인쇄 불량, 찢김, 낱장 누락, 바인더 고리 불량, 구성품 누락은 무료로 교환하거나 빠진 것을 보내 드립니다.</p>
+    <p>· 책을 받은 날부터 7일 안에 사진과 함께 <a href="${CONTACT.kakaoLink}" target="_blank" rel="noopener">카카오톡 채널(${CONTACT.kakao})</a> 또는 메일(${CONTACT.email})로 알려 주세요.</p>
+    <h3>반품</h3>
+    <p>· 단순 변심 반품: 받은 날부터 7일 안에 가능합니다. (반품 배송비 3,000원은 고객 부담)</p>
+    <p>· 상품 하자, 잘못 보낸 경우, 배송 중 파손: 반품 배송비는 한달이 부담합니다.</p>
+    <p>· 포장을 뜯고 낱장을 꺼내 읽기 시작한 경우, 낱장에 필기를 하거나 압정 구멍을 낸 경우, 사용 흔적이 있거나 구성품·포장이 훼손된 경우에는 반품이 어렵습니다.</p>
+    <h3>안전</h3>
+    <p>· 살인 사건을 다루고 있어 15세 이상을 권합니다.</p>
+    <p>· 압정은 끝이 뾰족합니다. 어린이 손이 닿지 않는 곳에서 사용해 주세요. 압정은 다섯 색이 섞여 들어갑니다.</p>
+    <p>· 등장하는 지역·인물·사건은 모두 지어낸 것입니다.</p>
+    <p>· 페이지 속 사진은 연출 컷입니다. 실제 구성품과 색이나 모양이 조금 다를 수 있습니다.</p>`;
+</script>

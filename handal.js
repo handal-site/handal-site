@@ -35,7 +35,7 @@
     });
   };
   let queued = false;
-  const find = () => { if (!queued) { queued = true; setTimeout(() => { queued = false; scan(document); }, 50); } };
+  const find = () => { if (!queued) { queued = true; setTimeout(() => { queued = false; scanAll(document); }, 50); } };
 
   // 글꼴·모양·책 정보는 한 번만 받음
   const add = (tag, attrs) => new Promise(ok => {
@@ -49,7 +49,21 @@
     add('link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Noto+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@400;600;700&display=swap' }),
     add('script', { src: BASE + 'assets/books.js?v=' + Date.now() }), // 매달 바뀌니 늘 새로 받음
   ]);
-  scan(document);
+  // 자사몰 상품 페이지(shop_view?idx=…): books.js에서 link가 이 상품인 책을 찾아
+  // 아임웹 상세정보 칸(PC·모바일)을 그 책의 detail 페이지로 바꿔 채움. 아임웹 칸에 쓴 글은 가려짐
+  const idx = location.pathname === '/shop_view' && new URLSearchParams(location.search).get('idx');
+  const shop = () => idx && loadShared().then(() => {
+    const book = (window.BOOKS || []).find(b => b.detail && new URL(b.link, location.href).searchParams.get('idx') === idx);
+    if (!book) return;
+    document.querySelectorAll('.shop_view_body').forEach(body => {
+      if (!body.children.length || body.querySelector('#handal')) return; // 아임웹이 아직 안 채웠거나 이미 넣음
+      body.replaceChildren(Object.assign(document.createElement('div'), { id: 'handal' }));
+      body.firstChild.dataset.page = book.detail;
+      mount(body.firstChild);
+    });
+  });
+  const scanAll = node => { scan(node); shop(); };
+  scanAll(document);
   new MutationObserver(find).observe(document.documentElement, { childList: true, subtree: true });
 
 async function start(root, outer) {
@@ -105,6 +119,7 @@ async function start(root, outer) {
   });
 
   // 머리 메뉴 (코르디아식): 가운데 로고(누르면 홈), 메뉴는 양쪽에 둘씩, 아래 선. 영상 위에 투명하게 얹힘
+  const embed = !LINKS[page]; // 메뉴에 없는 페이지(상품 상세)는 아임웹 칸 안에 그대로 둠
   const a = (name, label) => `<a href="${link(name)}"${name === page ? ' class="here"' : ''}>${label}</a>`;
   const head = document.createElement('header');
   head.className = 'hd-head';
@@ -114,7 +129,7 @@ async function start(root, outer) {
       <nav class="hd-r">${a('answer', '정답')}${a('contact', '문의')}</nav>
       <button class="hd-menu" aria-label="메뉴 열기"><i></i><i></i></button>
     </div>`;
-  root.prepend(head);
+  if (!embed) root.prepend(head);
   head.querySelector('.hd-menu').addEventListener('click', () => head.classList.toggle('open'));
   // 조금만 내려도 메뉴를 밝은 바탕·검정 글씨로 바꿔 아래 칸과 뚜렷하게 나눔
   const hasHero = !!root.querySelector('.hero, .page-hero');
@@ -154,7 +169,7 @@ async function start(root, outer) {
     // 첫 화면은 아임웹 메뉴 높이만큼 줄여서 한 화면에 딱 맞게
     root.style.setProperty('--top', Math.max(0, outer.getBoundingClientRect().top + scrollY) / z + 'px');
   };
-  bleed(); addEventListener('resize', bleed); outer.parentElement && new ResizeObserver(bleed).observe(outer.parentElement);
+  if (!embed) bleed(), addEventListener('resize', bleed); !embed && outer.parentElement && new ResizeObserver(bleed).observe(outer.parentElement);
 
   if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   const speedEls = [...root.querySelectorAll('[data-speed]')];
