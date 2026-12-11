@@ -62,6 +62,7 @@
       mount(body.firstChild);
     });
   });
+  if (idx) add('link', { rel: 'stylesheet', href: BASE + 'assets/shop.css?v=' + Date.now() }); // 상품 페이지 위쪽(아임웹 부분) 모양
   const scanAll = node => { scan(node); shop(); };
   scanAll(document);
   new MutationObserver(find).observe(document.documentElement, { childList: true, subtree: true });

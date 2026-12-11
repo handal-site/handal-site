@@ -1,0 +1,15 @@
+/* 아임웹 자사몰 상품 페이지(shop_view) 위쪽 모양. handal.js가 상품 페이지에서만 불러옵니다.
+   홈페이지와 같은 색: 검정 #121212 · 크림 #F2EEE6 · 노랑 #F2C230 · 빨강 #D7262E */
+body.shop_view .view_tit { font-family:'Noto Serif KR',serif !important; font-weight:700 !important; font-size:34px !important; letter-spacing:.04em; color:#F2EEE6 !important; }
+body.shop_view .real_price { font-family:'Noto Serif KR',serif; font-weight:700; font-size:26px; color:#F2C230 !important; }
+body.shop_view .prod-detail-section__item, body.shop_view .prod-detail-section__item * { color:#B9B4AB !important; }
+body.shop_view .prod-detail-section__label { color:#8A857D !important; }
+body.shop_view .prod-detail-section__item .text-bold { color:#F2EEE6 !important; }
+/* 구매하기: 노랑 바탕 검정 글씨 / 장바구니: 테두리만 */
+body.shop_view .btn.buy, body.shop_view ._btn_buy { background:#F2C230 !important; border-color:#F2C230 !important; color:#121212 !important; font-weight:700; letter-spacing:.08em; }
+body.shop_view .btn.buy:hover, body.shop_view ._btn_buy:hover { background:#D7262E !important; border-color:#D7262E !important; color:#fff !important; }
+body.shop_view .btn.cart, body.shop_view ._btn_cart { background:transparent !important; border-color:#F2EEE6 !important; color:#F2EEE6 !important; }
+/* 옵션 고르는 칸 */
+body.shop_view .form-select-wrap .dropdown-toggle { background:#1B1A18 !important; border-color:#3A3833 !important; color:#F2EEE6 !important; }
+body.shop_view .form-select-wrap .dropdown-menu { background:#1B1A18 !important; border-color:#3A3833 !important; }
+body.shop_view .form-select-wrap .dropdown-menu * { color:#F2EEE6 !important; }
