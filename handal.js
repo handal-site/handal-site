@@ -44,7 +44,7 @@
     document.head.appendChild(el);
   });
   let shared;
-  const CSS = BASE + 'assets/site.css?v=16';
+  const CSS = BASE + 'assets/site.css?v=17';
   const loadShared = () => shared ||= Promise.all([
     add('link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Noto+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@400;600;700&display=swap' }),
     add('script', { src: BASE + 'assets/books.js?v=' + Date.now() }), // 매달 바뀌니 늘 새로 받음
@@ -146,6 +146,10 @@ async function start(root, outer) {
       <nav class="hd-l">${a('book', '이달의 책')}${a('how', '읽는 법')}</nav>
       <a class="hd-logo" href="${link('home')}"><b>한달</b><small>HANDAL · ONE CASE A MONTH</small></a>
       <nav class="hd-r">${a('answer', '정답')}${a('contact', '문의')}</nav>
+      <div class="hd-icons">
+        <a href="/shop_mypage" aria-label="로그인·마이페이지"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></a>
+        <a href="/shop_cart" aria-label="장바구니"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></a>
+      </div>
       <button class="hd-menu" aria-label="메뉴 열기"><i></i><i></i></button>
     </div>`;
   if (!embed || page === 'bar') root.prepend(head);
