@@ -79,6 +79,7 @@
     document.body.prepend(bar); mount(bar);
     document.head.append(Object.assign(document.createElement('style'), { textContent: '#doz_header_wrap{display:none!important}' })); // 아임웹 기본 머리 메뉴는 숨김
     add('link', { rel: 'stylesheet', href: BASE + 'assets/member.css?v=' + Date.now() }); // 로그인·회원가입 화면 모양
+    if (/mypage/.test(location.pathname)) darkMypage();
   }
   const scanAll = node => { scan(node); shop(); pay(); };
   scanAll(document);
@@ -223,4 +224,20 @@ async function start(root, outer) {
     requestAnimationFrame(frame);
   })();
 }
+
+  // 마이페이지: 아임웹이 밝은 색으로 그려서, 밝은 바탕은 어둡게·어두운 글씨는 밝게 바꿈 (선택자를 몰라도 되게 색으로 판단)
+  function darkMypage() {
+    const lum = c => { const m = c.match(/[\d.]+/g); if (!m || (m[3] !== undefined && +m[3] < .5)) return -1; return (0.299 * m[0] + 0.587 * m[1] + 0.114 * m[2]) / 255; };
+    const fix = () => {
+      for (const el of [document.body, ...document.body.querySelectorAll('*')]) {
+        if (el.closest('#handal, svg') && el !== document.body) continue;
+        const cs = getComputedStyle(el), bg = lum(cs.backgroundColor), fg = lum(cs.color);
+        if (bg > .85) el.style.setProperty('background-color', el === document.body || bg < .97 ? '#121212' : '#1B1A18', 'important');
+        if (fg >= 0 && fg < .55) el.style.setProperty('color', '#F2EEE6', 'important');
+        if (lum(cs.borderTopColor) > .8 || lum(cs.borderBottomColor) > .8) el.style.setProperty('border-color', '#3A3833', 'important');
+      }
+    };
+    let t; new MutationObserver(() => { clearTimeout(t); t = setTimeout(fix, 150); }).observe(document.body, { childList: true, subtree: true });
+    fix();
+  }
 })();
