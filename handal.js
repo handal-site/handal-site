@@ -6,7 +6,7 @@
 // 글·사진·영상은 모두 깃허브에 있어서, 바꿀 때 아임웹은 건드리지 않아도 됩니다.
 (() => {
   // 아임웹 메뉴 주소. 아임웹에서 메뉴 주소를 다르게 정했으면 여기만 고칩니다.
-  const LINKS = { home: '/', book: '/book', how: '/how', answer: '/answer', contact: '/contact' };
+  const LINKS = { home: '/', book: '/book', how: '/how', answer: '/answer', contact: '/contact', refund: '/refund' };
   if (window.__handalOn) return; // 두 번 불려도 한 번만 동작
   window.__handalOn = true;
   const BASE = document.currentScript.src.replace(/[^/]*$/, '');
