@@ -237,7 +237,7 @@ async function start(root, outer) {
         if (lum(cs.borderTopColor) > .8 || lum(cs.borderBottomColor) > .8) el.style.setProperty('border-color', '#3A3833', 'important');
       }
     };
-    let t; new MutationObserver(() => { clearTimeout(t); t = setTimeout(fix, 150); }).observe(document.body, { childList: true, subtree: true });
+    let t; new MutationObserver(() => { clearTimeout(t); t = setTimeout(fix, 150); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'] }); // 아임웹이 다시 그려도 또 바꿈
     fix();
   }
 })();
