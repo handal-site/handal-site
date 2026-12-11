@@ -257,3 +257,20 @@
   #handal .shelf h4 { font-size:16px; }
   #handal .shelf small { font-size:11px; }
 }
+
+/* 남은 기간 시계 (handal.js가 채움) */
+#handal .countdown { display:flex; flex-direction:column; align-items:center; gap:4px; margin-top:30px; text-align:center; }
+#handal .countdown.left { align-items:flex-start; text-align:left; }
+#handal .countdown .cd-label { font-family:'Noto Sans KR',sans-serif; font-size:13px; letter-spacing:.22em; color:var(--yellow, var(--red)); }
+#handal .countdown .cd-time { font-family:'Cormorant Garamond',serif; font-size:clamp(34px,3.6vw,52px); line-height:1.1; letter-spacing:.05em; font-variant-numeric:lining-nums tabular-nums; }
+#handal .countdown .cd-time b { font-weight:600; margin-right:.4em; color:var(--yellow, var(--red)); }
+#handal .countdown .cd-date { font-size:12px; letter-spacing:.14em; opacity:.7; }
+#handal .tint .countdown .cd-label, #handal .tint .countdown .cd-time b { color:var(--red); }
+#handal .page-hero .countdown { margin-top:22px; }
+@media (max-width:760px) {
+  /* 휴대폰: 시계가 아래 버튼과 겹치지 않게 첫 화면 글씨를 위로 올리고 시계를 조금 작게 */
+  #handal .hero .hero-copy { justify-content:flex-start; padding-top:clamp(96px, 15vh, 140px); }
+  #handal .countdown { margin-top:20px; }
+  #handal .countdown .cd-time { font-size:34px; }
+  #handal .hero-bottom .scroll { display:none; }   /* 작은 휴대폰에서 시계와 겹쳐서 뺌 (버튼은 그대로) */
+}

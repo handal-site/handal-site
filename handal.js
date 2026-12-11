@@ -44,7 +44,7 @@
     document.head.appendChild(el);
   });
   let shared;
-  const CSS = BASE + 'assets/site.css?v=14';
+  const CSS = BASE + 'assets/site.css?v=15';
   const loadShared = () => shared ||= Promise.all([
     add('link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Noto+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@400;600;700&display=swap' }),
     add('script', { src: BASE + 'assets/books.js?v=' + Date.now() }), // 매달 바뀌니 늘 새로 받음
@@ -78,6 +78,31 @@ async function start(root, outer) {
   root.querySelectorAll('img[src], source[src]').forEach(el => el.setAttribute('src', abs(el.getAttribute('src'))));
   root.querySelectorAll('a[href^="@"]').forEach(a => a.href = link(a.getAttribute('href').slice(1)));
   root.querySelectorAll('video').forEach(v => { v.querySelector('source').addEventListener('error', () => v.remove()); v.load(); });
+
+  // 남은 기간 시계: class="countdown" 칸마다. 날짜는 books.js 맨 위 책의 openAt(시작)·closeAt(마감)
+  const book = BOOKS[0], ms = s => s ? new Date(s).getTime() : NaN;
+  const kst = t => {                                     // 한국 시간으로 '12월 22일 오후 4시' (분이 있으면 '4시 30분')
+    const k = new Date(t + 9 * 3600e3), h = k.getUTCHours(), m = k.getUTCMinutes();
+    return `${k.getUTCMonth() + 1}월 ${k.getUTCDate()}일 ${h < 12 ? '오전' : '오후'} ${h % 12 || 12}시${m ? ` ${m}분` : ''}`;
+  };
+  const pad = n => String(n).padStart(2, '0');
+  root.querySelectorAll('.countdown').forEach(el => {
+    const open = ms(book.openAt), close = ms(book.closeAt);
+    if (isNaN(open) && isNaN(close)) return el.remove();
+    const tick = () => {
+      const now = Date.now();
+      const [label, to] = now < open ? [`${book.where || ''} 오픈까지`.trim(), open] : now < close ? ['구매 마감까지', close] : [];
+      if (!to) {
+        el.innerHTML = `<span class="cd-label">${now >= close ? 'CASE CLOSED · 판매가 끝났습니다' : '지금 구매할 수 있습니다'}</span>`;
+        return;
+      }
+      const left = Math.max(0, Math.floor((to - now) / 1000)), d = Math.floor(left / 86400);
+      el.innerHTML = `<span class="cd-label">${label}</span>`
+        + `<span class="cd-time"><b>${d ? 'D-' + d : 'D-DAY'}</b>${pad(Math.floor(left % 86400 / 3600))}:${pad(Math.floor(left % 3600 / 60))}:${pad(left % 60)}</span>`
+        + `<span class="cd-date">${kst(to)}${to === open ? ' 오픈' : ' 마감'}</span>`;
+    };
+    tick(); setInterval(tick, 1000);
+  });
 
   // 머리 메뉴 (코르디아식): 가운데 로고(누르면 홈), 메뉴는 양쪽에 둘씩, 아래 선. 영상 위에 투명하게 얹힘
   const a = (name, label) => `<a href="${link(name)}"${name === page ? ' class="here"' : ''}>${label}</a>`;
