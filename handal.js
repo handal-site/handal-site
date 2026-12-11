@@ -72,6 +72,13 @@
     box.dataset.page = 'checkout';
     terms.before(box); mount(box);
   };
+  // 우리 페이지가 아닌 곳(상품·장바구니·결제·로그인 등)에도 맨 위에 한달 메뉴를 붙임
+  if (!Object.values(LINKS).includes(location.pathname.replace(/\/$/, '') || '/') && document.body) {
+    const bar = Object.assign(document.createElement('div'), { id: 'handal' });
+    bar.dataset.page = 'bar';
+    document.body.prepend(bar); mount(bar);
+    document.head.append(Object.assign(document.createElement('style'), { textContent: '#doz_header_wrap{display:none!important}' })); // 아임웹 기본 머리 메뉴는 숨김
+  }
   const scanAll = node => { scan(node); shop(); pay(); };
   scanAll(document);
   new MutationObserver(find).observe(document.documentElement, { childList: true, subtree: true });
@@ -141,7 +148,11 @@ async function start(root, outer) {
       <nav class="hd-r">${a('answer', '정답')}${a('contact', '문의')}</nav>
       <button class="hd-menu" aria-label="메뉴 열기"><i></i><i></i></button>
     </div>`;
-  if (!embed) root.prepend(head);
+  if (!embed || page === 'bar') root.prepend(head);
+  if (page === 'bar') { // 메뉴가 화면 위에 떠 있으니 그 높이만큼 자리를 비워 둠
+    const fit = () => outer.style.height = head.offsetHeight + 'px';
+    fit(); new ResizeObserver(fit).observe(head);
+  }
   head.querySelector('.hd-menu').addEventListener('click', () => head.classList.toggle('open'));
   // 조금만 내려도 메뉴를 밝은 바탕·검정 글씨로 바꿔 아래 칸과 뚜렷하게 나눔
   const hasHero = !!root.querySelector('.hero, .page-hero');
