@@ -6,7 +6,7 @@
 // 글·사진·영상은 모두 깃허브에 있어서, 바꿀 때 아임웹은 건드리지 않아도 됩니다.
 (() => {
   // 아임웹 메뉴 주소. 아임웹에서 메뉴 주소를 다르게 정했으면 여기만 고칩니다.
-  const LINKS = { home: '/', book: '/book', how: '/how', answer: '/answer', contact: '/contact', refund: '/refund' };
+  const LINKS = { home: '/', book: '/book', how: '/how', answer: '/answer', contact: '/contact' };
   if (window.__handalOn) return; // 두 번 불려도 한 번만 동작
   window.__handalOn = true;
   const BASE = document.currentScript.src.replace(/[^/]*$/, '');
@@ -44,10 +44,11 @@
     document.head.appendChild(el);
   });
   let shared;
-  const CSS = BASE + 'assets/site.css?v=15';
+  const CSS = BASE + 'assets/site.css?v=16';
   const loadShared = () => shared ||= Promise.all([
     add('link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Noto+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@400;600;700&display=swap' }),
     add('script', { src: BASE + 'assets/books.js?v=' + Date.now() }), // 매달 바뀌니 늘 새로 받음
+    add('script', { src: BASE + 'assets/policy.js?v=' + Date.now() }), // 취소·교환·환불 정책
   ]);
   // 자사몰 상품 페이지(shop_view?idx=…): books.js에서 link가 이 상품인 책을 찾아
   // 아임웹 상세정보 칸(PC·모바일)을 그 책의 detail 페이지로 바꿔 채움. 아임웹 칸에 쓴 글은 가려짐
@@ -63,7 +64,15 @@
     });
   });
   if (idx) add('link', { rel: 'stylesheet', href: BASE + 'assets/shop.css?v=' + Date.now() }); // 상품 페이지 위쪽(아임웹 부분) 모양
-  const scanAll = node => { scan(node); shop(); };
+  const pay = () => {
+    if (location.pathname !== '/shop_payment/' && location.pathname !== '/shop_payment') return;
+    const terms = document.querySelector('#terms-content');
+    if (!terms || terms.previousElementSibling?.matches('#handal')) return; // 아직 안 그려졌거나 이미 넣음
+    const box = Object.assign(document.createElement('div'), { id: 'handal' });
+    box.dataset.page = 'checkout';
+    terms.before(box); mount(box);
+  };
+  const scanAll = node => { scan(node); shop(); pay(); };
   scanAll(document);
   new MutationObserver(find).observe(document.documentElement, { childList: true, subtree: true });
 
@@ -71,7 +80,8 @@ async function start(root, outer) {
   const page = root.dataset.page || 'home';
   // 내 컴퓨터 미리보기(…/book.html)에서는 .html 파일끼리 잇습니다
   const local = /\.html$/.test(location.pathname);
-  const link = name => local ? (name === 'home' ? 'index' : name) + '.html' : LINKS[name];
+  const link = n => { const [name, hash] = n.split('#'); // 'contact#refund'처럼 칸 이름을 붙일 수 있음
+    return (local ? (name === 'home' ? 'index' : name) + '.html' : LINKS[name]) + (hash ? '#' + hash : ''); };
   const abs = u => /^(https?:|data:|\/|#|mailto:|tel:)/.test(u) ? u : BASE + u;
 
   // 모양(CSS)은 우리 상자 안에 넣어야 들음
@@ -83,6 +93,7 @@ async function start(root, outer) {
   root.innerHTML = html.replace(/(src)="(?!\$)([^"]+)"/g, (m, a, u) => `${a}="${abs(u)}"`);
   // 글 채우기 코드는 이 위젯 안의 칸(id)만 보게 함 (PC·모바일 위젯이 같은 id를 가져서)
   const n = (window.__handal ||= []).push(root) - 1;
+  root.querySelectorAll('.policy').forEach(drawPolicy); // 정책 칸 (assets/policy.js)
   const vars = [...root.querySelectorAll('[id]')].map(el => el.id).filter(id => /^[a-zA-Z_]\w*$/.test(id))
     .map(id => `const ${id} = __r.querySelector('#${id}');`).join('');
   root.querySelectorAll('script').forEach(old => {
