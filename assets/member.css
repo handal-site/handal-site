@@ -28,3 +28,6 @@ body label input[type=checkbox]:checked + span::before {
 body label input[type=radio]:checked + span::before { background:#1B1A18 radial-gradient(circle, #F2C230 0 40%, transparent 45%) !important; border-color:#F2C230 !important; }
 /* 장바구니 '상품 둘러보기' 같은 아임웹 기본 버튼 */
 body .cart-brand-button { background:#F2C230 !important; color:#121212 !important; border-color:#F2C230 !important; }
+
+/* 아임웹 안내 창(회원탈퇴 확인 등)의 확인 버튼: 브랜드 색이 흰색이라 안 보이던 것 */
+body .modal .btn-primary, body .modal [class*="bg-brand"], body .modal-content .btn-primary { background:#D7262E !important; border-color:#D7262E !important; color:#fff !important; }
