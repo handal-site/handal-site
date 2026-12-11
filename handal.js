@@ -53,7 +53,7 @@
   // 아임웹 상세정보 칸(PC·모바일)을 그 책의 detail 페이지로 바꿔 채움. 아임웹 칸에 쓴 글은 가려짐
   const idx = location.pathname === '/shop_view' && new URLSearchParams(location.search).get('idx');
   const shop = () => idx && loadShared().then(() => {
-    const book = typeof BOOKS !== 'undefined' && BOOKS.find(b => b.detail && new URL(b.link, location.href).searchParams.get('idx') === idx);
+    const book = typeof BOOKS !== 'undefined' && BOOKS.find(b => b.detail && new URL(b.shop || b.link, location.href).searchParams.get('idx') === idx);
     if (!book) return;
     document.querySelectorAll('.shop_view_body').forEach(body => {
       if (!body.children.length || body.querySelector('#handal')) return; // 아임웹이 아직 안 채웠거나 이미 넣음

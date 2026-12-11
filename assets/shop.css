@@ -13,3 +13,5 @@ body.shop_view .btn.cart, body.shop_view ._btn_cart { background:transparent !im
 body.shop_view .form-select-wrap .dropdown-toggle { background:#1B1A18 !important; border-color:#3A3833 !important; color:#F2EEE6 !important; }
 body.shop_view .form-select-wrap .dropdown-menu { background:#1B1A18 !important; border-color:#3A3833 !important; }
 body.shop_view .form-select-wrap .dropdown-menu * { color:#F2EEE6 !important; }
+body.shop_view .form-select-wrap .dropdown-item { background:#1B1A18 !important; border-color:#3A3833 !important; }
+body.shop_view .form-select-wrap .dropdown-item:hover { background:#2A2824 !important; }
