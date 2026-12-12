@@ -9,7 +9,7 @@
   const LINKS = { home: '/', book: '/book', how: '/how', answer: '/answer', contact: '/contact' };
   if (window.__handalOn) return; // 두 번 불려도 한 번만 동작
   window.__handalOn = true;
-  const BASE = document.currentScript.src.replace(/[^/]*$/, '');
+  const BASE = window.__handalBase = document.currentScript.src.replace(/[^/]*$/, '');
 
   // 아임웹이 위젯을 화면에 그릴 때까지 기다렸다가 시작.
   // PC 위젯과 모바일 위젯이 한 페이지에 함께 있어도 각각 채웁니다.
@@ -44,11 +44,12 @@
     document.head.appendChild(el);
   });
   let shared;
-  const CSS = BASE + 'assets/site.css?v=21';
+  const CSS = BASE + 'assets/site.css?v=23';
   const loadShared = () => shared ||= Promise.all([
     add('link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Noto+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@400;600;700&display=swap' }),
     add('script', { src: BASE + 'assets/books.js?v=' + Date.now() }), // 매달 바뀌니 늘 새로 받음
     add('script', { src: BASE + 'assets/policy.js?v=' + Date.now() }), // 취소·교환·환불 정책
+    add('script', { src: BASE + 'assets/faq.js?v=' + Date.now() }), // 자주 묻는 질문 (문의 페이지·검색)
   ]);
   // 자사몰 상품 페이지(shop_view?idx=…): books.js에서 link가 이 상품인 책을 찾아
   // 아임웹 상세정보 칸(PC·모바일)을 그 책의 detail 페이지로 바꿔 채움. 아임웹 칸에 쓴 글은 가려짐
@@ -88,6 +89,66 @@
   const scanAll = node => { scan(node); shop(); pay(); };
   scanAll(document);
   new MutationObserver(find).observe(document.documentElement, { childList: true, subtree: true });
+
+// ── 사이트 검색 (머리 메뉴 돋보기) ──
+// 다섯 페이지의 글, 책 소개, 자주 묻는 질문(assets/faq.js), 환불 정책(assets/policy.js)을 한 번에 찾음.
+// 새 글을 넣어도 따로 할 일 없음: 검색창을 열 때 그때그때 읽어 옴.
+function search(root, head, page, link) {
+  const NAMES = { home: '홈', book: '이달의 책', how: '읽는 법', answer: '정답', contact: '문의' };
+  const parse = h => { const d = new DOMParser().parseFromString(h, 'text/html'); d.querySelectorAll('script,style').forEach(e => e.remove()); return d.body; };
+  const txt = h => parse(h).textContent.replace(/\s+/g, ' ').trim();
+  const BASE = window.__handalBase;
+  let docs;
+  const load = () => docs ||= Promise.all(Object.keys(NAMES).map(p => fetch(BASE + 'pages/' + p + '.html').then(r => r.text())
+      .then(h => [...parse(h).querySelectorAll('h1,h2,h3,h4,p,li,.ko')].map(e => e.textContent.replace(/\s+/g, ' ').trim())
+        .filter(t => t.length > 1).map(t => ({ kind: NAMES[p], title: NAMES[p] + ' 페이지', text: t, href: link(p) })))))
+    .then(pages => {
+      const seen = new Set();
+      return [
+        ...BOOKS.map(b => ({ kind: '책', title: '「' + b.title + '」', text: [b.story.join(' '), ...Object.values(b.facts)].join(' · '),
+          href: link(b === BOOKS[0] && b.status !== 'closed' ? 'book' : 'answer') })), // 정답 문장은 넣지 않음
+        ...FAQS().flatMap(([, list]) => list.map(([q, a]) => ({ kind: '자주 묻는 질문', title: q, text: txt(a), href: link('contact#faq'), q }))),
+        ...POLICY().map(([t, c]) => ({ kind: '환불 정책', title: t, text: txt(c), href: link('contact#refund') })),
+        ...pages.flat(),
+      ].filter(d => !seen.has(d.href + d.text) && seen.add(d.href + d.text));
+    });
+  const box = document.createElement('div');
+  box.className = 'hd-search'; box.hidden = true;
+  box.innerHTML = `<div class="hd-s-in"><div class="hd-s-bar"><input type="search" placeholder="무엇이 궁금하세요? (예: 배송, 정답, 환불)" aria-label="사이트 검색">`
+    + `<button class="hd-s-x" aria-label="검색 닫기">닫기</button></div><div class="hd-s-list" aria-live="polite"></div></div>`;
+  root.append(box);
+  const input = box.querySelector('input'), list = box.querySelector('.hd-s-list');
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const norm = s => s.toLowerCase().replace(/\s+/g, '');
+  const draw = async () => {
+    const terms = input.value.trim().split(/\s+/).map(norm).filter(Boolean);
+    if (!terms.length) return list.innerHTML = '';
+    const all = await load();
+    if (input.value.trim().split(/\s+/).map(norm).filter(Boolean).join() !== terms.join()) return; // 그사이 글자가 바뀜
+    const hits = all.filter(d => terms.every(t => norm(d.title + d.text).includes(t)))
+      .sort((a, b) => terms.some(t => norm(b.title).includes(t)) - terms.some(t => norm(a.title).includes(t))).slice(0, 30);
+    // 찾은 말 앞뒤로 조금만 보여 주고, 찾은 말은 표시함 (띄어쓰기가 달라도 찾음)
+    const re = new RegExp(terms.map(t => [...t].map(c => c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s*')).join('|'), 'gi');
+    const mark = s => esc(s).replace(re, m => `<mark>${m}</mark>`);
+    const cut = s => { re.lastIndex = 0; const i = Math.max(0, (s.search(re) || 0) - 30); return (i ? '…' : '') + s.slice(i, i + 110) + (s.length > i + 110 ? '…' : ''); };
+    list.innerHTML = hits.length ? hits.map((d, i) => `<a href="${d.href}" data-i="${i}"><small>${d.kind}</small><b>${mark(d.title)}</b><span>${mark(cut(d.text))}</span></a>`).join('')
+      : `<p class="hd-s-none">찾는 내용이 없습니다.<br><a href="${CONTACT.kakaoLink}" target="_blank" rel="noopener">카카오톡 채널로 물어보기 →</a></p>`;
+    list.onclick = e => {
+      const a = e.target.closest('[data-i]'); if (!a) return;
+      const d = hits[a.dataset.i];
+      if (d.q) sessionStorage.setItem('hd-q', d.q);
+      const to = new URL(a.href, location.href);
+      if (to.pathname === location.pathname) { e.preventDefault(); location.hash = to.hash; location.reload(); } // 같은 페이지면 다시 열어 그 칸을 보여 줌
+    };
+  };
+  let timer;
+  input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(draw, 150); });
+  const open = on => { box.hidden = !on; document.documentElement.style.overflow = on ? 'hidden' : ''; if (on) { head.classList.remove('open'); input.focus(); load(); } };
+  head.querySelector('.hd-find').addEventListener('click', e => { e.preventDefault(); open(true); });
+  box.querySelector('.hd-s-x').addEventListener('click', () => open(false));
+  box.addEventListener('click', e => e.target === box && open(false));
+  addEventListener('keydown', e => e.key === 'Escape' && !box.hidden && open(false));
+}
 
 async function start(root, outer) {
   const page = root.dataset.page || 'home';
@@ -150,7 +211,8 @@ async function start(root, outer) {
   // 로그인했는지: 아임웹이 쿠키(_imweb_login_state=Y)와 MEMBER_UID로 알려 줌
   const member = !!window.MEMBER_UID || /(^|;\s*)_imweb_login_state=Y/.test(document.cookie);
   const ICON = { me: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>',
-    cart: '<svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>' };
+    cart: '<svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>',
+    find: '<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>' };
   const head = document.createElement('header');
   head.className = 'hd-head';
   head.innerHTML = `<div class="hd-bar">
@@ -158,8 +220,9 @@ async function start(root, outer) {
       <a class="hd-logo" href="${link('home')}"><b>한달</b><small>HANDAL · ONE CASE A MONTH</small></a>
       <nav class="hd-r">${a('answer', '정답')}${a('contact', '문의')}${member ? '<a class="m-only" href="/shop_mypage">마이페이지</a><a class="m-only" href="/logout.cm">로그아웃</a>' : ''}</nav>
       <div class="hd-icons">
-        ${member ? `<a href="/shop_cart" aria-label="장바구니">${ICON.cart}</a><a class="desk-only" href="/shop_mypage" aria-label="마이페이지">${ICON.me}</a>`
+        ${member ? `<a href="/shop_mypage" aria-label="마이페이지">${ICON.me}</a><a href="/shop_cart" aria-label="장바구니">${ICON.cart}</a>`
                  : `<a href="/login?back_url=${encodeURIComponent(btoa(location.pathname))}" aria-label="로그인">${ICON.me}</a>`}
+        <a href="#" class="hd-find" role="button" aria-label="검색">${ICON.find}</a>
       </div>
       <button class="hd-menu" aria-label="메뉴 열기"><i></i><i></i></button>
     </div>`;
@@ -170,6 +233,7 @@ async function start(root, outer) {
     fit(); new ResizeObserver(fit).observe(head);
   }
   head.querySelector('.hd-menu').addEventListener('click', () => head.classList.toggle('open'));
+  search(root, head, page, link);
   // 조금만 내려도 메뉴를 밝은 바탕·검정 글씨로 바꿔 아래 칸과 뚜렷하게 나눔
   const hasHero = !!root.querySelector('.hero, .page-hero');
   const solid = () => head.classList.toggle('solid', !hasHero || scrollY > 10);

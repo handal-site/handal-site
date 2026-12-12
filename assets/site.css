@@ -295,7 +295,7 @@
 
 /* 머리 메뉴 오른쪽 끝: 로그인·마이페이지, 장바구니 (아임웹 주소) */
 #handal .hd-bar { position:relative; }
-#handal .hd-r { padding-right:84px; }
+#handal .hd-r { padding-right:122px; }
 #handal .hd-icons { position:absolute; right:0; bottom:14px; display:flex; gap:16px; }
 #handal .hd-icons a { display:block; width:22px; height:22px; }
 #handal .hd-icons svg { width:100%; height:100%; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
@@ -330,3 +330,32 @@
 #handal .faq-cats button.on { background:var(--yellow); border-color:var(--yellow); color:#121212; font-weight:700; }
 #handal .faq-group { display:none; }
 #handal .faq-group.on { display:block; }
+
+/* 휴대폰 머리 메뉴: 왼쪽 로고, 오른쪽에 사람·(로그인 시 장바구니)·검색·메뉴 (2026-12-12) */
+@media (max-width:900px) {
+  #handal .hd-bar { grid-template-columns:1fr auto auto; gap:14px; }
+  #handal .hd-logo { grid-column:1; text-align:left; justify-self:start; }
+  #handal .hd-logo b { padding-left:0; }
+  #handal .hd-logo small { letter-spacing:.16em; } /* 로그인 시 아이콘 4개라 자리를 줄임 */
+  #handal .hd-icons { grid-column:2; justify-self:end; gap:14px; }
+  #handal .hd-menu { grid-column:3; }
+}
+
+/* 사이트 검색 (머리 메뉴 돋보기) */
+#handal .hd-search { position:fixed; inset:0; z-index:60; background:rgba(12,12,12,.97); color:var(--cream); overflow-y:auto; }
+#handal .hd-search[hidden] { display:none; }
+#handal .hd-s-in { max-width:760px; margin:0 auto; padding:9vh 6vw 80px; }
+#handal .hd-s-bar { display:flex; align-items:center; gap:16px; border-bottom:2px solid var(--cream); padding-bottom:10px; }
+#handal .hd-s-bar input { flex:1; min-width:0; background:none; border:0; outline:0; color:inherit; font:500 22px 'Noto Serif KR',serif; padding:6px 0; }
+#handal .hd-s-bar input::placeholder { color:#7d776e; font-size:17px; }
+#handal .hd-s-bar input::-webkit-search-cancel-button { display:none; }
+#handal .hd-s-x { background:none; border:1px solid currentColor; border-radius:999px; color:inherit; font:inherit; font-size:13px; padding:6px 14px; cursor:pointer; }
+#handal .hd-s-list { margin-top:26px; }
+#handal .hd-s-list > a { display:block; padding:18px 0; border-bottom:1px solid #2c2c2c; }
+#handal .hd-s-list > a:hover b { color:var(--yellow); }
+#handal .hd-s-list small { display:block; font-size:12px; letter-spacing:.12em; color:var(--yellow); margin-bottom:6px; }
+#handal .hd-s-list b { display:block; font-size:17px; font-weight:500; margin-bottom:4px; }
+#handal .hd-s-list span { display:block; font-size:14px; line-height:1.7; color:#a9a39a; }
+#handal .hd-s-list mark { background:none; color:var(--yellow); font-weight:700; }
+#handal .hd-s-none { color:#a9a39a; line-height:2; }
+#handal .hd-s-none a { color:var(--yellow); }
