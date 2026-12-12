@@ -32,6 +32,7 @@ const BOOKS = [
 
 // 문의 정보 (빈칸은 채워 주세요)
 const CONTACT = { email: 'info@handal.kr', kakao: '@한달handal', kakaoLink: 'http://pf.kakao.com/_YxbBrX' };
+CONTACT.notify = CONTACT.kakaoLink + '/friend'; // '다음 사건 알림 받기' 버튼 = 카카오톡 채널 친구 추가
 
 // 할로윈 재오픈: 이 기간에만 books의 책들을 다시 팝니다 (그해 재고 남은 책 이름을 적기)
 const EVENT = { name: '할로윈 재오픈', from: '2027-10-25T00:00:00+09:00', to: '2027-10-31T23:59:59+09:00', books: [] };

@@ -85,6 +85,10 @@
     <h2 class="blur">한달의 책들</h2>
   </div>
   <div class="shelf stagger" id="shelfList"></div>
+  <div class="center up" style="margin-top:60px">
+    <p style="margin-bottom:20px">새 사건은 매달 1일에 열리고, 딱 한 달만 받습니다.<br>카카오톡 채널을 추가하면 새 사건이 열릴 때 알려 드립니다.</p>
+    <a class="pill dark notify" target="_blank" rel="noopener">다음 사건 알림 받기</a>
+  </div>
 </section>
 
 <script>
@@ -101,7 +105,8 @@
     const note = b.status === 'closed' ? ' · 판매 종료' : b.status === 'event' ? ' · 재오픈 중' : i === 0 ? ' · 이달의 책' : '';
     return `<a class="book ${b.status}" href="${href}"${href === b.link ? ' target="_blank" rel="noopener"' : ''}><div class="img"><img src="${b.cover}" alt="${b.title} 표지">${stamp}</div><h4>${b.title}</h4><small>Case No. ${BOOKS.length - i}${note}</small></a>`;
   };
-  shelfList.innerHTML = BOOKS.map(card).join('') + `<div class="book"><div class="empty">Coming next month</div><h4>&nbsp;</h4></div>`;
+  shelfList.innerHTML = BOOKS.map(card).join('') + `<a class="book notify" target="_blank" rel="noopener"><div class="empty">Coming next month</div><h4>&nbsp;</h4><small>다음 사건 알림 받기 →</small></a>`;
+  __r.querySelectorAll('.notify').forEach(a => a.href = CONTACT.notify);
   const ev = BOOKS.filter(b => b.status === 'event');
   if (ev.length) { eventBox.hidden = false; eventName.textContent = EVENT.name; eventList.innerHTML = ev.map(b => card(b, BOOKS.indexOf(b))).join(''); }
   else eventBox.remove();

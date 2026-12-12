@@ -42,7 +42,7 @@
   <div class="cards stagger" id="cards"></div>
   <p class="ship up" id="ship"></p>
   <div class="countdown up"></div>
-  <div class="center up" style="margin-top:28px"><a class="pill dark" id="link" target="_blank" rel="noopener">구매하러 가기</a></div>
+  <div class="pills center up" style="margin-top:28px;justify-content:center"><a class="pill dark" id="link" target="_blank" rel="noopener">구매하러 가기</a><a class="pill line" id="notify" target="_blank" rel="noopener">다음 사건 알림 받기</a></div>
 </section>
 </div>
 
@@ -63,6 +63,7 @@
   cards.innerHTML = b.rewards.map(r => `<div class="card${r.rec ? ' rec' : ''}"><div class="kind">${r.rec ? 'Recommended' : 'Basic'}</div><h4>${r.name}</h4><ul>${r.items.map(i => `<li>${i}</li>`).join('')}</ul><div class="price">${r.price}</div></div>`).join('');
   ship.innerHTML = `<b>배송비</b>${b.shipping}<br><b>발송 시작 예정</b>${b.shipDate}`;
   link.href = b.link;
+  notify.href = CONTACT.notify;
   if (b.video) heroVideo.setAttribute('src', b.video); // 책마다 다른 첫 영상
   notice.innerHTML = [
     '<b>낱장이 섞여 있는 것은 파본이 아닙니다.</b> 처음부터 순서를 섞어 보내 드립니다.',
