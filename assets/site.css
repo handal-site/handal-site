@@ -131,7 +131,7 @@
 #handal .book .img { overflow:hidden; }
 #handal .book img, #handal .book .empty { width:100%; aspect-ratio:148/210; object-fit:cover; transition:transform .8s var(--ease); }
 #handal .book:hover img { transform:scale(1.05); }
-#handal .book .empty { border:1px solid var(--line); display:flex; align-items:center; justify-content:center; color:#8a8076; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:22px; }
+#handal .book .empty { border:1px solid var(--line); display:flex; align-items:center; justify-content:center; color:#8a8076; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:clamp(16px,4.6vw,22px); text-align:center; padding:0 10px; }
 #handal .book h4 { font-family:'Noto Serif KR',serif; font-size:19px; margin-top:16px; letter-spacing:.1em; }
 #handal .book small { color:var(--mute); font-family:'Cormorant Garamond',serif; font-size:15px; letter-spacing:.1em; }
 /* ── 내려가면 나타나는 효과들 (.on이 붙으면 시작) ── */
