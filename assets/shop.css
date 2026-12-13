@@ -15,3 +15,8 @@ body.shop_view .form-select-wrap .dropdown-menu { background:#1B1A18 !important;
 body.shop_view .form-select-wrap .dropdown-menu * { color:#F2EEE6 !important; }
 body.shop_view .form-select-wrap .dropdown-item { background:#1B1A18 !important; border-color:#3A3833 !important; }
 body.shop_view .form-select-wrap .dropdown-item:hover { background:#2A2824 !important; }
+
+/* 휴대폰 옵션 창: 흰 바탕이라 장바구니 버튼·선택칸 글씨가 안 보이던 것 → 어두운 바탕으로 */
+body.shop_view .cart_btn, body.shop_view .opt-group, body.shop_view .opt-group-top-bg { background:#121212 !important; }
+body.shop_view .cart_btn { border-top:1px solid #3A3833 !important; }
+body.shop_view .form-select-wrap .dropdown-toggle, body.shop_view .form-select-wrap .dropdown-toggle * { color:#F2EEE6 !important; }
