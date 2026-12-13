@@ -309,6 +309,9 @@
 #handal .rt-form .rt-hp { position:absolute; left:-9999px; width:1px; height:1px; }
 #handal .rt-form button { justify-self:start; cursor:pointer; }
 #handal .rt-form .rt-orders > div { display:grid; gap:10px; }
+#handal .rt-form .rt-ord { display:grid; gap:2px; }   /* 상품마다 한 줄, 그 아래 날짜·주문번호 */
+#handal .rt-form .rt-ord b { color:var(--ink); font-weight:500; }
+#handal .rt-form .rt-orders > div > label + label { border-top:1px solid var(--line); padding-top:12px; }
 #handal .rt-form [hidden] { display:none; }
 /* 휴대폰(아이폰·카카오톡 안 브라우저)이 버튼에 넣는 파란 글씨·회색 바탕을 없애고 사이트 버튼 모양으로 */
 #handal .rt-form button { -webkit-appearance:none; appearance:none; font:inherit; }
