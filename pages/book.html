@@ -81,7 +81,7 @@
     addEventListener('keydown', e => { if (e.key === 'Escape') sheetView.hidden = true; }); }
   facts.innerHTML = Object.entries(b.facts).map(([k, v]) => `<div><b>${k}</b>${v}</div>`).join('');
   cards.innerHTML = b.rewards.map(r => `<div class="card${r.rec ? ' rec' : ''}"><div class="kind">${r.rec ? 'Recommended' : 'Basic'}</div><h4>${r.name}</h4><ul>${r.items.map(i => `<li>${i}</li>`).join('')}</ul><div class="price">${r.price}</div></div>`).join('');
-  ship.innerHTML = `<b>배송비</b>${b.shipping}<br><b>발송 시작 예정</b>${b.shipDate}`;
+  ship.innerHTML = `<b>배송비</b>${b.shipping}<br><b>발송</b>${b.shipDate}`;
   link.href = b.link;
   if (new URL(b.link).host === location.host) link.removeAttribute('target'); // 우리 쇼핑몰이면 새 창 말고 그대로 이동
   notify.href = CONTACT.notify;
