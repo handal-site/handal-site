@@ -17,7 +17,7 @@ const BOOKS = [
       { name: '서울', price: '18,000원', items: ['A5 낱장 100장 (순서를 섞어 담음)', 'A5 6공 링 바인더 1개'] },
       { name: '서울 + 압정·실', price: '23,000원', rec: true, items: ['A5 낱장 100장 (순서를 섞어 담음)', 'A5 6공 링 바인더 1개', '압정 50개 (다섯 색)', '실 5색 (노랑·빨강·파랑·초록·하양, 색마다 5 m)'] },
     ],
-    shipping: '3,000원 (제주·도서산간 2,000원 추가)',
+    shipping: '3,000원 (5만 원 이상 무료, 제주·도서산간 2,000원 추가)',
     shipDate: '결제 후 3일 안에 발송 (주말·공휴일 제외)',
     video: 'video/seoul.mp4?v=4',  // '이달의 책' 페이지 첫 영상 (없으면 공통 영상)
     link: 'https://handal.kr/shop_view?idx=23',  // '구매하기' 버튼이 가는 곳 (자사몰 상품). 와디즈: https://www.wadiz.io/web/wcomingsoon/rwd/436703
