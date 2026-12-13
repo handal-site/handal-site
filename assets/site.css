@@ -310,6 +310,12 @@
 #handal .rt-form button { justify-self:start; cursor:pointer; }
 #handal .rt-form .rt-orders > div { display:grid; gap:10px; }
 #handal .rt-form [hidden] { display:none; }
+/* 휴대폰(아이폰·카카오톡 안 브라우저)이 버튼에 넣는 파란 글씨·회색 바탕을 없애고 사이트 버튼 모양으로 */
+#handal .rt-form button { -webkit-appearance:none; appearance:none; font:inherit; }
+#handal .rt-form .rt-look { background:transparent; color:var(--ink); border:1px solid var(--ink); }
+#handal .rt-form input[type=file] { color:var(--mute); font-size:14px; }
+#handal .rt-form input[type=file]::file-selector-button { -webkit-appearance:none; appearance:none; background:transparent; color:var(--ink); border:1px solid var(--ink); border-radius:999px; padding:7px 16px; margin-right:12px; font:inherit; cursor:pointer; }
+#handal .rt-form input[type=file]::-webkit-file-upload-button { -webkit-appearance:none; background:transparent; color:var(--ink); border:1px solid var(--ink); border-radius:999px; padding:7px 16px; margin-right:12px; font:inherit; }
 #handal .rt-form button:disabled { opacity:.5; cursor:wait; }
 #handal .rt-msg { font-size:15px; line-height:1.9; color:var(--red); }
 #handal .rt-msg.ok { color:var(--ink); border:1px solid var(--yellow); padding:18px 20px; }
