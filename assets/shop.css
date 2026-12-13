@@ -20,3 +20,4 @@ body.shop_view .form-select-wrap .dropdown-item:hover { background:#2A2824 !impo
 body.shop_view .cart_btn, body.shop_view .opt-group, body.shop_view .opt-group-top-bg { background:#121212 !important; }
 body.shop_view .cart_btn { border-top:1px solid #3A3833 !important; }
 body.shop_view .form-select-wrap .dropdown-toggle, body.shop_view .form-select-wrap .dropdown-toggle * { color:#F2EEE6 !important; }
+html body.shop_view .goods_form .form-select-wrap a.dropdown-toggle, html body.shop_view .goods_form .form-select-wrap a.dropdown-toggle *, html body.shop_view .goods_form .option_title { color:#F2EEE6 !important; } /* 아임웹 규칙이 더 강해서 한 번 더 */
