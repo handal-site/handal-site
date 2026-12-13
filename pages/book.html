@@ -85,6 +85,7 @@
   link.href = b.link;
   if (new URL(b.link).host === location.host) link.removeAttribute('target'); // 우리 쇼핑몰이면 새 창 말고 그대로 이동
   notify.href = CONTACT.notify;
+  if (b.status === 'closed') { link.remove(); notify.className = 'pill dark'; } // 판매가 끝나면 알림 받기를 크게
   if (b.video) heroVideo.setAttribute('src', b.video); // 책마다 다른 첫 영상
   notice.innerHTML = [
     '<b>낱장이 섞여 있는 것은 파본이 아닙니다.</b> 처음부터 순서를 섞어 보내 드립니다.',

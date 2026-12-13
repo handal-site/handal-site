@@ -216,15 +216,16 @@ async function start(root, outer) {
     if (isNaN(open) && isNaN(close)) return el.remove();
     const tick = () => {
       const now = Date.now();
-      const [label, to] = now < open ? [`${ev ? EVENT.name : book.where || ''} 오픈까지`.trim(), open] : now < close ? [ev ? `${EVENT.name} 마감까지` : '구매 마감까지', close] : [];
+      const [label, to] = now < open ? [ev ? `${EVENT.name} 오픈까지` : book.where ? `${book.where} 오픈까지` : '판매 시작까지', open] : now < close ? [ev ? `${EVENT.name} 마감까지` : '구매 마감까지', close] : [];
       if (!to) {
-        el.innerHTML = `<span class="cd-label">${now >= close ? 'CASE CLOSED · 판매가 끝났습니다' : '지금 구매할 수 있습니다'}</span>`;
+        const nx = new Date(close + 9 * 3600e3); // 마감 다음 달 1일 = 다음 사건 여는 날
+        el.innerHTML = `<span class="cd-label">${now >= close ? `CASE CLOSED · 판매가 끝났습니다<br>다음 사건은 ${(nx.getUTCMonth() + 1) % 12 + 1}월 1일에 열립니다` : '지금 구매할 수 있습니다'}</span>`;
         return;
       }
       const left = Math.max(0, Math.floor((to - now) / 1000)), d = Math.floor(left / 86400);
       el.innerHTML = `<span class="cd-label">${label}</span>`
         + `<span class="cd-time"><b>${d ? 'D<i class="cd-dash">-</i>' + d : 'D<i class="cd-dash">-</i>DAY'}</b>${pad(Math.floor(left % 86400 / 3600))}:${pad(Math.floor(left % 3600 / 60))}:${pad(left % 60)}</span>`
-        + `<span class="cd-date">${kst(to)}${to === open ? ' 오픈' : ' 마감'}</span>`;
+        + `<span class="cd-date">${kst(to)}${to === open ? ' 판매 시작' : ' 마감'}</span>`;
     };
     tick(); setInterval(tick, 1000);
   });
