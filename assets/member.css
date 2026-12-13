@@ -56,3 +56,4 @@ body .widget.login .btn-primary:hover { color:#fff !important; }
 .cart-action-button:not(.cart-brand-button) svg { color:#F2EEE6 !important; fill:currentColor; }
 button.cart-order-button--primary.cart-action-button { border:0 !important; background:#F2C230 !important; color:#121212 !important; }
 .cart-order-button--primary * { color:#121212 !important; }
+html body button.cart-order-button--primary.cart-action-button, html body button.cart-order-button--primary.cart-action-button * { color:#121212 !important; } /* 노랑 위 흰 글씨 → 검정 */
