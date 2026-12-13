@@ -86,6 +86,22 @@
       new MutationObserver(ink).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] }); ink();
     } // 마이페이지·장바구니·재입고 알림 등 아임웹 화면
   }
+  // 결제 뒤 첫 화면(주문 완료 등): 구글시트에 '지금 주문 확인해'라고 알림 → 결제 완료·입금 안내 알림톡이 5분을 기다리지 않고 바로 감 (한달알림.js orderPing_)
+  // 결제 화면(/shop_payment)에 들어오면 표시를 해 두고, 그 뒤 다른 주소의 첫 화면에서 한 번 보냄 → 아임웹 주문 완료 주소 이름과 상관없이 동작
+  // 보내는 것은 action 하나뿐(개인정보 없음). 시트가 아임웹에 다시 물어보고 보냄. 결제를 그만두고 나가도 '확인'만 한 번 할 뿐
+  // 12초 뒤 한 번 더: 아임웹 결제 상태가 늦게 바뀔 때 대비. 그래도 놓치면 5분 자동 실행이 보냄
+  const paying = /^\/shop_payment\/?$/.test(location.pathname);
+  try {
+    if (paying) sessionStorage.setItem('hd-paying', '1');
+    else if (sessionStorage.getItem('hd-paying')) {
+      sessionStorage.removeItem('hd-paying');
+      loadShared().then(() => {
+        const api = typeof CONTACT !== 'undefined' && CONTACT.returnApi;
+        const go = () => api && navigator.sendBeacon(api, JSON.stringify({ action: 'orderping' }));
+        go(); setTimeout(go, 12000);
+      });
+    }
+  } catch (e) {} // 사생활 보호 모드 등에서 저장소가 막혀도 페이지는 그대로
   const scanAll = node => { scan(node); shop(); pay(); };
   scanAll(document);
   new MutationObserver(find).observe(document.documentElement, { childList: true, subtree: true });
