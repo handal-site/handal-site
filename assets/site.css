@@ -276,22 +276,42 @@
 }
 
 /* 취소·교환·환불 정책 (assets/policy.js가 채움) */
-#handal .policy { max-width:860px; margin:0 auto; text-align:left; }
-#handal .policy .key { border:1px solid var(--yellow); padding:22px 24px; margin-bottom:40px; font-family:'Noto Serif KR',serif; font-size:16.5px; line-height:1.9; text-align:center; }
+#handal .policy, #handal .rt { max-width:860px; margin:0 auto; text-align:left; }
+#handal .policy .key, #handal .rt .key { border:1px solid var(--yellow); padding:22px 24px; margin-bottom:40px; font-family:'Noto Serif KR',serif; font-size:16.5px; line-height:1.9; text-align:center; }
 #handal .policy .item { border-top:1px solid var(--line); padding:32px 0; }
 #handal .policy h3 { font-family:'Noto Serif KR',serif; font-size:20px; font-weight:700; margin-bottom:12px; }
 #handal .policy h3 small { display:block; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:16px; font-weight:500; color:var(--yellow); margin-bottom:2px; }
 #handal .policy .body { font-size:15px; line-height:1.9; color:var(--mute); }
-#handal .policy b { color:var(--ink); font-weight:500; }
+#handal .policy b, #handal .rt b { color:var(--ink); font-weight:500; }
 #handal .policy ul { list-style:none; margin-top:6px; }
 #handal .policy li { padding-left:14px; text-indent:-14px; }
 #handal .policy li::before { content:'· '; }
-#handal .policy a { color:var(--yellow); text-decoration:underline; }
+#handal .policy a, #handal .rt-msg a { color:var(--yellow); text-decoration:underline; }
 /* 문의 페이지 탭 */
 #handal .tabs { display:flex; gap:0; border-bottom:1px solid var(--line); margin-bottom:56px; }
 #handal .tabs button { flex:1; background:none; border:0; border-bottom:2px solid transparent; color:var(--mute); font:inherit; font-family:'Noto Serif KR',serif; font-size:17px; padding:18px 0; cursor:pointer; transition:color .3s,border-color .3s; }
 #handal .tabs button.on { color:var(--ink); border-bottom-color:var(--yellow); }
 #handal .tab-panel { display:none; } #handal .tab-panel.on { display:block; }
+@media (max-width:520px) { #handal .tabs button { font-size:14px; } }
+/* 반품 신청 (문의 > 반품 신청 탭) */
+#handal .rt-rules { list-style:none; padding:0; margin:0 0 44px; font-size:15.5px; line-height:1.9; color:var(--mute); }
+#handal .rt-rules li { padding:6px 0 6px 14px; text-indent:-14px; }
+#handal .rt-rules li::before { content:"· "; }
+#handal .rt-form { display:grid; gap:22px; border-top:1px solid var(--line); padding-top:36px; }
+#handal .rt-form label, #handal .rt-form legend { display:grid; gap:8px; font-size:15px; color:var(--ink); }
+#handal .rt-form fieldset { border:0; padding:0; margin:0; display:grid; gap:10px; }
+#handal .rt-form legend { margin-bottom:4px; }
+#handal .rt-form input:not([type=radio]):not([type=checkbox]), #handal .rt-form textarea { width:100%; box-sizing:border-box; background:transparent; color:var(--ink); border:1px solid var(--line); padding:13px 14px; font:inherit; font-size:16px; }
+#handal .rt-form input:focus, #handal .rt-form textarea:focus { outline:2px solid var(--yellow); outline-offset:1px; }
+#handal .rt-form .opt { display:flex; gap:10px; align-items:flex-start; color:var(--mute); line-height:1.7; }
+#handal .rt-form .opt input { margin-top:6px; accent-color:var(--yellow); flex:none; }
+#handal .rt-form small { color:var(--mute); font-size:13px; }
+#handal .rt-form .rt-hp { position:absolute; left:-9999px; width:1px; height:1px; }
+#handal .rt-form button { justify-self:start; cursor:pointer; }
+#handal .rt-form button:disabled { opacity:.5; cursor:wait; }
+#handal .rt-msg { font-size:15px; line-height:1.9; color:var(--red); }
+#handal .rt-msg.ok { color:var(--ink); border:1px solid var(--yellow); padding:18px 20px; }
+#handal .rt-msg:empty { display:none; }
 
 /* 머리 메뉴 오른쪽 끝: 로그인·마이페이지, 장바구니 (아임웹 주소) */
 #handal .hd-bar { position:relative; }

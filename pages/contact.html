@@ -12,6 +12,7 @@
     <button data-tab="faq">자주 묻는 질문</button>
     <button data-tab="qna">1:1 문의</button>
     <button data-tab="refund">환불 정책</button>
+    <button data-tab="return">반품 신청</button>
   </div>
   <div class="tab-panel" data-tab="faq"><div id="faq"></div></div>
   <div class="tab-panel" data-tab="qna">
@@ -19,6 +20,34 @@
     <p style="margin-top:28px;color:var(--mute);font-size:15px;line-height:1.9">사진이 필요한 문의(불량·누락)는 카카오톡 채널로 보내 주시면 가장 빠릅니다.<br>상품에 대한 질문은 상품 페이지의 Q&A에 남기셔도 됩니다.</p>
   </div>
   <div class="tab-panel" data-tab="refund"><div class="policy"></div></div>
+  <div class="tab-panel" data-tab="return">
+    <div class="rt">
+      <div class="key">신청 전에 꼭 확인해 주세요</div>
+      <ul class="rt-rules">
+        <li><b>낱장 순서가 섞인 것은 파본이 아닙니다.</b> 순서를 맞추며 읽는 책이라 처음부터 섞어서 보내 드립니다.</li>
+        <li><b>비닐 포장을 뜯으면 단순 변심 반품이 되지 않습니다.</b></li>
+        <li>단순 변심 반품은 <b>받은 날부터 7일 안</b>에 신청해 주세요. 반품 배송비 <b>3,000원은 고객님 부담</b>입니다.</li>
+        <li>불량·누락·오배송은 <b>받은 날부터 3개월 안</b>(문제를 안 날부터 30일 안)에 신청해 주세요. 배송비는 한달이 부담합니다.</li>
+        <li>발송 전 취소는 마이페이지에서 바로 할 수 있습니다. 이 신청서는 책을 받으신 뒤에 써 주세요.</li>
+      </ul>
+      <form class="rt-form" id="rtForm" novalidate>
+        <label>주문번호<input name="orderNo" inputmode="numeric" autocomplete="off" placeholder="마이페이지 > 주문 내역에 있습니다" required></label>
+        <label>주문하신 분 이름<input name="name" autocomplete="name" maxlength="30" required></label>
+        <label>휴대폰 번호<input name="phone" type="tel" autocomplete="tel" placeholder="010-0000-0000" required></label>
+        <fieldset><legend>반품 사유</legend>
+          <label class="opt"><input type="radio" name="reason" value="단순 변심"> 단순 변심 (비닐을 뜯지 않은 경우만)</label>
+          <label class="opt"><input type="radio" name="reason" value="불량·누락"> 불량·누락 (인쇄 불량, 찢김, 낱장·구성품 누락, 바인더 고리 불량)</label>
+          <label class="opt"><input type="radio" name="reason" value="오배송"> 다른 상품이 왔어요</label>
+        </fieldset>
+        <label class="rt-photo" hidden>사진 (필수, 3장까지)<input name="photos" type="file" accept="image/*" multiple><small>문제가 보이게 찍어 주세요. 사진은 반품 처리에만 쓰고 180일 뒤 지웁니다.</small></label>
+        <label>자세한 내용 (선택)<textarea name="memo" rows="4" maxlength="500" placeholder="예: 37쪽이 두 장 들어 있고 52쪽이 없어요"></textarea></label>
+        <input name="website" tabindex="-1" autocomplete="off" class="rt-hp" aria-hidden="true">
+        <label class="opt"><input type="checkbox" name="agree"> 위 기준을 확인했고, 반품 처리를 위해 주문번호·이름·휴대폰 번호·사진을 모으는 데 동의합니다. (보관: 신청일부터 180일)</label>
+        <button class="pill dark" type="submit">반품 신청하기</button>
+        <p class="rt-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
 </section>
 
 <script>
@@ -41,12 +70,48 @@
     if (d) { cat(d.parentElement.dataset.cat); d.open = true; setTimeout(() => d.scrollIntoView({ block: 'center' }), 700); }
   }
 
-  // 탭: 주소 끝 #faq · #qna · #refund 로 바로 열 수 있음
+  // 탭: 주소 끝 #faq · #qna · #refund · #return 으로 바로 열 수 있음
   const show = name => {
-    if (!['faq', 'qna', 'refund'].includes(name)) name = 'faq';
+    if (!['faq', 'qna', 'refund', 'return'].includes(name)) name = 'faq';
     tabs.parentElement.querySelectorAll('[data-tab]').forEach(el => el.classList.toggle('on', el.dataset.tab === name));
   };
   tabs.addEventListener('click', e => { const t = e.target.closest('button'); if (t) { show(t.dataset.tab); history.replaceState(null, '', '#' + t.dataset.tab); } });
   faq.addEventListener('click', e => { const a = e.target.closest('[data-go]'); if (a) { e.preventDefault(); show(a.dataset.go); tabs.scrollIntoView({ behavior: 'smooth' }); } });
   show(location.hash.slice(1));
+  addEventListener('hashchange', () => show(location.hash.slice(1)));   // 환불 정책 안 '반품 신청' 링크
+
+  // 반품 신청: 구글시트 Apps Script 웹 앱(CONTACT.returnApi)으로 보냄. 주소가 비어 있으면 카카오톡 채널로 안내
+  const rt = rtForm, rtMsg = rt.querySelector('.rt-msg'), rtPhoto = rt.querySelector('.rt-photo');
+  const say = (m, ok) => { rtMsg.innerHTML = m; rtMsg.classList.toggle('ok', !!ok); };
+  const kakao = `<a href="${CONTACT.kakaoLink}" target="_blank" rel="noopener">카카오톡 채널 ${CONTACT.kakao}</a>`;
+  rt.addEventListener('change', () => { rtPhoto.hidden = !rt.reason.value || rt.reason.value === '단순 변심'; });
+  // 사진을 긴 변 1600px JPEG로 줄임 (휴대폰 사진 그대로는 너무 큼)
+  const shrink = f => new Promise((ok, no) => {
+    const img = new Image(), url = URL.createObjectURL(f);
+    img.onload = () => { const k = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); ok(c.toDataURL('image/jpeg', 0.85)); };
+    img.onerror = () => { URL.revokeObjectURL(url); no(); };
+    img.src = url;
+  });
+  rt.addEventListener('submit', async e => {
+    e.preventDefault();
+    const v = k => rt[k].value.trim(), reason = rt.reason.value, files = [...rt.photos.files].slice(0, 3);
+    if (!CONTACT.returnApi) return say(`지금은 ${kakao}로 주문번호와 사유를 보내 주세요.`);
+    if (!v('orderNo') || !v('name') || !v('phone')) return say('주문번호, 이름, 휴대폰 번호를 모두 적어 주세요.');
+    if (!reason) return say('반품 사유를 골라 주세요.');
+    if (reason !== '단순 변심' && !files.length) return say('불량·누락·오배송은 사진을 1장 이상 올려 주세요.');
+    if (!rt.agree.checked) return say('기준 확인과 동의에 체크해 주세요.');
+    const btn = rt.querySelector('button'); btn.disabled = true; say('보내는 중입니다…');
+    try {
+      const photos = reason === '단순 변심' ? [] : await Promise.all(files.map(shrink));
+      const r = await fetch(CONTACT.returnApi, { method: 'POST', body: JSON.stringify({ action: 'return', orderNo: v('orderNo'), name: v('name'),
+        phone: v('phone'), reason, memo: v('memo'), website: rt.website.value, photos }) }).then(r => r.json());
+      if (!r.ok) throw new Error(r.error);
+      rt.reset(); rtPhoto.hidden = true;
+      say(`신청이 접수되었습니다. (접수번호 ${r.id})<br>확인한 뒤 카카오톡으로 반품 주소와 진행 방법을 알려 드립니다.<br>책은 아직 보내지 말고 안내를 기다려 주세요.`, true);
+    } catch (err) {
+      say((err && err.message ? err.message : '사진을 열 수 없거나 전송에 실패했습니다.') + `<br>계속 안 되면 ${kakao}로 보내 주세요.`);
+    } finally { btn.disabled = false; }
+  });
 </script>

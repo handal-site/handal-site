@@ -31,7 +31,8 @@ const BOOKS = [
 ];
 
 // 문의 정보 (빈칸은 채워 주세요)
-const CONTACT = { email: 'info@handal.kr', kakao: '@한달handal', kakaoLink: 'http://pf.kakao.com/_YxbBrX' };
+const CONTACT = { email: 'info@handal.kr', kakao: '@한달handal', kakaoLink: 'http://pf.kakao.com/_YxbBrX',
+  returnApi: 'https://script.google.com/macros/s/AKfycbzL4miYalJXvB_nhbXRSFvVFD_m7dqhFGip1nBudLE40MBsTkf5hjly2vrNwrgSObV8/exec' }; // 반품 신청을 받는 구글시트 웹 앱 주소 (https://script.google.com/macros/s/.../exec). 비어 있으면 카카오톡으로 안내
 CONTACT.notify = CONTACT.kakaoLink + '/friend'; // '다음 사건 알림 받기' 버튼 = 카카오톡 채널 친구 추가
 
 // 할로윈 재오픈: 이 기간에만 books의 책들을 다시 팝니다 (그해 재고 남은 책 이름을 적기)
