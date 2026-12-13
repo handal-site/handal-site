@@ -17,7 +17,7 @@
   <div class="tab-panel" data-tab="faq"><div id="faq"></div></div>
   <div class="tab-panel" data-tab="qna">
     <div class="contact-list" id="info"></div>
-    <p style="margin-top:28px;color:var(--mute);font-size:15px;line-height:1.9">사진이 필요한 문의(불량·누락)는 카카오톡 채널로 보내 주시면 가장 빠릅니다.<br>상품에 대한 질문은 상품 페이지의 Q&A에 남기셔도 됩니다.</p>
+    <p style="margin-top:28px;color:var(--mute);font-size:15px;line-height:1.9">반품·교환은 <a href="#return" style="text-decoration:underline">반품 신청</a> 탭에서 신청해 주세요. 사진이 필요한 다른 문의는 카카오톡 채널로 보내 주시면 가장 빠릅니다.<br>상품에 대한 질문은 상품 페이지의 Q&A에 남기셔도 됩니다.</p>
   </div>
   <div class="tab-panel" data-tab="refund"><div class="policy"></div></div>
   <div class="tab-panel" data-tab="return">
@@ -39,7 +39,7 @@
           <label class="opt"><input type="radio" name="reason" value="불량·누락"> 불량·누락 (인쇄 불량, 찢김, 낱장·구성품 누락, 바인더 고리 불량)</label>
           <label class="opt"><input type="radio" name="reason" value="오배송"> 다른 상품이 왔어요</label>
         </fieldset>
-        <label class="rt-photo" hidden>사진 (필수, 3장까지)<input name="photos" type="file" accept="image/*" multiple><small>문제가 보이게 찍어 주세요. 사진은 반품 처리에만 쓰고 180일 뒤 지웁니다.</small></label>
+        <label class="rt-photo">사진 1장 (필수)<input name="photos" type="file" accept="image/*"><small>단순 변심은 비닐 포장이 보이게, 불량·누락·오배송은 문제가 보이게 찍어 주세요. 상품만 나오게 찍어 주세요. 사진은 반품 처리에만 쓰고 180일 뒤 지웁니다.</small></label>
         <label>자세한 내용 (선택)<textarea name="memo" rows="4" maxlength="500" placeholder="예: 37쪽이 두 장 들어 있고 52쪽이 없어요"></textarea></label>
         <input name="website" tabindex="-1" autocomplete="off" class="rt-hp" aria-hidden="true">
         <label class="opt"><input type="checkbox" name="agree"> 위 기준을 확인했고, 반품 처리를 위해 주문번호·이름·휴대폰 번호·사진을 모으는 데 동의합니다. (보관: 신청일부터 180일)</label>
@@ -81,10 +81,9 @@
   addEventListener('hashchange', () => show(location.hash.slice(1)));   // 환불 정책 안 '반품 신청' 링크
 
   // 반품 신청: 구글시트 Apps Script 웹 앱(CONTACT.returnApi)으로 보냄. 주소가 비어 있으면 카카오톡 채널로 안내
-  const rt = rtForm, rtMsg = rt.querySelector('.rt-msg'), rtPhoto = rt.querySelector('.rt-photo');
+  const rt = rtForm, rtMsg = rt.querySelector('.rt-msg');
   const say = (m, ok) => { rtMsg.innerHTML = m; rtMsg.classList.toggle('ok', !!ok); };
   const kakao = `<a href="${CONTACT.kakaoLink}" target="_blank" rel="noopener">카카오톡 채널 ${CONTACT.kakao}</a>`;
-  rt.addEventListener('change', () => { rtPhoto.hidden = !rt.reason.value || rt.reason.value === '단순 변심'; });
   // 사진을 긴 변 1600px JPEG로 줄임 (휴대폰 사진 그대로는 너무 큼)
   const shrink = f => new Promise((ok, no) => {
     const img = new Image(), url = URL.createObjectURL(f);
@@ -96,19 +95,19 @@
   });
   rt.addEventListener('submit', async e => {
     e.preventDefault();
-    const v = k => rt[k].value.trim(), reason = rt.reason.value, files = [...rt.photos.files].slice(0, 3);
+    const v = k => rt[k].value.trim(), reason = rt.reason.value, file = rt.photos.files[0];
     if (!CONTACT.returnApi) return say(`지금은 ${kakao}로 주문번호와 사유를 보내 주세요.`);
     if (!v('orderNo') || !v('name') || !v('phone')) return say('주문번호, 이름, 휴대폰 번호를 모두 적어 주세요.');
     if (!reason) return say('반품 사유를 골라 주세요.');
-    if (reason !== '단순 변심' && !files.length) return say('불량·누락·오배송은 사진을 1장 이상 올려 주세요.');
+    if (!file) return say('사진을 1장 올려 주세요.');
     if (!rt.agree.checked) return say('기준 확인과 동의에 체크해 주세요.');
     const btn = rt.querySelector('button'); btn.disabled = true; say('보내는 중입니다…');
     try {
-      const photos = reason === '단순 변심' ? [] : await Promise.all(files.map(shrink));
+      const photos = [await shrink(file)];
       const r = await fetch(CONTACT.returnApi, { method: 'POST', body: JSON.stringify({ action: 'return', orderNo: v('orderNo'), name: v('name'),
         phone: v('phone'), reason, memo: v('memo'), website: rt.website.value, photos }) }).then(r => r.json());
       if (!r.ok) throw new Error(r.error);
-      rt.reset(); rtPhoto.hidden = true;
+      rt.reset();
       say(`신청이 접수되었습니다. (접수번호 ${r.id})<br>확인한 뒤 카카오톡으로 반품 주소와 진행 방법을 알려 드립니다.<br>책은 아직 보내지 말고 안내를 기다려 주세요.`, true);
     } catch (err) {
       say((err && err.message ? err.message : '사진을 열 수 없거나 전송에 실패했습니다.') + `<br>계속 안 되면 ${kakao}로 보내 주세요.`);
