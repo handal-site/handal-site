@@ -503,4 +503,14 @@
   #handal .now .facts { margin:14px 0 0; }
   #handal .now .facts div { font-size:12px; padding:7px 0; }
   #handal .now .facts b { width:58px; }
+  /* 표지에 제목이 있으니 Case No.·제목은 숨기고, 버튼 두 개는 표지 아래에 나란히 */
+  #handal .now { grid-template-columns:40% 1fr; column-gap:16px; row-gap:18px; align-items:start; }
+  #handal .now > div:not(.cover-box) { display:contents; }
+  #handal .now .over-i, #handal .now h3 { display:none; }
+  #handal .now .cover-box { grid-row:1 / span 2; }
+  #handal .now .story, #handal .now .countdown { grid-column:2; }
+  #handal .now .countdown { margin-top:0; align-self:end; }
+  #handal .now .pills, #handal .now .facts { grid-column:1 / -1; }
+  #handal .now .pills { margin-top:0 !important; flex-direction:row; }
+  #handal .now .pills .pill { flex:1; padding:12px 8px !important; font-size:13.5px !important; }
 }
