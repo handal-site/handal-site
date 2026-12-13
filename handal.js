@@ -44,9 +44,9 @@
     document.head.appendChild(el);
   });
   let shared;
-  const CSS = BASE + 'assets/site.css?v=26';
+  const CSS = BASE + 'assets/site.css?v=27';
   const loadShared = () => shared ||= Promise.all([
-    add('link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Noto+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@400;600;700&display=swap' }),
+    void add('link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Noto+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@400;600;700&display=swap' }),
     add('script', { src: BASE + 'assets/books.js?v=' + Date.now() }), // 매달 바뀌니 늘 새로 받음
     add('script', { src: BASE + 'assets/policy.js?v=' + Date.now() }), // 취소·교환·환불 정책
     add('script', { src: BASE + 'assets/faq.js?v=' + Date.now() }), // 자주 묻는 질문 (문의 페이지·검색)
@@ -176,8 +176,9 @@ async function start(root, outer) {
 
   // 모양(CSS)은 우리 상자 안에 넣어야 들음
   const boxCss = new Promise(ok => root.getRootNode().prepend(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: CSS, onload: ok, onerror: ok })));
+  const htmlP = fetch(BASE + 'pages/' + page + '.html?v=' + Date.now()).then(r => r.text()); // 기다리는 동안 같이 받음
   await Promise.all([loadShared(), boxCss]);
-  const html = await fetch(BASE + 'pages/' + page + '.html?v=' + Date.now()).then(r => r.text());
+  const html = await htmlP;
 
   // 사진·영상 주소를 깃허브 주소로 바꿔 넣고, 페이지 안의 글 채우기 코드를 실행
   root.innerHTML = html.replace(/(src)="(?!\$)([^"]+)"/g, (m, a, u) => `${a}="${abs(u)}"`);
@@ -193,7 +194,14 @@ async function start(root, outer) {
   });
   root.querySelectorAll('img[src], source[src]').forEach(el => el.setAttribute('src', abs(el.getAttribute('src'))));
   root.querySelectorAll('a[href^="@"]').forEach(a => a.href = link(a.getAttribute('href').slice(1)));
-  root.querySelectorAll('video').forEach(v => { v.querySelector('source').addEventListener('error', () => v.remove()); v.load(); });
+  // 영상: 첫 장면 사진(포스터)을 먼저 보여 주고, 휴대폰에는 가벼운 영상(.m.mp4)을 줌. 없으면 원래 영상으로
+  const phone = matchMedia('(max-width:900px)').matches;
+  root.querySelectorAll('video').forEach(v => {
+    const s = v.querySelector('source'), u = s.getAttribute('src');
+    if (/\/video\/[^/?]+\.mp4/.test(u)) { v.poster = u.replace(/\.mp4.*/, '.jpg'); if (phone) s.src = u.replace('.mp4', '.m.mp4'); }
+    s.addEventListener('error', () => { if (s.src.includes('.m.mp4')) { s.src = u; v.load(); } else v.remove(); });
+    v.load();
+  });
 
   // 남은 기간 시계: class="countdown" 칸마다. 날짜는 books.js 맨 위 책의 openAt(시작)·closeAt(마감)
   const book = BOOKS[0], ms = s => s ? new Date(s).getTime() : NaN;

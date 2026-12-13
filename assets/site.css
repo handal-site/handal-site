@@ -2,7 +2,7 @@
 /* 한 가지 색조: 따뜻한 종이색과 먹색. 빨강은 작은 곳에만 */
 #handal { --paper:#EEE8DF; --ink:#2B2723; --brown:#5A4232; --line:#D8CFC2; --red:#8E1D1D; --cream:#F3EADC; --mute:#7a6f64; --ease:cubic-bezier(.2,.7,.2,1); }
 #handal * { box-sizing:border-box; margin:0; padding:0; }
-#handal { background:var(--paper); color:var(--ink); font-family:'Noto Sans KR',sans-serif; word-break:keep-all; line-height:1.75; opacity:0; transition:opacity 1.2s ease; }
+#handal { background:var(--paper); color:var(--ink); font-family:'Noto Sans KR',sans-serif; word-break:keep-all; line-height:1.75; opacity:0; transition:opacity .7s ease; }
 #handal.loaded { opacity:1; }
 #handal a { color:inherit; text-decoration:none; }
 #handal img { display:block; }
