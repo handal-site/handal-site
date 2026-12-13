@@ -34,6 +34,7 @@
         <label>주문하신 분 이름<input name="name" autocomplete="name" maxlength="30" required></label>
         <label>휴대폰 번호 (주문할 때 쓰신 번호)<input name="phone" type="tel" autocomplete="tel" placeholder="010-0000-0000" required></label>
         <button class="pill line rt-look" type="button">주문 조회하기</button>
+        <p class="rt-msg rt-lookmsg" role="status" aria-live="polite"></p>
         <fieldset class="rt-orders" hidden><legend>반품하실 주문</legend><div></div></fieldset>
         <fieldset><legend>반품 사유</legend>
           <label class="opt"><input type="radio" name="reason" value="단순 변심"> 단순 변심 (비닐을 뜯지 않은 경우만)</label>
@@ -84,6 +85,7 @@
   // 반품 신청: 구글시트 Apps Script 웹 앱(CONTACT.returnApi)으로 보냄. 주소가 비어 있으면 카카오톡 채널로 안내
   const rt = rtForm, rtMsg = rt.querySelector('.rt-msg');
   const say = (m, ok) => { rtMsg.innerHTML = m; rtMsg.classList.toggle('ok', !!ok); };
+  const rtLookMsg = rt.querySelector('.rt-lookmsg'), sayLook = m => { rtLookMsg.innerHTML = m; };   // 조회 결과는 버튼 바로 아래에
   const kakao = `<a href="${CONTACT.kakaoLink}" target="_blank" rel="noopener">카카오톡 채널 ${CONTACT.kakao}</a>`;
   // 사진을 긴 변 1600px JPEG로 줄임 (휴대폰 사진 그대로는 너무 큼)
   const shrink = f => new Promise((ok, no) => {
@@ -98,20 +100,20 @@
   const rtList = rt.querySelector('.rt-orders'), rtLook = rt.querySelector('.rt-look'), esc = s => String(s).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
   let looked = '';
   const who = () => rt.name.value.trim() + '|' + rt.phone.value.replace(/\D/g, '');
-  const clear = () => { if (looked && looked !== who()) { looked = ''; rtList.hidden = true; } };
+  const clear = () => { if (looked && looked !== who()) { looked = ''; rtList.hidden = true; sayLook(''); } };
   rt.name.addEventListener('input', clear); rt.phone.addEventListener('input', clear);
   rtLook.addEventListener('click', async () => {
-    if (!CONTACT.returnApi) return say(`지금은 ${kakao}로 이름과 사유를 보내 주세요.`);
-    if (!rt.name.value.trim() || !rt.phone.value.trim()) return say('이름과 휴대폰 번호를 적어 주세요.');
-    rtLook.disabled = true; say('조회하는 중입니다…');
+    if (!CONTACT.returnApi) return sayLook(`지금은 ${kakao}로 이름과 사유를 보내 주세요.`);
+    if (!rt.name.value.trim() || !rt.phone.value.trim()) return sayLook('이름과 휴대폰 번호를 적어 주세요.');
+    rtLook.disabled = true; rtLook.textContent = '조회하는 중입니다…'; sayLook(''); say('');
     try {
       const r = await fetch(CONTACT.returnApi, { method: 'POST', body: JSON.stringify({ action: 'returnlookup', name: rt.name.value.trim(), phone: rt.phone.value }) }).then(r => r.json());
       if (!r.ok) throw new Error(r.error);
-      if (!r.orders.length) { rtList.hidden = true; looked = ''; return say(`이 이름과 번호로 찾은 주문이 없습니다. 주문할 때 쓰신 이름과 번호로 다시 조회해 주세요.<br>그래도 없으면 ${kakao}로 반품을 신청해 주세요.`); }
+      if (!r.orders.length) { rtList.hidden = true; looked = ''; return sayLook(`이 이름과 번호로 찾은 주문이 없습니다. 주문할 때 쓰신 이름과 번호로 다시 조회해 주세요.<br>그래도 없으면 ${kakao}로 반품을 신청해 주세요.`); }
       rtList.querySelector('div').innerHTML = r.orders.map((o, i) => `<label class="opt"><input type="radio" name="pick" value="${esc(o.k)}"${r.orders.length === 1 ? ' checked' : ''}> ${esc(o.name || '한달의 책')} · ${esc(o.date)} 주문 · 주문번호 끝 ${esc(o.k)}</label>`).join('');
-      rtList.hidden = false; looked = who(); say('');
-    } catch (err) { say((err && err.message) || `조회하지 못했습니다. 다시 눌러 주세요.`); }
-    finally { rtLook.disabled = false; }
+      rtList.hidden = false; looked = who(); sayLook('');
+    } catch (err) { sayLook((err && err.message) || `조회하지 못했습니다. 다시 눌러 주세요.`); }
+    finally { rtLook.disabled = false; rtLook.textContent = '주문 조회하기'; }
   });
   rt.addEventListener('submit', async e => {
     e.preventDefault();
@@ -119,7 +121,7 @@
     if (!CONTACT.returnApi) return say(`지금은 ${kakao}로 이름과 사유를 보내 주세요.`);
     if (!v('name') || !v('phone')) return say('이름과 휴대폰 번호를 적어 주세요.');
     const pick = looked === who() && rt.querySelector('[name=pick]:checked');
-    if (!pick) return say('주문 조회하기를 누르고 반품하실 주문을 골라 주세요.');
+    if (!pick) return say('주문 조회하기를 누르고 반품하실 주문을 골라 주세요.');   // 안 되는 이유는 누른 버튼 바로 아래에
     if (!reason) return say('반품 사유를 골라 주세요.');
     if (!file) return say('사진을 1장 올려 주세요.');
     if (!rt.agree.checked) return say('기준 확인과 동의에 체크해 주세요.');
@@ -129,7 +131,7 @@
       const r = await fetch(CONTACT.returnApi, { method: 'POST', body: JSON.stringify({ action: 'return', pick: pick.value, name: v('name'),
         phone: v('phone'), reason, memo: v('memo'), website: rt.website.value, photos }) }).then(r => r.json());
       if (!r.ok) throw new Error(r.error);
-      rt.reset(); rtList.hidden = true; looked = '';
+      rt.reset(); rtList.hidden = true; looked = ''; sayLook('');
       say(`신청이 접수되었습니다. (접수번호 ${r.id})<br>확인한 뒤 카카오톡으로 반품 주소와 진행 방법을 알려 드립니다.<br>책은 아직 보내지 말고 안내를 기다려 주세요.`, true);
     } catch (err) {
       say((err && err.message ? err.message : '사진을 열 수 없거나 전송에 실패했습니다.') + `<br>계속 안 되면 ${kakao}로 보내 주세요.`);
