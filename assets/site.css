@@ -513,4 +513,15 @@
   #handal .now .pills, #handal .now .facts { grid-column:1 / -1; }
   #handal .now .pills { margin-top:0 !important; flex-direction:row; }
   #handal .now .pills .pill { flex:1; padding:12px 8px !important; font-size:13.5px !important; }
+  /* 두 칸 배치에서 홀수 개면 마지막 칸이 한쪽에 홀로 남지 않게 한 줄 전체로 */
+  #handal .big-steps > div:last-child:nth-child(odd), #handal .trio > div:last-child:nth-child(odd) { grid-column:1 / -1; }
+  /* 제목이 한 단어만 다음 줄로 떨어지지 않게 */
+  #handal h2, #handal h3, #handal .lead { text-wrap:balance; }
+  #handal p { text-wrap:pretty; }
+  /* 사진 위 글씨: 더 진하게 깔아 읽기 쉽게 */
+  #handal .kit .frame::after { background:linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.78)); }
+  /* 문의 탭은 한 줄, FAQ 칩은 네 개 한 줄 */
+  #handal .tabs button { font-size:13px; white-space:nowrap; padding:14px 0; }
+  #handal .faq-cats { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:24px; }
+  #handal .faq-cats button { padding:8px 0; font-size:12.5px; letter-spacing:0; white-space:nowrap; }
 }
