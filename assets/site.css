@@ -308,6 +308,8 @@
 #handal .rt-form small { color:var(--mute); font-size:13px; }
 #handal .rt-form .rt-hp { position:absolute; left:-9999px; width:1px; height:1px; }
 #handal .rt-form button { justify-self:start; cursor:pointer; }
+#handal .rt-form .rt-orders > div { display:grid; gap:10px; }
+#handal .rt-form [hidden] { display:none; }
 #handal .rt-form button:disabled { opacity:.5; cursor:wait; }
 #handal .rt-msg { font-size:15px; line-height:1.9; color:var(--red); }
 #handal .rt-msg.ok { color:var(--ink); border:1px solid var(--yellow); padding:18px 20px; }
