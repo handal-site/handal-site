@@ -428,3 +428,64 @@
 #handal .cd-dash { font-style:normal; font-family:'Noto Sans KR',sans-serif; font-weight:300; font-size:.8em; margin:0 .06em; position:relative; top:-.08em; }
 /* 맛보기: 원고의 *** (장면 바뀜)은 책에서처럼 빈 간격으로 */
 #handal .sheet .gap { height:.6em; }
+
+/* ── 휴대폰: 글자를 한 단계 작게, 위아래 여백을 줄여 덜 내리게 ── */
+@media (max-width:600px) {
+  #handal section { padding:64px 6vw; }
+  #handal .tag { margin-bottom:30px; }
+  #handal .over-i { font-size:21px; }
+  #handal .center h2, #handal h2.big { font-size:23px; letter-spacing:.08em; }
+  #handal .rule { margin:24px auto; }
+  #handal .lead { font-size:15px; line-height:1.8; }
+  #handal .why { font-size:14.5px; line-height:1.85; }
+  #handal .why p + p { margin-top:1.1em; }
+  #handal .steps { margin-top:44px; row-gap:22px; }
+  #handal .steps div { font-size:13.5px; line-height:1.65; padding-top:16px; }
+  #handal .steps b { font-size:26px; margin-bottom:2px; }
+  #handal .now { gap:34px; }
+  #handal .now h3 { font-size:32px; margin-bottom:16px; }
+  #handal .story p, #handal .story { font-size:15px; line-height:1.85; }
+  #handal .facts { margin:24px 0 28px; }
+  #handal .facts div { font-size:13.5px; padding:10px 0; }
+  #handal .kit .frame { min-height:400px; }
+  #handal .kit .copy h2 { font-size:23px; margin:6px 0 14px; }
+  #handal .kit .copy p { font-size:14.5px; line-height:1.8; }
+  #handal .card { padding:26px 22px; }
+  #handal .card h4 { font-size:21px; margin:4px 0 14px; }
+  #handal .card ul { font-size:14px; line-height:1.85; }
+  #handal .card .price { font-size:26px; margin-top:16px; }
+  #handal .big-steps h3, #handal .answer h3 { font-size:20px; }
+  #handal .trio h3 { font-size:22px; }
+  #handal summary { font-size:15.5px; padding:18px 34px 18px 0; }
+  #handal details p { font-size:14px; padding-bottom:20px; }
+  #handal .policy h3 { font-size:17px; }
+  #handal .hero-copy .ko { font-size:15px; }
+  #handal .hero-copy .over { font-size:21px; }
+  #handal .more { font-size:16px; }
+  #handal .sheets { margin-top:36px; }
+  #handal .sheet-note { margin-top:24px; font-size:13px; }
+  #handal .faq-cats { margin-bottom:22px; gap:8px; }
+  #handal .faq-cats button { font-size:13.5px; padding:7px 15px; }
+  #handal .tabs { margin-bottom:32px; }
+  #handal [style*="margin-top:70px"] { margin-top:40px !important; }
+  #handal p { font-size:min(1em, 15px); }
+  /* 여러 칸은 한 줄에 하나씩 쌓지 않고 두 칸씩 (1 2 / 3 4) */
+  #handal .cards, #handal .trio { grid-template-columns:1fr 1fr; gap:12px; }
+  #handal .card { padding:20px 14px; }
+  #handal .card .kind { font-size:15px; }
+  #handal .card h4 { font-size:16.5px; letter-spacing:0; }
+  #handal .card ul { font-size:12.5px; line-height:1.7; }
+  #handal .card .price { font-size:21px; }
+  #handal .trio { margin-top:36px; }
+  #handal .trio div { padding:18px 14px; }
+  #handal .trio h3 { font-size:19px; }
+  #handal .trio h4 { font-size:15.5px; margin-bottom:8px; }
+  #handal .trio p { font-size:13px; line-height:1.7; }
+  #handal .big-steps { display:grid; grid-template-columns:1fr 1fr; column-gap:14px; }
+  #handal .big-steps > div { grid-template-columns:1fr; gap:4px; padding:24px 0; }
+  #handal .big-steps > div:nth-last-child(2):nth-child(odd) { border-bottom:1px solid var(--line); }
+  #handal .big-steps b { font-size:44px; }
+  #handal .big-steps h3 { font-size:16.5px; margin-bottom:6px; }
+  #handal .big-steps p { font-size:13px; line-height:1.7; }
+  #handal .shelf { gap:22px 12px; }
+}
