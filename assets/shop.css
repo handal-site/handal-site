@@ -26,3 +26,8 @@ html body.shop_view .shop-content .opt-group, html body.shop_view .shop-content 
 html body.shop_view .shop-content .opt-group .option_btn_tools, html body.shop_view .shop-content .opt-group input.count { background:#121212 !important; color:#F2EEE6 !important; }
 html body.shop_view .shop-content .opt-group .option_btn_tools, html body.shop_view .shop-content .opt-group input.count, html body.shop_view .shop-content .opt-group .option_btn_tools * { border-color:#3A3833 !important; color:#F2EEE6 !important; }
 html body.shop_view .shop-content .opt-group .opt_product_area, html body.shop_view .shop-content .opt-group .opt_product_area * { color:#F2EEE6; }
+/* 옵션 창 안 회색 글씨(필수옵션·선택한 상품·총 상품금액) 밝게 */
+html body.shop_view .shop-content .opt-group .option_title, html body.shop_view .shop-content .opt-group .area_tit *, html body.shop_view .shop-content .opt-group .area_price *,
+html body.shop_view .shop-content .opt-group .body_font_color_70, html body.shop_view .shop-content .opt-group .body_font_color_80 { color:#BDB8AF !important; }
+html body.shop_view .shop-content .opt-group .area_tit *, html body.shop_view .shop-content .opt-group .area_price * { color:#F2EEE6 !important; }
+html body.shop_view .cart_btn a._btn_cart { border:1px solid #F2EEE6 !important; } /* 어두운 바탕 위 장바구니 버튼 테두리 */
