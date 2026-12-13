@@ -31,3 +31,6 @@ html body.shop_view .shop-content .opt-group .option_title, html body.shop_view 
 html body.shop_view .shop-content .opt-group .body_font_color_70, html body.shop_view .shop-content .opt-group .body_font_color_80 { color:#BDB8AF !important; }
 html body.shop_view .shop-content .opt-group .area_tit *, html body.shop_view .shop-content .opt-group .area_price * { color:#F2EEE6 !important; }
 html body.shop_view .cart_btn a._btn_cart { border:1px solid #F2EEE6 !important; } /* 어두운 바탕 위 장바구니 버튼 테두리 */
+/* "장바구니에 담았습니다" 같은 흰 팝업도 어둡게 */
+html body.shop_view .modal-content { background:#1B1A18 !important; color:#F2EEE6 !important; border:1px solid #3A3833 !important; }
+html body.shop_view .modal-content p, html body.shop_view .modal-content a { color:#F2EEE6 !important; border-color:#3A3833 !important; }
