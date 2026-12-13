@@ -44,7 +44,7 @@ body .widget.login .btn-primary:hover { color:#fff !important; }
   .shop_mypage .cart-menu-slide { display:grid !important; grid-template-columns:repeat(4,1fr); overflow:visible !important; white-space:normal !important; }
   .shop_mypage .cart-menu-slide::before, .shop_mypage .cart-menu-slide::after { display:none !important; } /* clearfix 장식이 칸 하나를 차지하지 않게 */
   .shop_mypage .cart-menu-slide li { float:none !important; width:auto !important; min-width:0 !important; }
-  .shop_mypage .cart-menu-slide li a { padding:11px 2px !important; font-size:12.5px !important; text-align:center; white-space:nowrap; letter-spacing:-.02em; }
+  .shop_mypage .cart-menu-slide li a { padding:11px 2px !important; font-size:12.5px !important; line-height:1.35 !important; text-align:center; white-space:normal !important; word-break:keep-all; letter-spacing:-.02em; height:100%; display:flex !important; align-items:center; justify-content:center; }
   /* 포인트 빨간 상자 → 다른 칸처럼 어두운 바탕, 숫자만 노랑 */
   .shop_mypage .bg-brand { background:#1B1A18 !important; border:1px solid #3A3833 !important; }
   .shop_mypage .bg-brand, .shop_mypage .bg-brand * { color:#F2EEE6 !important; }
