@@ -488,4 +488,19 @@
   #handal .big-steps h3 { font-size:16.5px; margin-bottom:6px; }
   #handal .big-steps p { font-size:13px; line-height:1.7; }
   #handal .shelf { gap:22px 12px; }
+  /* 이달의 책 칸: 아임웹 상품 페이지처럼 표지는 왼쪽에 작게, 글은 오른쪽 */
+  #handal .now { grid-template-columns:40% 1fr; gap:16px; align-items:start; }
+  #handal .now .over-i { font-size:16px; }
+  #handal .now h3 { font-size:23px; letter-spacing:.12em; margin-bottom:8px; }
+  #handal .now .story, #handal .now .story p { font-size:12.5px; line-height:1.7; }
+  #handal .now .countdown { margin-top:14px; gap:0; }
+  #handal .now .countdown .cd-label { font-size:11px; letter-spacing:.1em; }
+  #handal .now .countdown .cd-time { font-size:23px; }
+  #handal .now .countdown .cd-time b { margin-right:.25em; }
+  #handal .now .countdown .cd-date { font-size:10.5px; letter-spacing:.05em; }
+  #handal .now .pills { margin-top:16px !important; display:flex; flex-direction:column; gap:8px; }
+  #handal .now .pill.dark, #handal .now .pill.line { padding:9px 10px; font-size:12.5px; text-align:center; letter-spacing:.03em; }
+  #handal .now .facts { margin:14px 0 0; }
+  #handal .now .facts div { font-size:12px; padding:7px 0; }
+  #handal .now .facts b { width:58px; }
 }
