@@ -21,3 +21,8 @@ body.shop_view .cart_btn, body.shop_view .opt-group, body.shop_view .opt-group-t
 body.shop_view .cart_btn { border-top:1px solid #3A3833 !important; }
 body.shop_view .form-select-wrap .dropdown-toggle, body.shop_view .form-select-wrap .dropdown-toggle * { color:#F2EEE6 !important; }
 html body.shop_view .goods_form .form-select-wrap a.dropdown-toggle, html body.shop_view .goods_form .form-select-wrap a.dropdown-toggle *, html body.shop_view .goods_form .option_title { color:#F2EEE6 !important; } /* 아임웹 규칙이 더 강해서 한 번 더 */
+/* 옵션 창 흰 바탕: 아임웹이 페이지 안에 !important로 넣는 흰색보다 강하게 */
+html body.shop_view .shop-content .opt-group, html body.shop_view .shop-content .opt-group .opt-group-top-bg, html body.shop_view .shop-content .opt-group .btn_clse,
+html body.shop_view .shop-content .opt-group .option_btn_tools, html body.shop_view .shop-content .opt-group input.count { background:#121212 !important; color:#F2EEE6 !important; }
+html body.shop_view .shop-content .opt-group .option_btn_tools, html body.shop_view .shop-content .opt-group input.count, html body.shop_view .shop-content .opt-group .option_btn_tools * { border-color:#3A3833 !important; color:#F2EEE6 !important; }
+html body.shop_view .shop-content .opt-group .opt_product_area, html body.shop_view .shop-content .opt-group .opt_product_area * { color:#F2EEE6; }
