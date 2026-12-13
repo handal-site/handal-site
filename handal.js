@@ -253,7 +253,7 @@ async function start(root, outer) {
   if (!embed || page === 'bar') root.prepend(head);
   if (page === 'bar') { // 메뉴가 화면 위에 떠 있으니 그 높이만큼 자리를 비워 둠
     head.style.transition = 'none'; root.style.transition = 'none'; // 늘 밝은 메뉴라 바뀌는 효과 없이 바로 보이게
-    const fit = () => outer.style.height = head.offsetHeight + 'px';
+    const fit = () => { outer.style.height = head.offsetHeight + 'px'; document.documentElement.style.setProperty('--hd-h', head.offsetHeight + 'px'); };
     fit(); new ResizeObserver(fit).observe(head);
   }
   head.querySelector('.hd-menu').addEventListener('click', () => head.classList.toggle('open'));

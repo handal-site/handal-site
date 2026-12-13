@@ -75,6 +75,45 @@
   #handal .pd .cards, #handal .pd .three { flex-direction:column; }
   #handal .pd .row { flex-direction:column; } #handal .pd .row > div + div { border-left:0; border-top:1px solid var(--line); }
   #handal .pd .kit { gap:28px; }
+  /* 휴대폰: 글씨 한 단계 작게, 여백 줄이고, 여러 칸은 두 칸씩 */
+  #handal .pd section { padding:56px 5%; }
+  #handal .pd .gap { height:30px; } #handal .pd .gap2 { height:18px; }
+  #handal .pd h2 { font-size:21px; text-wrap:balance; }
+  #handal .pd .big { font-size:17px; text-wrap:balance; }
+  #handal .pd .mid { font-size:14.5px !important; }
+  #handal .pd .small, #handal .pd .ship { font-size:13.5px; }
+  #handal .pd .star { font-size:18px; }
+  #handal .pd .title b { font-size:60px; }
+  #handal .pd .row > div { font-size:14px; padding:14px 16px; }
+  #handal .pd .stagger:has(.step) { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  #handal .pd .step { flex-direction:column; gap:6px; padding:16px 14px; margin-top:0; }
+  #handal .pd .step b { font-size:26px; }
+  #handal .pd .step p { font-size:13.5px; line-height:1.65; padding-top:0; }
+  #handal .pd .answer { padding:22px 16px; margin-top:20px; }
+  #handal .pd .answer p { font-size:14px; }
+  #handal .pd .tip { margin-top:40px; padding:26px 0 22px; }
+  #handal .pd .trow { padding:12px 4px; gap:12px; }
+  #handal .pd .trow > b { font-size:24px; }
+  #handal .pd .trow p { font-size:13.5px; }
+  #handal .pd .trow p strong { font-size:15px; }
+  #handal .pd .three { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  #handal .pd .three > div { padding:16px 14px; }
+  #handal .pd .three > div:last-child:nth-child(odd) { grid-column:1 / -1; }
+  #handal .pd .three h3 { font-size:17px; margin-bottom:6px; }
+  #handal .pd .three p { font-size:13px; line-height:1.65; }
+  #handal .pd .cards { flex-direction:row; gap:8px; margin-top:24px; }
+  #handal .pd .card { padding:16px 12px; }
+  #handal .pd .card small { font-size:10.5px; letter-spacing:.15em; }
+  #handal .pd .card h3 { font-size:16px; margin:4px 0 8px; }
+  #handal .pd .card li { font-size:12px; line-height:1.7; }
+  #handal .pd .card .price { font-size:20px; padding-top:12px; }
+  #handal .pd .kit { gap:18px; font-size:13px; margin:24px 0 18px; }
+  #handal .pd .sw { gap:6px; } #handal .pd .sw i { width:26px; } #handal .pd .sw.dot i { width:16px; height:16px; }
+  #handal .pd .list p { font-size:14.5px; line-height:2; }
+  #handal .pd .author { padding:30px 18px; }
+  #handal .pd .author p { font-size:14.5px; line-height:1.9; }
+  #handal .pd .notice { padding:20px 16px; }
+  #handal .pd .notice p { font-size:13px; }
 }
 </style>
 
