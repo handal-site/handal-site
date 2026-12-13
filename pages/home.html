@@ -115,6 +115,7 @@
   nowTitle.textContent = now.title;
   nowStory.innerHTML = now.story.join('<br>');
   nowLink.href = heroLink.href = now.link;
+  if (new URL(now.link).host === location.host) [nowLink, heroLink].forEach(a => a.removeAttribute('target')); // 우리 쇼핑몰이면 새 창 말고 그대로 이동
   // 책장: 판매가 끝난 책은 CASE CLOSED 도장, 할로윈 재오픈 중인 책은 노란 띠
   const card = (b, i) => {
     const stamp = b.status === 'closed' ? '<span class="stamp">CASE<br>CLOSED</span>' : b.status === 'event' ? `<span class="stamp ev">${EVENT.name}</span>` : '';

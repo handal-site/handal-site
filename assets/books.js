@@ -20,8 +20,8 @@ const BOOKS = [
     shipping: '3,000원',
     shipDate: '2027년 2월 22일',
     video: 'video/seoul.mp4?v=4',  // '이달의 책' 페이지 첫 영상 (없으면 공통 영상)
-    link: 'https://www.wadiz.io/web/wcomingsoon/rwd/436703',  // '구매하기' 버튼이 가는 곳. 서울은 와디즈에서만 팜
-    shop: 'https://handal.kr/shop_view?idx=23',  // 자사몰 상품 주소 (서울은 미리 만들어 둔 것, 팔지 않음)
+    link: 'https://handal.kr/shop_view?idx=23',  // '구매하기' 버튼이 가는 곳 (자사몰 상품). 와디즈: https://www.wadiz.io/web/wcomingsoon/rwd/436703
+    shop: 'https://handal.kr/shop_view?idx=23',  // 자사몰 상품 주소
     detail: 'seoul',                       // 자사몰 상품 페이지 상세정보 칸에 넣을 페이지 (pages/seoul.html)
     // 맛보기 낱장 (이달의 책 페이지). 원고가 바뀌면 같이 바꿔 주세요. 문단 하나가 한 줄.
     sample: [
