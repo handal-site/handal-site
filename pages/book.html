@@ -72,7 +72,7 @@
   cover.src = b.cover; cover.alt = b.title + ' 표지';
   title.textContent = b.title;
   story.innerHTML = b.story.join('<br>');
-  if (b.sample) { sampleBox.hidden = false; sheets.innerHTML = b.sample.map(p => `<article class="sheet" tabindex="0" role="button" aria-label="낱장 크게 보기">${p.map(t => `<p>${t}</p>`).join('')}</article>`).join('');
+  if (b.sample) { sampleBox.hidden = false; sheets.innerHTML = b.sample.map(p => `<article class="sheet" tabindex="0" role="button" aria-label="낱장 크게 보기">${p.map(t => t === '***' ? '<p class="gap"></p>' : `<p>${t}</p>`).join('')}</article>`).join('');
     // 누르면 크게, 바깥이나 Esc를 누르면 닫힘
     const open = el => { sheetView.innerHTML = `<div class="sheet-box"><article class="sheet">${el.innerHTML}</article></div><button aria-label="닫기">×</button>`; sheetView.hidden = false; };
     sheets.addEventListener('click', e => { const el = e.target.closest('.sheet'); if (el) open(el); });

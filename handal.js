@@ -44,7 +44,7 @@
     document.head.appendChild(el);
   });
   let shared;
-  const CSS = BASE + 'assets/site.css?v=25';
+  const CSS = BASE + 'assets/site.css?v=26';
   const loadShared = () => shared ||= Promise.all([
     add('link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Noto+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@400;600;700&display=swap' }),
     add('script', { src: BASE + 'assets/books.js?v=' + Date.now() }), // 매달 바뀌니 늘 새로 받음
@@ -215,7 +215,7 @@ async function start(root, outer) {
       }
       const left = Math.max(0, Math.floor((to - now) / 1000)), d = Math.floor(left / 86400);
       el.innerHTML = `<span class="cd-label">${label}</span>`
-        + `<span class="cd-time"><b>${d ? 'D-' + d : 'D-DAY'}</b>${pad(Math.floor(left % 86400 / 3600))}:${pad(Math.floor(left % 3600 / 60))}:${pad(left % 60)}</span>`
+        + `<span class="cd-time"><b>${d ? 'D<i class="cd-dash">-</i>' + d : 'D<i class="cd-dash">-</i>DAY'}</b>${pad(Math.floor(left % 86400 / 3600))}:${pad(Math.floor(left % 3600 / 60))}:${pad(left % 60)}</span>`
         + `<span class="cd-date">${kst(to)}${to === open ? ' 오픈' : ' 마감'}</span>`;
     };
     tick(); setInterval(tick, 1000);

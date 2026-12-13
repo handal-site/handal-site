@@ -423,3 +423,8 @@
   #handal .sheet-view .sheet { aspect-ratio:auto; max-height:84vh; overflow-y:auto; padding:9% 7% 8% 13%; }
   #handal .sheet-view .sheet p { font-size:14.5px; }
 }
+
+/* 카운트다운 D-8의 '-': 명조 글꼴의 하이픈이 낮고 짧아 고딕으로 바꾸고 가운데에 맞춤 */
+#handal .cd-dash { font-style:normal; font-family:'Noto Sans KR',sans-serif; font-weight:300; font-size:.8em; margin:0 .06em; position:relative; top:-.08em; }
+/* 맛보기: 원고의 *** (장면 바뀜)은 책에서처럼 빈 간격으로 */
+#handal .sheet .gap { height:.6em; }
