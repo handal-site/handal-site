@@ -83,9 +83,9 @@
     if (d) { cat(d.parentElement.dataset.cat); d.open = true; setTimeout(() => d.scrollIntoView({ block: 'center' }), 700); }
   }
 
-  // 탭: 주소 끝 #faq · #qna · #refund · #return 으로 바로 열 수 있음
+  // 탭: 주소 끝 #faq · #qna · #track · #refund · #return 으로 바로 열 수 있음
   const show = name => {
-    if (!['faq', 'qna', 'refund', 'return'].includes(name)) name = 'faq';
+    if (!['faq', 'qna', 'track', 'refund', 'return'].includes(name)) name = 'faq';
     tabs.parentElement.querySelectorAll('[data-tab]').forEach(el => el.classList.toggle('on', el.dataset.tab === name));
   };
   tabs.addEventListener('click', e => { const t = e.target.closest('button'); if (t) { show(t.dataset.tab); history.replaceState(null, '', '#' + t.dataset.tab); } });
