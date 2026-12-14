@@ -11,7 +11,6 @@
   <div class="tabs up" id="tabs">
     <button data-tab="faq">자주 묻는 질문</button>
     <button data-tab="qna">1:1 문의</button>
-    <button data-tab="track">배송 조회</button>
     <button data-tab="refund">환불 정책</button>
     <button data-tab="return">반품 신청</button>
   </div>
@@ -19,16 +18,6 @@
   <div class="tab-panel" data-tab="qna">
     <div class="contact-list" id="info"></div>
     <p style="margin-top:28px;color:var(--mute);font-size:15px;line-height:1.9">반품·교환은 <a href="#return" style="text-decoration:underline">반품 신청</a> 탭에서 신청해 주세요. 사진이 필요한 다른 문의는 카카오톡 채널로 보내 주시면 가장 빠릅니다.<br>상품에 대한 질문은 상품 페이지의 Q&A에 남기셔도 됩니다.</p>
-  </div>
-  <div class="tab-panel" data-tab="track">
-    <div class="rt">
-      <div class="key">우체국 송장번호로 배송 조회</div>
-      <form class="rt-form" id="trForm" novalidate>
-        <label>송장번호 13자리 (배송 시작 알림톡·마이페이지 주문 내역에 있습니다)<input name="no" inputmode="numeric" autocomplete="off" placeholder="0000000000000" maxlength="20"></label>
-        <button class="pill dark" type="submit">우체국에서 조회하기</button>
-        <p class="rt-msg" role="status" aria-live="polite"></p>
-      </form>
-    </div>
   </div>
   <div class="tab-panel" data-tab="refund"><div class="policy"></div></div>
   <div class="tab-panel" data-tab="return">
@@ -107,9 +96,9 @@
     if (d) { cat(d.parentElement.dataset.cat); d.open = true; setTimeout(() => d.scrollIntoView({ block: 'center' }), 700); }
   }
 
-  // 탭: 주소 끝 #faq · #qna · #track · #refund · #return 으로 바로 열 수 있음
+  // 탭: 주소 끝 #faq · #qna · #refund · #return 으로 바로 열 수 있음
   const show = name => {
-    if (!['faq', 'qna', 'track', 'refund', 'return', 'review'].includes(name)) name = 'faq';
+    if (!['faq', 'qna', 'refund', 'return', 'review'].includes(name)) name = 'faq';
     tabs.parentElement.querySelectorAll('[data-tab]').forEach(el => el.classList.toggle('on', el.dataset.tab === name));
   };
   tabs.addEventListener('click', e => { const t = e.target.closest('button'); if (t) { show(t.dataset.tab); history.replaceState(null, '', '#' + t.dataset.tab); } });
@@ -118,14 +107,6 @@
   addEventListener('hashchange', () => show(location.hash.slice(1)));   // 환불 정책 안 '반품 신청' 링크
 
   // 반품 신청: 구글시트 Apps Script 웹 앱(CONTACT.returnApi)으로 보냄. 주소가 비어 있으면 카카오톡 채널로 안내
-  // 배송 조회: 우체국 조회 화면을 새 창으로 엶
-  trForm.addEventListener('submit', e => {
-    e.preventDefault();
-    const no = trForm.no.value.replace(/\D/g, ''), msg = trForm.querySelector('.rt-msg');
-    if (no.length !== 13) { msg.textContent = '송장번호 13자리를 숫자로 넣어 주세요.'; return; }
-    msg.textContent = '';
-    window.open('https://service.epost.go.kr/trace.RetrieveDomRigiTraceList.comm?sid1=' + no, '_blank', 'noopener');
-  });
   const rt = rtForm, rtMsg = rt.querySelector('.rt-msg:not(.rt-lookmsg)');   // 제출 결과는 제출 버튼 바로 아래에
   const say = (m, ok) => { rtMsg.innerHTML = m; rtMsg.classList.toggle('ok', !!ok); };
   const rtLookMsg = rt.querySelector('.rt-lookmsg'), sayLook = m => { rtLookMsg.innerHTML = m; };   // 조회 결과는 버튼 바로 아래에
