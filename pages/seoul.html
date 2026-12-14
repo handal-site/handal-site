@@ -164,6 +164,7 @@
     <div class="row"><div><em>구성</em>A5 낱장 100장 (단면 인쇄, 순서를 섞어 담음)<br>A5 6공 링 바인더 1개<br><span class="y">선택</span> 압정 50개 + 실 5색 (색마다&nbsp;5&nbsp;m)</div></div>
     <div class="row"><div><em>권장 연령</em>15세 이상 (살인 사건을 다룹니다)</div></div>
   </div>
+  <div class="table" id="readerStats" hidden></div><!-- 독자 통계: 리뷰 5개 이상 모이면 저절로 나옴 (구글시트 리뷰 탭) -->
 </section>
 
 <section class="alt">
@@ -289,4 +290,12 @@
     <p>· 압정은 끝이 뾰족합니다. 어린이 손이 닿지 않는 곳에서 사용해 주세요. 압정은 다섯 색이 섞여 들어갑니다.</p>
     <p>· 등장하는 지역·인물·사건은 모두 지어낸 것입니다.</p>
     <p>· 페이지 속 사진은 연출 컷입니다. 실제 구성품과 색이나 모양이 조금 다를 수 있습니다.</p>`;
+  // 독자 통계: 리뷰에서 고른 난이도·걸린 시간·범인 추측. 5명 넘게 모이기 전엔 숨김
+  if (CONTACT.returnApi) fetch(CONTACT.returnApi, { method: 'POST', body: JSON.stringify({ action: 'stats', book: b.title }) }).then(r => r.json()).then(r => {
+    if (!r.ok || !r.level) return;
+    const cells = [['독자 평균 난이도', `${r.level} / 5`], r.took && ['가장 많이 걸린 시간', r.took], r.hit != null && ['범인을 맞힌 독자', `${r.hit}%`]].filter(Boolean);
+    readerStats.innerHTML = `<div class="row">${cells.map(([k, v]) => `<div><em>${k}</em>${v}</div>`).join('')}</div>`
+      + `<div class="row"><div style="font-size:13px;color:var(--mute)">리뷰를 남긴 독자 ${r.n}명 기준</div></div>`;
+    readerStats.hidden = false;
+  }).catch(() => {});
 </script>
