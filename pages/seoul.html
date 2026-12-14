@@ -25,6 +25,25 @@
 #handal .pd .row > div { flex:1; padding:20px 22px; font-size:15.5px; line-height:1.9; }
 #handal .pd .row > div + div { border-left:1px solid var(--line); }
 #handal .pd .table em { display:block; font-style:normal; font-size:12px; letter-spacing:.25em; color:var(--yellow); margin-bottom:4px; }
+/* 독자 통계 그래프 (리뷰 5개 이상) */
+#handal .pd .rs { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-top:12px; text-align:left; }
+#handal .pd .rs > div { border:1px solid var(--line); padding:22px; }
+#handal .pd .rs em { display:block; font-style:normal; font-size:12px; letter-spacing:.25em; color:var(--yellow); margin-bottom:10px; }
+#handal .pd .rs .big { font-family:'Noto Serif KR',serif; font-weight:700; font-size:40px; line-height:1; }
+#handal .pd .rs .big small { font-size:16px; font-weight:400; color:var(--mute); }
+#handal .pd .rs .sub { font-size:13px; color:var(--mute); margin-top:8px; }
+#handal .pd .rs-scale { position:relative; display:grid; grid-template-columns:repeat(5,1fr); gap:2px; margin-top:22px; }
+#handal .pd .rs-scale i { height:8px; background:var(--line); }
+#handal .pd .rs-scale i:first-child { border-radius:4px 0 0 4px; } #handal .pd .rs-scale i:last-child { border-radius:0 4px 4px 0; }
+#handal .pd .rs-scale b { position:absolute; top:-5px; width:18px; height:18px; margin-left:-9px; border-radius:50%; background:var(--yellow); box-shadow:0 0 0 2px #121212; }
+#handal .pd .rs-ends { display:flex; justify-content:space-between; font-size:12px; color:var(--mute); margin-top:8px; }
+#handal .pd .rs-bars { display:grid; gap:7px; margin-top:6px; }
+#handal .pd .rs-bars div { display:grid; grid-template-columns:64px 1fr 36px; align-items:center; gap:8px; font-size:13px; color:var(--mute); }
+#handal .pd .rs-bars span { height:10px; border-radius:0 4px 4px 0; background:#5A5650; min-width:2px; }
+#handal .pd .rs-bars .top { color:var(--ink); } #handal .pd .rs-bars .top span { background:var(--yellow); }
+#handal .pd .rs-bars b { font-weight:400; text-align:right; }
+#handal .pd .rs-ring { width:120px; height:120px; border-radius:50%; display:grid; place-items:center; margin-top:4px; }
+#handal .pd .rs-ring div { width:92px; height:92px; border-radius:50%; background:#121212; display:grid; place-items:center; }
 /* 단계 */
 #handal .pd .step { display:flex; gap:20px; align-items:flex-start; background:#1B1A18; padding:22px 26px; text-align:left; margin-top:12px; }
 #handal .pd .step b { font-family:'Cormorant Garamond',serif; font-size:34px; line-height:1; color:var(--yellow); min-width:22px; }
@@ -164,7 +183,7 @@
     <div class="row"><div><em>구성</em>A5 낱장 100장 (단면 인쇄, 순서를 섞어 담음)<br>A5 6공 링 바인더 1개<br><span class="y">선택</span> 압정 50개 + 실 5색 (색마다&nbsp;5&nbsp;m)</div></div>
     <div class="row"><div><em>권장 연령</em>15세 이상 (살인 사건을 다룹니다)</div></div>
   </div>
-  <div class="table" id="readerStats" hidden></div><!-- 독자 통계: 리뷰 5개 이상 모이면 저절로 나옴 (구글시트 리뷰 탭) -->
+  <div id="readerStats" hidden></div><!-- 독자 통계 그래프: 리뷰 5개 이상 모이면 저절로 나옴 (구글시트 리뷰 탭) -->
 </section>
 
 <section class="alt">
@@ -290,12 +309,19 @@
     <p>· 압정은 끝이 뾰족합니다. 어린이 손이 닿지 않는 곳에서 사용해 주세요. 압정은 다섯 색이 섞여 들어갑니다.</p>
     <p>· 등장하는 지역·인물·사건은 모두 지어낸 것입니다.</p>
     <p>· 페이지 속 사진은 연출 컷입니다. 실제 구성품과 색이나 모양이 조금 다를 수 있습니다.</p>`;
-  // 독자 통계: 리뷰에서 고른 난이도·걸린 시간·범인 추측. 5명 넘게 모이기 전엔 숨김
+  // 독자 통계 그래프: 리뷰에서 고른 난이도·걸린 시간·범인 추측. 5명 넘게 모이기 전엔 숨김
   if (CONTACT.returnApi) fetch(CONTACT.returnApi, { method: 'POST', body: JSON.stringify({ action: 'stats', book: b.title }) }).then(r => r.json()).then(r => {
     if (!r.ok || !r.level) return;
-    const cells = [['독자 평균 난이도', `${r.level} / 5`], r.took && ['가장 많이 걸린 시간', r.took], r.hit != null && ['범인을 맞힌 독자', `${r.hit}%`]].filter(Boolean);
-    readerStats.innerHTML = `<div class="row">${cells.map(([k, v]) => `<div><em>${k}</em>${v}</div>`).join('')}</div>`
-      + `<div class="row"><div style="font-size:13px;color:var(--mute)">리뷰를 남긴 독자 ${r.n}명 기준</div></div>`;
+    const LV = ['아주 쉬움', '쉬움', '보통', '어려움', '아주 어려움'], lvName = LV[Math.min(4, Math.max(0, Math.round(r.level) - 1))];
+    const lvTip = (r.levels || []).map((c, i) => `${LV[i]} ${c}명`).join(' · ');
+    const card1 = `<div title="${lvTip}"><em>난이도</em><div class="big">${r.level}<small> / 5 · ${lvName}</small></div>
+      <div class="rs-scale" role="img" aria-label="5점 중 ${r.level}점">${'<i></i>'.repeat(5)}<b style="left:${(r.level - 1) / 4 * 100}%"></b></div>
+      <div class="rs-ends"><span>아주 쉬움</span><span>아주 어려움</span></div></div>`;
+    const tk = r.tooks || [], sum = tk.reduce((a, x) => a + x[1], 0) || 1, max = Math.max(...tk.map(x => x[1]), 1);
+    const card2 = `<div><em>다 푸는 데 걸린 시간</em><div class="rs-bars">${tk.map(([k, c]) => `<div class="${k === r.took ? 'top' : ''}" title="${k} ${c}명"><span style="width:${c / max * 100}%"></span><b>${Math.round(c / sum * 100)}%</b></div>`.replace('<span', `${k}<span`)).join('')}</div></div>`;
+    const card3 = r.hit != null ? `<div><em>범인을 맞힌 독자</em><div class="rs-ring" role="img" aria-label="${r.hit}%" style="background:conic-gradient(var(--red) ${r.hit}%, var(--line) 0)"><div><span class="big">${r.hit}<small>%</small></span></div></div>
+      <div class="sub">${r.graded}명 중 ${r.hits}명</div></div>` : '';
+    readerStats.innerHTML = `<div class="rs">${card1}${card2}${card3}</div><div class="sub" style="font-size:13px;color:var(--mute);margin-top:10px">리뷰를 남긴 독자 ${r.n}명 기준</div>`;
     readerStats.hidden = false;
   }).catch(() => {});
 </script>
