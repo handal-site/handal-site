@@ -323,6 +323,10 @@
 #handal .rt-msg { font-size:15px; line-height:1.9; color:var(--red); }
 #handal .rt-msg.ok { color:var(--ink); border:1px solid var(--yellow); padding:18px 20px; }
 #handal .rt-msg:empty { display:none; }
+#handal .rv-pick > div { display:flex; flex-wrap:wrap; gap:8px 22px; }   /* 리뷰: 난이도·걸린 시간 고르기 */
+#handal .rv-after { display:grid; gap:12px; justify-items:start; }
+#handal .rv-after[hidden] { display:none; }
+#handal .rv-friend { text-decoration:none; }
 
 /* 머리 메뉴 오른쪽 끝: 로그인·마이페이지, 장바구니 (아임웹 주소) */
 #handal .hd-bar { position:relative; }
