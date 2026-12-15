@@ -23,6 +23,12 @@
 #handal #caseView h2 { font-family:'Noto Serif KR',serif; font-size:34px; letter-spacing:.15em; margin:4px 0 46px; }
 #handal #caseView .how { font-size:16px; line-height:1.9; color:var(--mute); }
 #handal #caseView .sentence { margin:30px 0 44px; padding:40px 28px; border:1px solid var(--yellow); font-family:'Noto Serif KR',serif; font-size:clamp(20px,3vw,27px); line-height:1.9; word-break:keep-all; }
+#handal .ck { margin-top:20px; border:0; }   /* site.css의 자주 묻는 질문 모양(줄·+)을 끔 */
+#handal .ck summary { display:inline-block; padding:revert-layer; font:inherit; }
+#handal .ck summary::after { content:none; }
+#handal .ck p { padding:0; }
+#handal .ck .rt-form { margin-top:24px; padding-top:24px; gap:16px; max-width:420px; }
+#handal .ck .rt-form button { color:var(--ink); justify-self:start; margin-top:4px; }
 #handal #caseView .back { cursor:pointer; background:none; font:inherit; }
 </style>
 
@@ -37,9 +43,40 @@
         <h3>${b.title}</h3>
         ${b.answer.text
           ? `<a class="pill line" href="#case-${no(b)}" style="display:inline-block;margin-top:20px">정답 보기</a>`
-          : `<div class="state">${b.answer.date} 공개 예정</div>`}
+          : `<div class="state">${b.answer.date} 공개 예정</div>${CONTACT.returnApi ? ckForm(b) : ''}`}
       </div>
     </div>`).join('');
+
+  // 범인 확인칸: 정답은 구글시트(설정 '범인 정답')에만 있고 여기엔 없다. 책 받은 분만, 한 책에 2번 (2026-12-16 사용자 결정)
+  function ckForm(b) {
+    return `<details class="ck"><summary class="pill line">범인 확인하기</summary>
+      <form class="rt-form" data-book="${b.title}" data-date="${b.answer.date}" novalidate>
+        <small>책을 받으신 분만, 한 책에 <b>두 번</b> 확인할 수 있습니다. 틀려도 힌트는 드리지 않습니다.</small>
+        <label>주문하신 분 이름<input name="name" autocomplete="name" maxlength="30"></label>
+        <label>휴대폰 번호 (주문할 때 쓰신 번호)<input name="phone" type="tel" autocomplete="tel" placeholder="010-0000-0000"></label>
+        <label>범인의 이름<input name="guess" maxlength="30" autocomplete="off"></label>
+        <small>이름·번호는 주문 확인에만 쓰고 저장하지 않습니다.</small>
+        <button class="pill line" type="submit">확인하기</button>
+        <p class="rt-msg" role="status" aria-live="polite"></p>
+      </form></details>`;
+  }
+  list.addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = e.target, btn = f.querySelector('button'), msg = f.querySelector('.rt-msg'), say = t => { msg.textContent = t; };
+    if (!f.name.value.trim() || !f.phone.value.trim()) return say('이름과 휴대폰 번호를 적어 주세요.');
+    if (!f.guess.value.trim()) return say('범인이라고 생각하는 사람의 이름을 적어 주세요.');
+    btn.disabled = true; say('확인하는 중입니다…');
+    try {
+      const r = await fetch(CONTACT.returnApi, { method: 'POST', body: JSON.stringify({ action: 'culprit', book: f.dataset.book,
+        name: f.name.value.trim(), phone: f.phone.value, guess: f.guess.value }) }).then(r => r.json());
+      if (!r.ok) throw new Error(r.error);
+      const later = `정답 문장은 ${f.dataset.date}에 이곳에서 공개합니다.`;
+      say(r.hit ? `${r.already ? '이미 맞히셨습니다' : '맞혔습니다'}. ${r.rank}번째로 범인을 만난 독자입니다. ${later}`
+        : r.left > 0 ? `아직 아닙니다. 남은 기회 ${r.left}번.` : `기회를 모두 쓰셨습니다. ${later}`);
+      if (r.hit || !r.left) return;   // 끝난 칸은 버튼을 다시 켜지 않음
+    } catch (err) { say((err && err.message) || '확인하지 못했습니다. 다시 눌러 주세요.'); }
+    btn.disabled = false;
+  });
   const route = () => {
     const m = location.hash.match(/^#case-(\d+)$/);
     const b = m && BOOKS.find(x => no(x) == m[1] && x.answer.text);
