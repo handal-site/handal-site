@@ -177,7 +177,7 @@
   const rvLen = () => rv.review.value.replace(/\s/g, '').length;
   const [rvLevel, rvTook] = rv.querySelectorAll('.rv-pick > div'), rvAfter = rv.querySelector('.rv-after');
   rvLevel.innerHTML = ['아주 쉬움', '쉬움', '보통', '어려움', '아주 어려움'].map((t, i) => `<label class="opt"><input type="radio" name="level" value="${i + 1}"> ${t}</label>`).join('');
-  rvTook.innerHTML = ['1시간 안', '1~2시간', '2~3시간', '3~5시간', '5시간 넘게', '아직 다 못 풀었어요'].map(t => `<label class="opt"><input type="radio" name="took" value="${t}"> ${t}</label>`).join('');
+  rvTook.innerHTML = ['3시간 안', '3~6시간', '6~9시간', '9~12시간', '12시간 넘게', '아직 다 못 풀었어요'].map(t => `<label class="opt"><input type="radio" name="took" value="${t}"> ${t}</label>`).join('');
   rv.querySelector('.rv-friend').href = CONTACT.notify;
   rv.review.addEventListener('input', () => { rvCount.textContent = rvLen() + ' / 20자'; });
   let rvLooked = '';
