@@ -18,6 +18,8 @@
 #handal .hero-copy h1 { font-family:'Cormorant Garamond',serif; font-weight:500; font-size:clamp(72px,14vw,220px); line-height:.9; letter-spacing:.02em; }
 #handal .hero-copy .sub { font-family:'Cormorant Garamond',serif; font-size:clamp(15px,1.3vw,19px); margin-top:26px; letter-spacing:.06em; }
 #handal .hero-copy .sub i { font-style:italic; }
+#handal .hero-copy .what { font-family:'Noto Serif KR',serif; font-weight:600; font-size:clamp(21px,2.6vw,38px); line-height:1.4; letter-spacing:.03em; margin-top:24px; padding:0 5vw; word-break:keep-all; } /* 무엇을 파는 곳인지 한 줄 */
+#handal .hero-copy .what span { white-space:nowrap; } /* 좁은 휴대폰에선 쉼표 뒤에서만 줄바꿈 */
 #handal .hero-copy .ko { font-family:'Noto Serif KR',serif; font-size:clamp(17px,1.6vw,23px); line-height:1.6; margin-top:6px; letter-spacing:.08em; }
 #handal .hero-bottom { position:absolute; z-index:2; left:4vw; right:calc(4vw + 120px); bottom:34px; display:flex; justify-content:space-between; align-items:center; }
 #handal .scroll { font-family:'Cormorant Garamond',serif; font-size:15px; letter-spacing:.2em; display:flex; align-items:center; gap:12px; }
