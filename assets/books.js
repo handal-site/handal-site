@@ -12,12 +12,12 @@ const BOOKS = [
     title: '서울',
     cover: 'images/seoul_cover.jpg',
     story: ['어느 비 오는 밤,', '치킨을 기다리던 남자는 노크 소리에 문을 열었습니다.', '문밖에 선 사람은 <span class="red">배달원이 아니었습니다.</span>'],
-    facts: { 구성: 'A5 낱장 100장 · 6공 링 바인더', 사건: '연쇄살인 다섯 건', 인원: '1명 이상 (함께 추리 가능)', 시간: '약 3시간 (제한 없음)', 권장: '15세 이상' },
+    facts: { 구성: 'A5 낱장 100장 · 6공 링 바인더', 사건: '연쇄살인 다섯 건', 인원: '1명 이상 (함께 추리 가능)', 시간: '약 12시간 (제한 없음)', 권장: '15세 이상' },
     rewards: [
-      { name: '서울', price: '18,000원', items: ['A5 낱장 100장 (순서를 섞어 담음)', 'A5 6공 링 바인더 1개'] },
-      { name: '서울 + 압정·실', price: '23,000원', rec: true, items: ['A5 낱장 100장 (순서를 섞어 담음)', 'A5 6공 링 바인더 1개', '압정 50개 (다섯 색)', '실 5색 (노랑·빨강·파랑·초록·하양, 색마다 5 m)'] },
+      { name: '서울', price: '22,000원', items: ['A5 낱장 100장 (순서를 섞어 담음)', 'A5 6공 링 바인더 1개'] },
+      { name: '서울 + 압정·실', price: '27,000원', rec: true, items: ['A5 낱장 100장 (순서를 섞어 담음)', 'A5 6공 링 바인더 1개', '압정 50개 (다섯 색)', '실 5색 (노랑·빨강·파랑·초록·하양, 색마다 5 m)'] },
     ],
-    shipping: '3,000원 (5만 원 이상 무료, 제주·도서산간 2,000원 추가)',
+    shipping: '무료 (제주·도서산간 2,000원 추가)',
     shipDate: '결제 후 3일 안에 발송 (주말·공휴일 제외)',
     video: 'video/seoul.mp4?v=4',  // '이달의 책' 페이지 첫 영상 (없으면 공통 영상)
     link: 'https://handal.kr/shop_view?idx=23',  // '구매하기' 버튼이 가는 곳 (자사몰 상품). 와디즈: https://www.wadiz.io/web/wcomingsoon/rwd/436703
@@ -94,8 +94,8 @@ const CONTACT = { email: 'info@handal.kr', kakao: '@한달handal', kakaoLink: 'h
   returnApi: 'https://script.google.com/macros/s/AKfycbzL4miYalJXvB_nhbXRSFvVFD_m7dqhFGip1nBudLE40MBsTkf5hjly2vrNwrgSObV8/exec' }; // 반품 신청을 받는 구글시트 웹 앱 주소 (https://script.google.com/macros/s/.../exec). 비어 있으면 카카오톡으로 안내
 CONTACT.notify = CONTACT.kakaoLink + '/friend'; // '다음 사건 알림 받기' 버튼 = 카카오톡 채널 친구 추가
 
-// 할로윈 재오픈: 이 기간에만 books의 책들을 다시 팝니다 (그해 재고 남은 책 이름을 적기)
-const EVENT = { name: '할로윈 재오픈', from: '2027-10-25T00:00:00+09:00', to: '2027-10-31T23:59:59+09:00', books: [] };
+// 깜짝 이벤트: 이 기간에만 books의 책들을 다시 엽니다 (사이트에 미리 알리지 않음. 열 때 날짜·책 이름을 적기)
+const EVENT = { name: '이벤트', from: '2027-10-25T00:00:00+09:00', to: '2027-10-31T23:59:59+09:00', books: [] };
 
 // ── 아래는 자동 계산 (고치지 않아도 됨) ──
 (() => {
@@ -111,7 +111,7 @@ const EVENT = { name: '할로윈 재오픈', from: '2027-10-25T00:00:00+09:00', 
   }
   // 아직 시작하지 않은 달의 책은 숨김
   for (let i = BOOKS.length - 1; i >= 0; i--) if (BOOKS[i].month && Date.parse(BOOKS[i].openAt) > Date.now()) BOOKS.splice(i, 1);
-  // 책 상태: 'open'(판매 중) · 'soon'(오픈 전) · 'event'(할로윈 재오픈 중) · 'closed'
+  // 책 상태: 'open'(판매 중) · 'soon'(오픈 전) · 'event'(이벤트 중) · 'closed'
   const evOn = Date.now() >= Date.parse(EVENT.from) && Date.now() <= Date.parse(EVENT.to);
   for (const b of BOOKS) {
     const now = Date.now(), open = Date.parse(b.openAt), close = Date.parse(b.closeAt);

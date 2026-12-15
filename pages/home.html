@@ -116,11 +116,11 @@
   nowStory.innerHTML = now.story.join('<br>');
   nowLink.href = heroLink.href = now.link;
   if (new URL(now.link).host === location.host) [nowLink, heroLink].forEach(a => a.removeAttribute('target')); // 우리 쇼핑몰이면 새 창 말고 그대로 이동
-  // 책장: 판매가 끝난 책은 CASE CLOSED 도장, 할로윈 재오픈 중인 책은 노란 띠
+  // 책장: 판매가 끝난 책은 CASE CLOSED 도장, 이벤트로 다시 연 책은 노란 띠
   const card = (b, i) => {
     const stamp = b.status === 'closed' ? '<span class="stamp">CASE<br>CLOSED</span>' : b.status === 'event' ? `<span class="stamp ev">${EVENT.name}</span>` : '';
     const href = b.status === 'closed' ? '@answer' : i === 0 && b.status !== 'event' ? '@book' : b.link;
-    const note = b.status === 'closed' ? ' · 판매 종료' : b.status === 'event' ? ' · 재오픈 중' : i === 0 ? ' · 이달의 책' : '';
+    const note = b.status === 'closed' ? ' · 판매 종료' : b.status === 'event' ? ' · 이벤트 중' : i === 0 ? ' · 이달의 책' : '';
     return `<a class="book ${b.status}" href="${href}"${href === b.link ? ' target="_blank" rel="noopener"' : ''}><div class="img"><img src="${b.cover}" alt="${b.title} 표지">${stamp}</div><h4>${b.title}</h4><small>Case No. ${BOOKS.length - i}${note}</small></a>`;
   };
   shelfList.innerHTML = BOOKS.map(card).join('') + `<a class="book notify" target="_blank" rel="noopener"><div class="empty">Coming next month</div><h4>&nbsp;</h4><small>다음 사건 알림 받기 →</small></a>`;

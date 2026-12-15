@@ -65,6 +65,14 @@
     });
   });
   if (idx) add('link', { rel: 'stylesheet', href: BASE + 'assets/shop.css?v=' + Date.now() }); // 상품 페이지 위쪽(아임웹 부분) 모양
+  // 구매평·Q&A가 0개면 탭과 칸을 숨김 (빈 칸이 오히려 손해). 하나라도 생기면 저절로 다시 보임
+  const hideEmpty = () => { for (const k of ['review', 'qna']) {
+    const tabs = [...document.querySelectorAll(`li[class*=prod_tab] a[href="#prod_detail_${k}"]`)];
+    if (!tabs.length || tabs.some(a => /[1-9]/.test(a.textContent))) continue;
+    tabs.forEach(a => a.closest('li').style.display = 'none');
+    document.querySelectorAll(`.detail_${k}_wrap, .detail_${k}_wrap_mobile`).forEach(e => e.style.display = 'none');
+  } };
+  if (idx) { hideEmpty(); setTimeout(hideEmpty, 1500); }
   const pay = () => {
     if (location.pathname !== '/shop_payment/' && location.pathname !== '/shop_payment') return;
     const terms = document.querySelector('#terms-content');
