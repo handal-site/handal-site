@@ -47,33 +47,40 @@
       </div>
     </div>`).join('');
 
-  // 범인 확인칸: 정답은 구글시트(설정 '범인 정답')에만 있고 여기엔 없다. 책 받은 분만, 한 책에 2번 (2026-12-16 사용자 결정)
+  // 범인 확인칸: 정답은 구글시트(설정 '범인 정답')에만 있고 여기엔 없다. 한 책에 2번.
+  // 2026-12-18 사용자 결정: 이름·번호 칸 없이 브라우저로만 막음(이 브라우저의 무작위 ID + 책별 기록). 시크릿 창·다른 브라우저면 다시 2번 — 알고 받아들임
+  function ckGet(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }   // 함수로: 위 목록 그리기에서 먼저 불림
+  function ckSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function ckId() { let id = ckGet('handal_ck_id');
+    if (!id) { id = Array.from(crypto.getRandomValues(new Uint8Array(12)), x => x.toString(16).padStart(2, '0')).join(''); ckSet('handal_ck_id', id); }
+    return id; }
   function ckForm(b) {
-    return `<details class="ck"><summary class="pill line">범인 확인하기</summary>
+    const saved = ckGet('handal_ck_' + b.title) || {};
+    const body = saved.done ? `<p class="rt-msg">${saved.msg}</p>` : `
       <form class="rt-form" data-book="${b.title}" data-date="${b.answer.date}" novalidate>
-        <small>책을 받으신 분만, 한 책에 <b>두 번</b> 확인할 수 있습니다. 틀려도 힌트는 드리지 않습니다.</small>
-        <label>주문하신 분 이름<input name="name" autocomplete="name" maxlength="30"></label>
-        <label>휴대폰 번호 (주문할 때 쓰신 번호)<input name="phone" type="tel" autocomplete="tel" placeholder="010-0000-0000"></label>
+        <small>한 책에 <b>두 번</b> 확인할 수 있습니다. 틀려도 힌트는 드리지 않습니다.</small>
         <label>범인의 이름<input name="guess" maxlength="30" autocomplete="off"></label>
-        <small>이름·번호는 주문 확인에만 쓰고 저장하지 않습니다.</small>
         <button class="pill line" type="submit">확인하기</button>
-        <p class="rt-msg" role="status" aria-live="polite"></p>
-      </form></details>`;
+        <p class="rt-msg" role="status" aria-live="polite">${saved.left === 1 ? '남은 기회 1번.' : ''}</p>
+      </form>`;
+    return `<details class="ck"${saved.done ? ' open' : ''}><summary class="pill line">범인 확인하기</summary>${body}</details>`;
   }
   list.addEventListener('submit', async e => {
     e.preventDefault();
     const f = e.target, btn = f.querySelector('button'), msg = f.querySelector('.rt-msg'), say = t => { msg.textContent = t; };
-    if (!f.name.value.trim() || !f.phone.value.trim()) return say('이름과 휴대폰 번호를 적어 주세요.');
     if (!f.guess.value.trim()) return say('범인이라고 생각하는 사람의 이름을 적어 주세요.');
     btn.disabled = true; say('확인하는 중입니다…');
     try {
       const r = await fetch(CONTACT.returnApi, { method: 'POST', body: JSON.stringify({ action: 'culprit', book: f.dataset.book,
-        name: f.name.value.trim(), phone: f.phone.value, guess: f.guess.value }) }).then(r => r.json());
+        id: ckId(), guess: f.guess.value }) }).then(r => r.json());
       if (!r.ok) throw new Error(r.error);
       const later = `정답 문장은 ${f.dataset.date}에 이곳에서 공개합니다.`;
-      say(r.hit ? `${r.already ? '이미 맞히셨습니다' : '맞혔습니다'}. ${r.rank}번째로 범인을 만난 독자입니다. ${later}`
-        : r.left > 0 ? `아직 아닙니다. 남은 기회 ${r.left}번.` : `기회를 모두 쓰셨습니다. ${later}`);
-      if (r.hit || !r.left) return;   // 끝난 칸은 버튼을 다시 켜지 않음
+      const text = r.hit ? `${r.already ? '이미 맞히셨습니다' : '맞혔습니다'}. ${r.rank}번째로 범인을 만난 독자입니다. ${later}`
+        : r.left > 0 ? `아직 아닙니다. 남은 기회 ${r.left}번.` : `기회를 모두 쓰셨습니다. ${later}`;
+      say(text);
+      const done = r.hit || !r.left;
+      ckSet('handal_ck_' + f.dataset.book, done ? { done: true, msg: text } : { left: r.left });
+      if (done) { f.guess.disabled = true; return; }   // 끝난 칸은 버튼을 다시 켜지 않음
     } catch (err) { say((err && err.message) || '확인하지 못했습니다. 다시 눌러 주세요.'); }
     btn.disabled = false;
   });
