@@ -93,6 +93,9 @@ const CONTACT = { email: 'info@handal.kr', kakao: '@한달handal', kakaoLink: 'h
   returnApi: 'https://script.google.com/macros/s/AKfycbzL4miYalJXvB_nhbXRSFvVFD_m7dqhFGip1nBudLE40MBsTkf5hjly2vrNwrgSObV8/exec' }; // 반품 신청을 받는 구글시트 웹 앱 주소 (https://script.google.com/macros/s/.../exec). 비어 있으면 카카오톡으로 안내
 CONTACT.notify = CONTACT.kakaoLink + '/friend'; // '다음 사건 알림 받기' 버튼 = 카카오톡 채널 친구 추가
 
+// 다음 책 예고: 홈 책장 맨 뒤 'Coming soon' 자리. 그 책이 열리면 저절로 빈 칸으로 돌아갑니다. 예고가 없으면 title: ''
+const NEXT = { title: '무궁화', cover: 'images/mugunghwa_cover.jpg' };
+
 // 깜짝 이벤트: 이 기간에만 books의 책들을 다시 엽니다 (사이트에 미리 알리지 않음. 열 때 날짜·책 이름을 적기)
 const EVENT = { name: '이벤트', from: '2027-10-25T00:00:00+09:00', to: '2027-10-31T23:59:59+09:00', books: [] };
 
