@@ -351,6 +351,7 @@
 #handal .book .stamp { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%) rotate(-12deg); border:3px solid var(--red); color:var(--red); padding:8px 14px; font-family:'Cormorant Garamond',serif; font-weight:600; font-size:22px; line-height:1.05; letter-spacing:.12em; text-align:center; background:rgba(18,18,18,.55); white-space:nowrap; }
 #handal .book .stamp.ev { border-color:var(--yellow); color:var(--yellow); font-family:'Noto Serif KR',serif; font-size:16px; letter-spacing:.05em; }
 #handal .book.closed img { filter:grayscale(.85) brightness(.7); }
+#handal .book.next img { filter:grayscale(.6) brightness(.4); } /* 다음 책 예고: 어둡게 깔고 COMING SOON 도장 */
 
 /* 로그인 전: 사람 아이콘만 / 로그인 후: 장바구니(+PC는 마이페이지 아이콘), 휴대폰은 메뉴(≡) 안에 마이페이지·로그아웃 */
 #handal .hd-head .m-only { display:none; }

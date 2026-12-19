@@ -111,8 +111,8 @@
     const note = b.status === 'closed' ? ' · 판매 종료' : b.status === 'event' ? ' · 이벤트 중' : i === 0 ? ' · 이달의 책' : '';
     return `<a class="book ${b.status}" href="${href}"${href === b.link ? ' target="_blank" rel="noopener"' : ''}><div class="img"><img src="${b.cover}" alt="${b.title} 표지">${stamp}</div><h4>${b.title}</h4><small>Case No. ${BOOKS.length - i}${note}</small></a>`;
   };
-  shelfList.innerHTML = BOOKS.map(card).join('') + `<a class="book notify" target="_blank" rel="noopener">${NEXT.title && !BOOKS.some(b => b.title === NEXT.title)
-    ? `<div class="img"><img src="${NEXT.cover}" alt="${NEXT.title} 표지"></div><h4>${NEXT.title}</h4><small>Coming soon · 알림 받기 →</small>`
+  shelfList.innerHTML = BOOKS.map(card).join('') + `<a class="book notify next" target="_blank" rel="noopener">${NEXT.title && !BOOKS.some(b => b.title === NEXT.title)
+    ? `<div class="img"><img src="${NEXT.cover}" alt="${NEXT.title} 표지"><span class="stamp">COMING<br>SOON</span></div><h4>${NEXT.title}</h4><small>다음 사건 알림 받기 →</small>`
     : '<div class="empty">Coming soon</div><h4>&nbsp;</h4><small>다음 사건 알림 받기 →</small>'}</a>`;
   __r.querySelectorAll('.notify').forEach(a => a.href = CONTACT.notify);
   const ev = BOOKS.filter(b => b.status === 'event');
