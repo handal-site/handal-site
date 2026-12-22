@@ -138,8 +138,8 @@ function search(root, head, page, link) {
     .then(pages => {
       const seen = new Set();
       return [
-        ...BOOKS.map(b => ({ kind: '책', title: '「' + b.title + '」', text: [b.story.join(' '), ...Object.values(b.facts)].join(' · '),
-          href: link(b === BOOKS[0] && b.status !== 'closed' ? 'book' : 'answer') })), // 정답 문장은 넣지 않음
+        ...BOOKS.map((b, i) => ({ kind: '책', title: '「' + b.title + '」', text: [b.story.join(' '), ...Object.values(b.facts)].join(' · '),
+          href: link(b === BOOKS[0] && b.status !== 'closed' ? 'book' : 'answer#case-' + (BOOKS.length - i)) })), // 정답 문장은 넣지 않음
         ...FAQS().flatMap(([, list]) => list.map(([q, a]) => ({ kind: '자주 묻는 질문', title: q, text: txt(a), href: link('contact#faq'), q }))),
         ...POLICY().map(([t, c]) => ({ kind: '환불 정책', title: t, text: txt(c), href: link('contact#refund') })),
         ...pages.flat(),

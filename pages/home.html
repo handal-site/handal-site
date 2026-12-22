@@ -109,7 +109,7 @@
   // 책장: 판매가 끝난 책은 CASE CLOSED 도장, 이벤트로 다시 연 책은 노란 띠
   const card = (b, i) => {
     const stamp = b.status === 'closed' ? '<span class="stamp">CASE<br>CLOSED</span>' : b.status === 'event' ? `<span class="stamp ev">${EVENT.name}</span>` : '';
-    const href = b.status === 'closed' ? '@answer' : i === 0 && b.status !== 'event' ? '@book' : b.link;
+    const href = b.status === 'closed' ? '@answer#case-' + (BOOKS.length - i) : i === 0 && b.status !== 'event' ? '@book' : b.link;
     const note = b.status === 'closed' ? ' · 판매 종료' : b.status === 'event' ? ' · 이벤트 중' : i === 0 ? ' · 이달의 책' : '';
     return `<a class="book ${b.status}" href="${href}"${href === b.link ? ' target="_blank" rel="noopener"' : ''}><div class="img"><img src="${b.cover}" alt="${b.title} 표지">${stamp}</div><h4>${b.title}</h4><small>Case No. ${BOOKS.length - i}${note}</small></a>`;
   };
