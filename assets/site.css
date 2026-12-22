@@ -2,7 +2,7 @@
 /* 한 가지 색조: 따뜻한 종이색과 먹색. 빨강은 작은 곳에만 */
 #handal { --paper:#EEE8DF; --ink:#2B2723; --brown:#5A4232; --line:#D8CFC2; --red:#8E1D1D; --cream:#F3EADC; --mute:#7a6f64; --ease:cubic-bezier(.2,.7,.2,1); }
 #handal * { box-sizing:border-box; margin:0; padding:0; }
-#handal { background:var(--paper); color:var(--ink); font-family:'Noto Sans KR',sans-serif; word-break:keep-all; line-height:1.75; opacity:0; transition:opacity .7s ease; }
+#handal { background:var(--paper); color:var(--ink); font-family:'Noto Sans KR',sans-serif; word-break:keep-all; line-height:1.75; opacity:0; transition:opacity .35s ease; }
 #handal.loaded { opacity:1; }
 #handal a { color:inherit; text-decoration:none; }
 #handal img { display:block; }
@@ -531,4 +531,33 @@
   #handal .tabs button { font-size:13px; white-space:nowrap; padding:14px 0; }
   #handal .faq-cats { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:24px; }
   #handal .faq-cats button { padding:8px 0; font-size:12.5px; letter-spacing:0; white-space:nowrap; }
+}
+
+/* ── 2026-12-22 다듬기 ── */
+/* 구성이 하나뿐이면 카드를 가운데에 넓게 */
+#handal .cards:has(> .card:only-child) { grid-template-columns:minmax(0,460px); justify-content:center; }
+#handal .why-more, #handal .buy-bar { display:none; }
+/* 누르는 범위만 넓힘 (보이는 크기는 그대로) */
+#handal .hd-icons a, #handal .hd-menu { position:relative; }
+#handal .hd-icons a::after { content:''; position:absolute; inset:-11px -7px; }
+#handal .hd-menu::after { content:''; position:absolute; inset:-14px -8px; }
+@media (max-width:900px) {
+  #handal .buy-bar:not([hidden]) { display:flex; align-items:center; justify-content:space-between; gap:14px; position:fixed; left:0; right:0; bottom:0; z-index:40; padding:10px 5vw calc(10px + env(safe-area-inset-bottom)); background:var(--black); color:#F2EEE6; border-top:1px solid #3A3833; }
+  #handal .buy-bar span { font-family:'Noto Serif KR',serif; font-size:17px; font-weight:600; }
+  #handal .buy-bar .pill.dark { padding:11px 30px; font-size:15px; }
+}
+@media (max-width:600px) {
+  /* 작은 글씨는 13px 아래로 내려가지 않게 */
+  #handal .tag, #handal .countdown .cd-date, #handal .now .countdown .cd-label, #handal .now .countdown .cd-date, #handal .now .story, #handal .now .story p, #handal .now .facts div,
+  #handal .now .pill.dark, #handal .now .pill.line, #handal .shelf small, #handal .hd-s-list small { font-size:13px; }
+  #handal .tag { letter-spacing:.2em; }
+  #handal .countdown .cd-date { letter-spacing:.04em; }
+  #handal .now .countdown .cd-date { letter-spacing:-.01em; }
+  #handal .card:only-child { padding:28px 26px; }
+  #handal .card:only-child h4 { font-size:21px; }
+  #handal .card:only-child ul { font-size:15px; }
+  #handal .card:only-child .price { font-size:27px; }
+  /* 홈 '왜 순서를 섞었을까요': 앞 세 문단만, 나머지는 더 읽기 */
+  #handal .why:not(.open) p:nth-of-type(n+4) { display:none; }
+  #handal .why-more { display:block; margin:26px auto 0; padding:11px 30px; background:none; border:1px solid var(--ink); border-radius:999px; color:var(--ink); font:inherit; font-size:14px; cursor:pointer; }
 }

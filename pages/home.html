@@ -52,6 +52,7 @@
     <p>요즘 취미는 대개 화면 속에 있고, 금방 비슷해집니다. 한달은 휴대폰을 내려놓고 종이를 펼쳐, 한 사건에 오롯이 빠지는 시간을 만들고 싶었습니다. 혼자 조용히 풀어도 좋고, 친구나 가족과 낱장을 나눠 들고 머리를 맞대도 좋습니다.</p>
     <p class="em">매달 새 사건 하나. 한 달 동안, 탐정이 되어 보세요.</p>
   </div>
+  <button class="why-more" id="whyMore">더 읽기</button>
 </section>
 
 <div class="tint">
@@ -97,6 +98,7 @@
 </section>
 
 <script>
+  whyMore.onclick = () => { whyMore.previousElementSibling.classList.add('open'); whyMore.remove(); };   // 휴대폰에서만 접혀 있음 (site.css .why-more)
   const now = BOOKS[0];
   nowCover.src = now.cover; nowCover.alt = now.title + ' 표지';
   nowNo.textContent = 'Case No. ' + BOOKS.length;

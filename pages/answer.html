@@ -3,7 +3,7 @@
   <div class="hero-copy">
     <div class="over rise">Case closed</div>
     <h1 class="rise">ANSWERS</h1>
-    <div class="ko rise">정답은 매월 1일, 이곳에서 공개합니다</div>
+    <div class="ko rise">정답은 판매한 달의 다음 달 1일에 공개합니다</div>
   </div>
 </div>
 
@@ -11,6 +11,7 @@
   <div id="listView">
     <div class="tag up">BEFORE YOU LOOK</div>
     <div class="warn up">아직 푸는 중이라면 잠깐 멈춰 주세요.<br>정답은 "정답 보기"를 눌러야 나타납니다.</div>
+    <p class="when up">언제 사셨든, 같은 책의 정답은 같은 날 열립니다.<br>예) 3월의 책은 3월 25일에 사셨어도 4월 1일에 공개</p>
     <div class="answers stagger" id="list"></div>
   </div>
   <div id="caseView" hidden></div>
@@ -27,6 +28,21 @@
 #handal .ck summary { display:inline-block; padding:revert-layer; font:inherit; }
 #handal .ck summary::after { content:none; }
 #handal .ck p { padding:0; }
+#handal .when { text-align:center; color:var(--mute); font-size:15px; line-height:1.9; margin:-30px 0 44px; }
+#handal .ck + .ck { margin-top:0; }
+#handal .hints { margin-top:20px; max-width:480px; display:grid; gap:14px; justify-items:start; }
+#handal .hints .h { border-left:2px solid var(--yellow); padding-left:16px; font-size:15px; line-height:1.85; }
+#handal .hints .h b { display:block; color:var(--yellow); font-weight:500; font-size:14px; }
+#handal .hints button, #handal .tarot button { color:var(--ink); margin:0; }
+#handal .solvers { margin-top:14px; font-size:15px; color:var(--mute); }
+#handal .solvers b { color:var(--yellow); font-weight:500; font-size:19px; font-variant-numeric:tabular-nums; }
+#handal .tarot { margin-top:22px; max-width:270px; }
+#handal .tarot img { width:100%; height:auto; aspect-ratio:9/16; box-shadow:0 18px 44px rgba(0,0,0,.6); animation:tarot 1s var(--ease) both; }
+#handal .tarot small { display:block; margin:12px 0; color:var(--mute); font-size:13px; line-height:1.7; }
+#handal .tarot .pills a, #handal .tarot .pills button { padding:10px 18px; font-size:14px; }
+@keyframes tarot { from { transform:perspective(900px) rotateY(90deg); opacity:0; } to { transform:none; opacity:1; } }
+@media (max-width:900px) { #handal .hints, #handal .tarot { margin-left:-112px; width:calc(100% + 112px); max-width:none; } }   /* 휴대폰: 왼쪽 표지 칸(90+22px)까지 넓게 */
+@media (prefers-reduced-motion:reduce) { #handal .tarot img { animation:none; } }
 #handal .ck .rt-form { margin-top:24px; padding-top:24px; gap:16px; max-width:420px; }
 #handal .ck .rt-form button { color:var(--ink); justify-self:start; margin-top:4px; }
 #handal #caseView .back { cursor:pointer; background:none; font:inherit; }
@@ -43,9 +59,76 @@
         <h3>${b.title}</h3>
         ${b.answer.text
           ? `<a class="pill line" href="#case-${no(b)}" style="display:inline-block;margin-top:20px">정답 보기</a>`
-          : `<div class="state">${b.answer.date} 공개 예정</div>${CONTACT.returnApi ? ckForm(b) : ''}`}
+          : `<div class="state">${b.answer.date} 공개 예정</div>${CONTACT.returnApi ? `<div class="solvers" data-book="${b.title}" hidden></div>` : ''}${hintBox(b)}${CONTACT.returnApi ? ckForm(b) : ''}`}
       </div>
     </div>`).join('');
+
+  // 힌트: books.js hints. 누를 때마다 다음 힌트가 하나씩 (범인·정답은 넣지 않음)
+  function hintBox(b) {
+    return b.hints ? `<details class="ck"><summary class="pill line">힌트 보기</summary><div class="hints" data-book="${b.title}">
+      <small>모두 ${b.hints.length}개이고, 뒤로 갈수록 강한 힌트입니다. 범인은 나오지 않습니다.</small><button class="pill line" type="button">첫 번째 힌트 열기</button></div></details>` : '';
+  }
+  list.addEventListener('click', e => {
+    const btn = e.target.closest('.hints button'); if (!btn) return;
+    const box = btn.parentElement, h = BOOKS.find(b => b.title === box.dataset.book).hints, i = box.querySelectorAll('.h').length;
+    btn.insertAdjacentHTML('beforebegin', `<div class="h"><b>힌트 ${i + 1}</b>${h[i]}</div>`);
+    if (i + 1 < h.length) btn.textContent = i + 2 < h.length ? '다음 힌트 열기' : '마지막 힌트 열기'; else btn.remove();
+  });
+  // 도전한 사람(그 책이 배송 완료된 주문 수)·범인을 만난 독자 수. 너무 적으면 숨김
+  const SOLVERS_MIN = 10;
+  list.querySelectorAll('.solvers').forEach(async el => {
+    try {
+      const r = await fetch(CONTACT.returnApi, { method: 'POST', body: JSON.stringify({ action: 'solvers', book: el.dataset.book }) }).then(r => r.json());
+      if (!r.ok || !(r.n >= SOLVERS_MIN)) return;
+      el.innerHTML = `도전한 사람 <b>${r.n}</b>명 · 범인을 만난 독자 <b>${r.hits}</b>명`; el.hidden = false;
+    } catch (e) {}
+  });
+
+  // 범인을 맞힌 독자 카드 (타로 카드 모양, 인스타 스토리 크기 1080×1920). 그림은 books.js cardArt, 숫자와 글자는 여기서 얹음
+  const roman = n => [[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']].reduce((s, [v, t]) => { while (n >= v) { s += t; n -= v; } return s; }, '');
+  async function drawCard(b, rank) {
+    const W = 1080, H = 1920, GOLD = '#F2C230', c = document.createElement('canvas'), x = c.getContext('2d'); c.width = W; c.height = H;
+    const base = window.__handalBase || '', img = new Image(); img.crossOrigin = 'anonymous';
+    const ready = new Promise((ok, no) => { img.onload = ok; img.onerror = no; }); img.src = base + (b.cardArt || b.cover);
+    const line = `${rank}번째로 범인을 만난 독자`;
+    await Promise.all([ready, document.fonts.load("700 60px 'Noto Serif KR'", line + b.title + '한달'), document.fonts.load("600 90px 'Cormorant Garamond'", 'MDCLXVI')]);
+    x.fillStyle = '#121212'; x.fillRect(0, 0, W, H);
+    x.strokeStyle = GOLD; x.lineWidth = 6; x.strokeRect(48, 48, W - 96, H - 96); x.lineWidth = 2; x.strokeRect(68, 68, W - 136, H - 136);
+    const star = (cx, cy, r) => { x.beginPath(); for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8 - Math.PI / 2, d = i % 2 ? r * .32 : i % 4 ? r * .6 : r; x.lineTo(cx + Math.cos(a) * d, cy + Math.sin(a) * d); } x.closePath(); x.fillStyle = GOLD; x.fill(); };
+    [[118, 118], [W - 118, 118], [118, H - 118], [W - 118, H - 118]].forEach(p => star(p[0], p[1], 30));
+    x.fillStyle = GOLD; x.textAlign = 'center'; x.textBaseline = 'middle';
+    const text = (t, y, font, max, color) => { x.font = font; x.fillStyle = color || GOLD; x.fillText(t, W / 2, y, max); };
+    text(roman(rank), 200, "600 120px 'Cormorant Garamond', serif", W - 330);
+    // 아치 창 안의 그림
+    const L = 140, R = W - 140, T = 310, B = 1390, r = (R - L) / 2;
+    const arch = o => { x.beginPath(); x.moveTo(L - o, B + o); x.lineTo(L - o, T + r); x.arc(W / 2, T + r, r + o, Math.PI, 0); x.lineTo(R + o, B + o); x.closePath(); };
+    x.save(); arch(0); x.clip();
+    const k = Math.max((R - L) / img.width, (B - T) / img.height), w = img.width * k, h = img.height * k;
+    x.drawImage(img, (W - w) / 2, B - h, w, h);
+    const g = x.createLinearGradient(0, T, 0, B); g.addColorStop(0, 'rgba(18,18,18,.45)'); g.addColorStop(.4, 'rgba(18,18,18,0)'); g.addColorStop(1, 'rgba(18,18,18,.35)'); x.fillStyle = g; x.fillRect(L, T, R - L, B - T);
+    x.restore(); x.strokeStyle = GOLD; x.lineWidth = 5; arch(0); x.stroke(); x.lineWidth = 2; arch(16); x.stroke();
+    text('THE DETECTIVE', 1492, "600 78px 'Cormorant Garamond', serif", W - 260);
+    text(line, 1600, "700 56px 'Noto Serif KR', serif", W - 240, '#F2EEE6');
+    text(`한달 「${b.title}」`, 1700, "600 42px 'Noto Serif KR', serif", W - 260, '#BDB8AF');
+    text('handal.kr', 1772, "500 40px 'Cormorant Garamond', serif", W - 260, '#BDB8AF');
+    return c;
+  }
+  async function showCard(box, title) {
+    const saved = ckGet('handal_ck_' + title) || {}, m = String(saved.msg || '').match(/(\d+)번째로/), b = BOOKS.find(b => b.title === title);
+    if (!box || !b || !m || box.querySelector('.tarot')) return;
+    try {
+      const c = await drawCard(b, +m[1]), blob = await new Promise(ok => c.toBlob(ok, 'image/jpeg', .92)), url = c.toDataURL('image/jpeg', .92);   // 길게 눌러 저장이 되려면 blob 주소보다 data 주소가 안전함
+      const el = document.createElement('div'); el.className = 'tarot';
+      el.innerHTML = `<img alt="${m[1]}번째로 범인을 만난 독자 카드" src="${url}"><small>카드를 길게 눌러도 저장할 수 있습니다.</small><div class="pills"><a class="pill line" download="한달_${title}_${m[1]}번째.jpg" href="${url}">카드 저장</a></div>`;
+      const file = new File([blob], 'handal_card.jpg', { type: 'image/jpeg' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        const sh = Object.assign(document.createElement('button'), { className: 'pill line', type: 'button', textContent: '공유하기' });
+        sh.onclick = () => navigator.share({ files: [file] }).catch(() => {}); el.querySelector('.pills').append(sh);
+      }
+      box.append(el);
+    } catch (e) { console.warn('카드를 그리지 못함', e); }   // 결과 문구는 그대로 보임
+  }
+  list.querySelectorAll('.ck[data-ck]').forEach(d => showCard(d, d.dataset.ck));   // 이미 맞힌 사람이 다시 왔을 때
 
   // 범인 확인칸: 정답은 구글시트(설정 '범인 정답')에만 있고 여기엔 없다. 한 책에 2번.
   // 2026-12-18 사용자 결정: 이름·번호 칸 없이 브라우저로만 막음(이 브라우저의 무작위 ID + 책별 기록). 시크릿 창·다른 브라우저면 다시 2번 — 알고 받아들임
@@ -56,14 +139,14 @@
     return id; }
   function ckForm(b) {
     const saved = ckGet('handal_ck_' + b.title) || {};
-    const body = saved.done ? `<p class="rt-msg">${saved.msg}</p>` : `
+    const body = saved.done ? `<p class="rt-msg${/번째로/.test(saved.msg) ? ' ok' : ''}">${saved.msg}</p>` : `
       <form class="rt-form" data-book="${b.title}" data-date="${b.answer.date}" novalidate>
-        <small>한 책에 <b>두 번</b> 확인할 수 있습니다. 틀려도 힌트는 드리지 않습니다.</small>
+        <small>한 책에 <b>두 번</b> 확인할 수 있습니다. 틀려도 어디가 틀렸는지는 알려 드리지 않습니다.</small>
         <label>범인의 이름<input name="guess" maxlength="30" autocomplete="off"></label>
         <button class="pill line" type="submit">확인하기</button>
         <p class="rt-msg" role="status" aria-live="polite">${saved.left === 1 ? '남은 기회 1번.' : ''}</p>
       </form>`;
-    return `<details class="ck"${saved.done ? ' open' : ''}><summary class="pill line">범인 확인하기</summary>${body}</details>`;
+    return `<details class="ck" data-ck="${b.title}"${saved.done ? ' open' : ''}><summary class="pill line">범인 확인하기</summary>${body}</details>`;
   }
   list.addEventListener('submit', async e => {
     e.preventDefault();
@@ -77,9 +160,10 @@
       const later = `정답 문장은 ${f.dataset.date}에 이곳에서 공개합니다.`;
       const text = r.hit ? `${r.already ? '이미 맞히셨습니다' : '맞혔습니다'}. ${r.rank}번째로 범인을 만난 독자입니다. ${later}`
         : r.left > 0 ? `아직 아닙니다. 남은 기회 ${r.left}번.` : `기회를 모두 쓰셨습니다. ${later}`;
-      say(text);
+      say(text); msg.classList.toggle('ok', !!r.hit);
       const done = r.hit || !r.left;
       ckSet('handal_ck_' + f.dataset.book, done ? { done: true, msg: text } : { left: r.left });
+      if (r.hit) showCard(f.closest('.ck'), f.dataset.book);
       if (done) { f.guess.disabled = true; return; }   // 끝난 칸은 버튼을 다시 켜지 않음
     } catch (err) { say((err && err.message) || '확인하지 못했습니다. 다시 눌러 주세요.'); }
     btn.disabled = false;

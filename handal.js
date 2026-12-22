@@ -44,13 +44,16 @@
     document.head.appendChild(el);
   });
   let shared;
-  const CSS = BASE + 'assets/site.css?v=34';
+  const CSS = BASE + 'assets/site.css?v=35';
   const loadShared = () => shared ||= Promise.all([
     void add('link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Noto+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@400;600;700&display=swap' }),
     add('script', { src: BASE + 'assets/books.js?v=' + Date.now() }), // 매달 바뀌니 늘 새로 받음
     add('script', { src: BASE + 'assets/policy.js?v=' + Date.now() }), // 취소·교환·환불 정책
     add('script', { src: BASE + 'assets/faq.js?v=' + Date.now() }), // 자주 묻는 질문 (문의 페이지·검색)
   ]);
+  // 휴대폰: 아임웹 카카오 '문의' 버튼은 글자를 빼고 말풍선만 (구매 버튼을 가려서). 구매 막대가 있는 페이지에선 그 위로
+  document.head.append(Object.assign(document.createElement('style'), { textContent: '@media(max-width:900px){#kakao-talk-channel-chat-button{width:48px!important;height:48px!important;overflow:hidden!important;border-radius:50%!important}'
+    + '#kakao-talk-channel-chat-button img{width:84px!important;height:48px!important;max-width:none!important}.hd-buybar #kakao-talk-channel-chat-button{bottom:84px!important}.hd-buybar body{padding-bottom:70px}}' }));
   // 자사몰 상품 페이지(shop_view?idx=…): books.js에서 link가 이 상품인 책을 찾아
   // 아임웹 상세정보 칸(PC·모바일)을 그 책의 detail 페이지로 바꿔 채움. 아임웹 칸에 쓴 글은 가려짐
   const idx = location.pathname === '/shop_view' && new URLSearchParams(location.search).get('idx');
@@ -291,7 +294,7 @@ async function start(root, outer) {
   // 처음 열 때: 화면이 밝아지고 첫 화면 글씨가 차례로 올라옴
   requestAnimationFrame(() => {
     root.classList.add('loaded');
-    heroEls.forEach((el, i) => setTimeout(() => el.classList.add('on'), 400 + i * 280));
+    heroEls.forEach((el, i) => setTimeout(() => el.classList.add('on'), 150 + i * 140));
   });
 
   // 깊이감(사진이 조금 느리게 움직임). '동작 줄이기' 설정에서는 끔
