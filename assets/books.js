@@ -88,8 +88,6 @@ const BOOKS = [
       '모든 죽음이 살인은 아닙니다. 그리고 모든 장면이 실제로 일어난 일도 아닙니다. 어디에도 안 맞는 장은 따로 빼 두세요.',
       '강력반 벽에 걸린 지도를 눈여겨보세요. 꽂힌 핀이 몇 개인지 세어 보면 어느 사건이 먼저인지 알 수 있습니다. 단, 꿈속의 지도는 믿지 마세요.',
     ],
-    // cardArt: 'images/seoul/card.jpg',   // 범인을 맞힌 독자 카드 그림 (세로 3:4). 없으면 아래 지도 그림을 씀
-    cardArt: 'images/seoul/map.jpg',
     openAt: '2026-12-22T16:00:00+09:00',  // 판매 시작 (서울만 특별히 12월 22일부터)
     closeAt: '2027-01-20T23:59:00+09:00', // 판매 마감
     answer: { date: '2027년 4월 1일', text: '' },  // 정답 공개일
@@ -100,6 +98,14 @@ const BOOKS = [
 const CONTACT = { email: 'info@handal.kr', kakao: '@한달handal', kakaoLink: 'http://pf.kakao.com/_YxbBrX',
   returnApi: 'https://script.google.com/macros/s/AKfycbzL4miYalJXvB_nhbXRSFvVFD_m7dqhFGip1nBudLE40MBsTkf5hjly2vrNwrgSObV8/exec' }; // 반품 신청을 받는 구글시트 웹 앱 주소 (https://script.google.com/macros/s/.../exec). 비어 있으면 카카오톡으로 안내
 CONTACT.notify = CONTACT.kakaoLink + '/friend'; // '다음 사건 알림 받기' 버튼 = 카카오톡 채널 친구 추가
+
+// 범인을 맞힌 독자 카드 (정답 페이지, 모든 책이 같이 씀). 1번째 독자는 첫 카드, 2번째는 둘째 카드… 끝까지 가면 처음부터 다시
+// 책이 독자에게 간 뒤에는 순서·개수를 바꾸지 않기 (이미 받은 카드가 다른 그림으로 바뀜). 그림 자르기: 아임웹/정답/카드그림/카드_자르기.py
+const CARDS = [
+  ['images/cards/1.jpg', 'THE KEYHOLE'],
+  ['images/cards/2.jpg', 'THE LANTERN'],
+  ['images/cards/3.jpg', 'THE LAST PAGE'],
+];
 
 // 다음 책 예고: 홈 책장 맨 뒤 'Coming soon' 자리. 그 책이 열리면 저절로 빈 칸으로 돌아갑니다. 예고가 없으면 title: ''
 const NEXT = { title: '무궁화', cover: 'images/mugunghwa_cover.jpg' };

@@ -85,33 +85,34 @@
     } catch (e) {}
   });
 
-  // 범인을 맞힌 독자 카드 (타로 카드 모양, 인스타 스토리 크기 1080×1920). 그림은 books.js cardArt, 숫자와 글자는 여기서 얹음
+  // 범인을 맞힌 독자 카드 (타로 카드, 인스타 스토리 크기 1080×1920). 그림은 books.js CARDS에서 맞힌 순서대로 돌아가며 한 장. 숫자·이름 명패와 글자는 여기서 얹음
   const roman = n => [[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']].reduce((s, [v, t]) => { while (n >= v) { s += t; n -= v; } return s; }, '');
   async function drawCard(b, rank) {
-    const W = 1080, H = 1920, GOLD = '#F2C230', c = document.createElement('canvas'), x = c.getContext('2d'); c.width = W; c.height = H;
-    const base = window.__handalBase || '', img = new Image(); img.crossOrigin = 'anonymous';
-    const ready = new Promise((ok, no) => { img.onload = ok; img.onerror = no; }); img.src = base + (b.cardArt || b.cover);
+    const W = 1080, H = 1920, GOLD = '#DCC492', c = document.createElement('canvas'), x = c.getContext('2d'); c.width = W; c.height = H;
+    const [art, name] = CARDS[(rank - 1) % CARDS.length], img = new Image(); img.crossOrigin = 'anonymous';
+    const ready = new Promise((ok, no) => { img.onload = ok; img.onerror = no; }); img.src = (window.__handalBase || '') + art;
     const line = `${rank}번째로 범인을 만난 독자`;
-    await Promise.all([ready, document.fonts.load("700 60px 'Noto Serif KR'", line + b.title + '한달'), document.fonts.load("600 90px 'Cormorant Garamond'", 'MDCLXVI')]);
-    x.fillStyle = '#121212'; x.fillRect(0, 0, W, H);
-    x.strokeStyle = GOLD; x.lineWidth = 6; x.strokeRect(48, 48, W - 96, H - 96); x.lineWidth = 2; x.strokeRect(68, 68, W - 136, H - 136);
-    const star = (cx, cy, r) => { x.beginPath(); for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8 - Math.PI / 2, d = i % 2 ? r * .32 : i % 4 ? r * .6 : r; x.lineTo(cx + Math.cos(a) * d, cy + Math.sin(a) * d); } x.closePath(); x.fillStyle = GOLD; x.fill(); };
-    [[118, 118], [W - 118, 118], [118, H - 118], [W - 118, H - 118]].forEach(p => star(p[0], p[1], 30));
-    x.fillStyle = GOLD; x.textAlign = 'center'; x.textBaseline = 'middle';
-    const text = (t, y, font, max, color) => { x.font = font; x.fillStyle = color || GOLD; x.fillText(t, W / 2, y, max); };
-    text(roman(rank), 200, "600 120px 'Cormorant Garamond', serif", W - 330);
-    // 아치 창 안의 그림
-    const L = 140, R = W - 140, T = 310, B = 1390, r = (R - L) / 2;
-    const arch = o => { x.beginPath(); x.moveTo(L - o, B + o); x.lineTo(L - o, T + r); x.arc(W / 2, T + r, r + o, Math.PI, 0); x.lineTo(R + o, B + o); x.closePath(); };
-    x.save(); arch(0); x.clip();
-    const k = Math.max((R - L) / img.width, (B - T) / img.height), w = img.width * k, h = img.height * k;
-    x.drawImage(img, (W - w) / 2, B - h, w, h);
-    const g = x.createLinearGradient(0, T, 0, B); g.addColorStop(0, 'rgba(18,18,18,.45)'); g.addColorStop(.4, 'rgba(18,18,18,0)'); g.addColorStop(1, 'rgba(18,18,18,.35)'); x.fillStyle = g; x.fillRect(L, T, R - L, B - T);
-    x.restore(); x.strokeStyle = GOLD; x.lineWidth = 5; arch(0); x.stroke(); x.lineWidth = 2; arch(16); x.stroke();
-    text('THE DETECTIVE', 1492, "600 78px 'Cormorant Garamond', serif", W - 260);
-    text(line, 1600, "700 56px 'Noto Serif KR', serif", W - 240, '#F2EEE6');
-    text(`한달 「${b.title}」`, 1700, "600 42px 'Noto Serif KR', serif", W - 260, '#BDB8AF');
-    text('handal.kr', 1772, "500 40px 'Cormorant Garamond', serif", W - 260, '#BDB8AF');
+    await Promise.all([ready, document.fonts.load("700 60px 'Noto Serif KR'", line + b.title + '한달'), document.fonts.load("600 90px 'Cormorant Garamond'", name)]);
+    const w = 860, h = 1318, L = (W - w) / 2, T = 150, r = 42;   // 카드 자리. 그림의 위아래 별 무늬 위에 명패가 올라감
+    x.fillStyle = '#000'; x.fillRect(0, 0, W, H);
+    const g = x.createRadialGradient(W / 2, T + h / 2, 300, W / 2, T + h / 2, 960); g.addColorStop(0, 'rgba(220,196,146,.3)'); g.addColorStop(1, 'rgba(220,196,146,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    x.save(); x.beginPath(); x.moveTo(L + r, T); x.arcTo(L + w, T, L + w, T + h, r); x.arcTo(L + w, T + h, L, T + h, r); x.arcTo(L, T + h, L, T, r); x.arcTo(L, T, L + w, T, r); x.closePath(); x.clip();
+    x.drawImage(img, L, T, w, h); x.restore();
+    x.textAlign = 'center'; x.textBaseline = 'middle';
+    const plate = (t, cy, hh, font) => {   // 모서리가 안으로 파인 명패
+      x.font = font;
+      const half = Math.max(Math.min(x.measureText(t).width, 470) + 110, 220) / 2;
+      const path = o => { const l = W / 2 - half + o, R = W / 2 + half - o, t1 = cy - hh / 2 + o, b1 = cy + hh / 2 - o, k = 20, q = Math.PI / 2; x.beginPath();
+        x.arc(l, t1, k, q, 0, true); x.arc(R, t1, k, 2 * q, q, true); x.arc(R, b1, k, -q, 2 * q, true); x.arc(l, b1, k, 0, -q, true); x.closePath(); };
+      path(0); x.fillStyle = '#12110E'; x.fill(); x.strokeStyle = GOLD; x.lineWidth = 4; x.stroke(); path(11); x.lineWidth = 1.5; x.stroke();
+      x.fillStyle = GOLD; x.fillText(t, W / 2, cy + 4, 470);
+    };
+    plate(roman(rank), T + 72, 118, "600 84px 'Cormorant Garamond', serif");
+    plate(name, T + 1248, 104, "600 58px 'Cormorant Garamond', serif");
+    const text = (t, y, font, color) => { x.font = font; x.fillStyle = color; x.fillText(t, W / 2, y, W - 160); };
+    text(line, 1590, "700 62px 'Noto Serif KR', serif", '#F2EEE6');
+    text(`한달 「${b.title}」`, 1690, "600 42px 'Noto Serif KR', serif", '#BDB8AF');
+    text('handal.kr', 1764, "600 42px 'Cormorant Garamond', serif", '#BDB8AF');
     return c;
   }
   async function showCard(box, title) {
@@ -120,7 +121,7 @@
     try {
       const c = await drawCard(b, +m[1]), blob = await new Promise(ok => c.toBlob(ok, 'image/jpeg', .92)), url = c.toDataURL('image/jpeg', .92);   // 길게 눌러 저장이 되려면 blob 주소보다 data 주소가 안전함
       const el = document.createElement('div'); el.className = 'tarot';
-      el.innerHTML = `<img alt="${m[1]}번째로 범인을 만난 독자 카드" src="${url}"><small>카드를 길게 눌러도 저장할 수 있습니다.</small><div class="pills"><a class="pill line" download="한달_${title}_${m[1]}번째.jpg" href="${url}">카드 저장</a></div>`;
+      el.innerHTML = `<img alt="${m[1]}번째로 범인을 만난 독자 카드" src="${url}"><small>카드를 길게 눌러도 저장할 수 있습니다.<br>카드 그림은 생성형 AI로 만들었습니다.</small><div class="pills"><a class="pill line" download="한달_${title}_${m[1]}번째.jpg" href="${url}">카드 저장</a></div>`;
       const file = new File([blob], 'handal_card.jpg', { type: 'image/jpeg' });
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         const sh = Object.assign(document.createElement('button'), { className: 'pill line', type: 'button', textContent: '공유하기' });
