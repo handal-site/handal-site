@@ -105,6 +105,15 @@ const CARDS = [
   ['images/cards/1.jpg', 'THE KEYHOLE'],
   ['images/cards/2.jpg', 'THE LANTERN'],
   ['images/cards/3.jpg', 'THE LAST PAGE'],
+  ['images/cards/4.jpg', 'THE MAP'],
+  ['images/cards/5.jpg', 'THE HOURGLASS'],
+  ['images/cards/6.jpg', 'THE SCALES'],
+  ['images/cards/7.jpg', 'THE BLACK CAT'],
+  ['images/cards/8.jpg', 'THE MAGPIE'],
+  ['images/cards/9.jpg', 'THE FOX'],
+  ['images/cards/10.jpg', 'THE EYE'],
+  ['images/cards/11.jpg', 'THE UMBRELLA'],
+  ['images/cards/12.jpg', 'THE MAZE'],
 ];
 
 // 다음 책 예고: 홈 책장 맨 뒤 'Coming soon' 자리. 그 책이 열리면 저절로 빈 칸으로 돌아갑니다. 예고가 없으면 title: ''

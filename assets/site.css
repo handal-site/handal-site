@@ -229,11 +229,11 @@
   #handal .hd-logo b { font-size:28px; }
   #handal .hd-logo small { font-size:10px; margin-top:6px; }
   #handal .hd-head nav { color:var(--cream); }
-  #handal .hd-menu { display:block; grid-column:3; grid-row:1; justify-self:end; align-self:center; width:30px; height:16px; position:relative; background:none; border:0; color:inherit; cursor:pointer; }
+  #handal .hd-menu { display:block; grid-column:3; grid-row:1; justify-self:end; align-self:center; width:30px; height:30px; padding:0; position:relative; background:none; border:0; color:inherit; cursor:pointer; }
   #handal .hd-menu i { position:absolute; left:0; right:0; height:1px; background:currentColor; transition:transform .4s var(--ease), top .4s var(--ease); }
-  #handal .hd-menu i:nth-child(1) { top:3px; } #handal .hd-menu i:nth-child(2) { top:12px; }
-  #handal .hd-head.open .hd-menu i:nth-child(1) { top:8px; transform:rotate(30deg); }
-  #handal .hd-head.open .hd-menu i:nth-child(2) { top:8px; transform:rotate(-30deg); }
+  #handal .hd-menu i:nth-child(1) { top:10px; } #handal .hd-menu i:nth-child(2) { top:19px; }
+  #handal .hd-head.open .hd-menu i:nth-child(1) { top:14.5px; transform:rotate(45deg); }   /* 두 줄이 90도로 만나는 X */
+  #handal .hd-head.open .hd-menu i:nth-child(2) { top:14.5px; transform:rotate(-45deg); }
   /* 휴대폰: 메뉴를 누르면 화면 전체에 펼침 */
   #handal .hd-head nav { position:fixed; left:0; right:0; z-index:-1; background:var(--black); flex-direction:column; justify-content:center; gap:26px; font-family:'Noto Serif KR',serif; font-size:21px; letter-spacing:.1em; opacity:0; pointer-events:none; transition:opacity .5s ease; }
   #handal .hd-l { top:0; bottom:50%; padding-top:120px; justify-content:flex-end !important; padding-bottom:13px !important; }
@@ -540,7 +540,7 @@
 /* 누르는 범위만 넓힘 (보이는 크기는 그대로) */
 #handal .hd-icons a, #handal .hd-menu { position:relative; }
 #handal .hd-icons a::after { content:''; position:absolute; inset:-11px -7px; }
-#handal .hd-menu::after { content:''; position:absolute; inset:-14px -8px; }
+#handal .hd-menu::after { content:''; position:absolute; inset:-8px; }
 @media (max-width:900px) {
   #handal .buy-bar:not([hidden]) { display:flex; align-items:center; justify-content:space-between; gap:14px; position:fixed; left:0; right:0; bottom:0; z-index:40; padding:10px 5vw calc(10px + env(safe-area-inset-bottom)); background:var(--black); color:#F2EEE6; border-top:1px solid #3A3833; }
   #handal .buy-bar span { font-family:'Noto Serif KR',serif; font-size:17px; font-weight:600; }

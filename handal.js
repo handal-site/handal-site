@@ -44,7 +44,7 @@
     document.head.appendChild(el);
   });
   let shared;
-  const CSS = BASE + 'assets/site.css?v=35';
+  const CSS = BASE + 'assets/site.css?v=36';
   const loadShared = () => shared ||= Promise.all([
     void add('link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Noto+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@400;600;700&display=swap' }),
     add('script', { src: BASE + 'assets/books.js?v=' + Date.now() }), // 매달 바뀌니 늘 새로 받음
@@ -268,7 +268,7 @@ async function start(root, outer) {
     const fit = () => { outer.style.height = head.offsetHeight + 'px'; document.documentElement.style.setProperty('--hd-h', head.offsetHeight + 'px'); };
     fit(); new ResizeObserver(fit).observe(head);
   }
-  head.querySelector('.hd-menu').addEventListener('click', () => head.classList.toggle('open'));
+  head.querySelector('.hd-menu').addEventListener('click', e => { head.classList.toggle('open'); if (e.detail) e.currentTarget.blur(); });   // 마우스·손가락으로 누르면 네모 테두리가 안 남게 (키보드로 누를 때만 보임)
   search(root, head, page, link);
   // 조금만 내려도 메뉴를 밝은 바탕·검정 글씨로 바꿔 아래 칸과 뚜렷하게 나눔
   const hasHero = !!root.querySelector('.hero, .page-hero');
