@@ -14,12 +14,12 @@ const BOOKS = [
     story: ['어느 비 오는 밤,', '치킨을 기다리던 남자는 노크 소리에 문을 열었습니다.', '문밖에 선 사람은 <span class="red">배달원이 아니었습니다.</span>'],
     facts: { 구성: 'A5 낱장 100장 · 6공 링 바인더', 사건: '연쇄살인 다섯 건', 인원: '1명 이상 (함께 추리 가능)', 시간: '약 12시간 (제한 없음)', 권장: '15세 이상' },
     rewards: [
-      { name: '서울', price: '22,000원', items: ['A5 낱장 100장 (순서를 섞어 담음)', 'A5 6공 링 바인더 1개'] },
+      { name: '서울', price: '18,000원', items: ['A5 낱장 100장 (순서를 섞어 담음)', 'A5 6공 링 바인더 1개'] },
     ],
     shipping: '무료 (제주·도서산간 포함)',
     shipDate: '결제 후 3일 안에 발송 (주말·공휴일 제외)',
     video: 'video/seoul.mp4?v=4',  // '이달의 책' 페이지 첫 영상 (없으면 공통 영상)
-    link: 'https://www.wadiz.io/web/wcomingsoon/rwd/436703',  // '구매하기' 버튼이 가는 곳 (지금 와디즈, 2026-12-16). 자사몰: https://handal.kr/shop_view?idx=23
+    link: 'https://www.wadiz.io/web/campaign/detail/436703',  // '구매하기' 버튼이 가는 곳 (와디즈 펀딩, 2026-12-22 오픈). 자사몰: https://handal.kr/shop_view?idx=23
     shop: 'https://handal.kr/shop_view?idx=23',  // 자사몰 상품 주소
     detail: 'seoul',                       // 자사몰 상품 페이지 상세정보 칸에 넣을 페이지 (pages/seoul.html)
     // 맛보기 낱장 (이달의 책 페이지). 원고가 바뀌면 같이 바꿔 주세요. 문단 하나가 한 줄.
