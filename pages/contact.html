@@ -28,7 +28,8 @@
         <li><b>비닐 포장을 뜯으면 단순 변심 반품이 되지 않습니다.</b></li>
         <li>단순 변심 반품은 <b>받은 날부터 7일 안</b>에 신청해 주세요. 반품 배송비 <b>5,000원은 고객님 부담</b>입니다.</li>
         <li>불량·누락·오배송은 <b>받은 날부터 3개월 안</b>(문제를 안 날부터 30일 안)에 신청해 주세요. 배송비는 한달이 부담합니다.</li>
-        <li>발송 전 취소는 마이페이지에서 바로 할 수 있습니다. 이 신청서는 책을 받으신 뒤에 써 주세요.</li>
+        <li>발송 전 취소는 마이페이지에서 바로 할 수 있습니다. 이 신청서는 <b>배송 완료가 확인된 뒤</b>에 쓸 수 있습니다.</li>
+        <li><b>와디즈에서 후원하신 책</b>은 와디즈 프로젝트 페이지의 메시지로 문의해 주세요.</li>
       </ul>
       <form class="rt-form" id="rtForm" novalidate>
         <label>주문하신 분 이름<input name="name" autocomplete="name" maxlength="30" required></label>
@@ -42,7 +43,7 @@
           <label class="opt"><input type="radio" name="reason" value="오배송"> 다른 상품이 왔어요</label>
         </fieldset>
         <label class="rt-photo">사진 1장 (필수)<input name="photos" type="file" accept="image/*"><small>단순 변심은 비닐 포장이 보이게, 불량·누락·오배송은 문제가 보이게 찍어 주세요. 상품만 나오게 찍어 주세요. 사진은 반품 처리에만 쓰고 180일 뒤 지웁니다.</small></label>
-        <label>자세한 내용 (선택)<textarea name="memo" rows="4" maxlength="500" placeholder="예: 37쪽이 두 장 들어 있고 52쪽이 없어요"></textarea></label>
+        <label>자세한 내용 (선택)<textarea name="memo" rows="4" maxlength="500" placeholder="예: 낱장 한 장이 찢어져 있고, 세어 보니 99장이에요"></textarea></label>
         <input name="website" tabindex="-1" autocomplete="off" class="rt-hp" aria-hidden="true">
         <label class="opt"><input type="checkbox" name="agree"> 위 기준을 확인했고, 반품 처리를 위해 이름·휴대폰 번호·주문 정보·사진을 모으는 데 동의합니다. (보관: 신청일부터 180일)</label>
         <button class="pill dark" type="submit">반품 신청하기</button>
@@ -139,7 +140,7 @@
     if (!rt.name.value.trim() || !rt.phone.value.trim()) return sayLook('이름과 휴대폰 번호를 적어 주세요.');
     rtLook.disabled = true; rtLook.textContent = '조회하는 중입니다…'; sayLook(''); say('');
     try {
-      const r = await fetch(CONTACT.returnApi, { method: 'POST', body: JSON.stringify({ action: 'returnlookup', name: rt.name.value.trim(), phone: rt.phone.value }) }).then(r => r.json());
+      const r = await handalPost({ action: 'returnlookup', name: rt.name.value.trim(), phone: rt.phone.value });
       if (!r.ok) throw new Error(r.error);
       if (!r.orders.length) { rtList.hidden = true; looked = ''; return sayLook(`이 이름과 번호로 찾은 주문이 없습니다. 주문할 때 쓰신 이름과 번호로 다시 조회해 주세요.<br>그래도 없으면 ${kakao}로 반품을 신청해 주세요.`); }
       rtList.querySelector('div').innerHTML = r.orders.map((o, i) => `<label class="opt"><input type="radio" name="pick" value="${esc(o.k)}"${r.orders.length === 1 ? ' checked' : ''}><span class="rt-ord">${(o.name || '한달의 책').split(', ').map(n => `<b>${esc(n)}</b>`).join('')}<span>${esc(o.date)} 주문</span><span>주문번호 끝 ${esc(o.k)}</span></span></label>`).join('');
@@ -160,8 +161,8 @@
     const btn = rt.querySelector('button[type=submit]'); btn.disabled = true; say('보내는 중입니다…');
     try {
       const photos = [await shrink(file)];
-      const r = await fetch(CONTACT.returnApi, { method: 'POST', body: JSON.stringify({ action: 'return', pick: pick.value, name: v('name'),
-        phone: v('phone'), reason, memo: v('memo'), website: rt.website.value, photos }) }).then(r => r.json());
+      const r = await handalPost({ action: 'return', pick: pick.value, name: v('name'),
+        phone: v('phone'), reason, memo: v('memo'), website: rt.website.value, photos });
       if (!r.ok) throw new Error(r.error);
       rt.reset(); rtList.hidden = true; looked = ''; sayLook('');
       say(`신청이 접수되었습니다. (접수번호 ${r.id})<br>확인한 뒤 카카오톡으로 결과를 알려 드립니다.<br>승인되면 한달이 우체국 방문 택배로 수거를 예약해 드립니다. 책은 직접 보내지 말고 안내를 기다려 주세요.`, true);
@@ -189,7 +190,7 @@
     if (!rv.name.value.trim() || !rv.phone.value.trim()) return rvSayLook('이름과 휴대폰 번호를 적어 주세요.');
     rvLook.disabled = true; rvLook.textContent = '조회하는 중입니다…'; rvSayLook(''); rvSay('');
     try {
-      const r = await fetch(CONTACT.returnApi, { method: 'POST', body: JSON.stringify({ action: 'reviewlookup', name: rv.name.value.trim(), phone: rv.phone.value }) }).then(r => r.json());
+      const r = await handalPost({ action: 'reviewlookup', name: rv.name.value.trim(), phone: rv.phone.value });
       if (!r.ok) throw new Error(r.error);
       rvList.querySelector('div').innerHTML = r.orders.map(o => `<label class="opt"><input type="radio" name="pick" value="${esc(o.k)}"${r.orders.length === 1 ? ' checked' : ''}><span class="rt-ord">${(o.name || '한달의 책').split(', ').map(n => `<b>${esc(n)}</b>`).join('')}<span>${esc(o.date)} 주문</span><span>주문번호 끝 ${esc(o.k)}</span></span></label>`).join('');
       rvList.hidden = false; rvLooked = rvWho();
@@ -208,9 +209,9 @@
     if (!rv.final.checked || !rv.agree.checked) return rvSay('필수 체크 두 칸에 체크해 주세요.');
     const btn = rv.querySelector('button[type=submit]'); btn.disabled = true; rvSay('보내는 중입니다…');
     try {
-      const r = await fetch(CONTACT.returnApi, { method: 'POST', body: JSON.stringify({ action: 'review', pick: pick.value, name: rv.name.value.trim(),
+      const r = await handalPost({ action: 'review', pick: pick.value, name: rv.name.value.trim(),
         phone: rv.phone.value, review: rv.review.value.trim(), level: rv.level.value, took: rv.took.value, guess: rv.guess.value.trim(), news: rv.news.checked,
-        website: rv.website.value, agree: true, photos: [await shrink(file)] }) }).then(r => r.json());
+        website: rv.website.value, agree: true, photos: [await shrink(file)] });
       if (!r.ok) throw new Error(r.error);
       rv.reset(); rvList.hidden = true; rvLooked = ''; rvSayLook(''); rvCount.textContent = '0 / 20자';
       rvSay('리뷰가 접수되었습니다. 고맙습니다.<br>자사몰 주문이면 확인한 뒤 적립금 1,500원을 넣어 드립니다.', true); rvAfter.hidden = false;

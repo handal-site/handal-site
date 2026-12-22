@@ -11,6 +11,12 @@
   window.__handalOn = true;
   const BASE = window.__handalBase = document.currentScript.src.replace(/[^/]*$/, '');
 
+  // 구글시트 웹 앱에 보내고 답을 받음 (문의·정답 페이지). 구글이 오류 화면을 주거나 연결이 끊기면 영어 오류 대신 한국어로 (2026-12-22)
+  window.handalPost = async body => {
+    try { return JSON.parse(await (await fetch(CONTACT.returnApi, { method: 'POST', body: JSON.stringify(body) })).text()); }
+    catch (e) { throw new Error('지금 잠시 연결이 되지 않습니다. 조금 뒤 다시 눌러 주세요.'); }
+  };
+
   // 아임웹이 위젯을 화면에 그릴 때까지 기다렸다가 시작.
   // PC 위젯과 모바일 위젯이 한 페이지에 함께 있어도 각각 채웁니다.
   // 아임웹 PC 위젯은 격리된 상자(shadow root) 안에 그려져서, 그 안까지 찾아봅니다.
