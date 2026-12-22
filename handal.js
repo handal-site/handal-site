@@ -52,8 +52,8 @@
     add('script', { src: BASE + 'assets/faq.js?v=' + Date.now() }), // 자주 묻는 질문 (문의 페이지·검색)
   ]);
   // 휴대폰: 아임웹 카카오 '문의' 버튼은 글자를 빼고 말풍선만 (구매 버튼을 가려서). 구매 막대가 있는 페이지에선 그 위로
-  document.head.append(Object.assign(document.createElement('style'), { textContent: '@media(max-width:900px){#kakao-talk-channel-chat-button{width:48px!important;height:48px!important;overflow:hidden!important;border-radius:50%!important}'
-    + '#kakao-talk-channel-chat-button img{width:84px!important;height:48px!important;max-width:none!important}.hd-buybar #kakao-talk-channel-chat-button{bottom:84px!important}.hd-buybar body{padding-bottom:70px}}' }));
+  document.head.append(Object.assign(document.createElement('style'), { textContent: '@media(max-width:900px){#kakao-talk-channel-chat-button{width:48px!important;height:48px!important;overflow:hidden!important;border-radius:50%!important;background:#FFE900!important}'
+    + '#kakao-talk-channel-chat-button img{width:84px!important;height:48px!important;max-width:none!important;clip-path:inset(0 47px 0 10px)}.hd-buybar #kakao-talk-channel-chat-button{bottom:84px!important}.hd-buybar body{padding-bottom:70px}}' }));
   // 자사몰 상품 페이지(shop_view?idx=…): books.js에서 link가 이 상품인 책을 찾아
   // 아임웹 상세정보 칸(PC·모바일)을 그 책의 detail 페이지로 바꿔 채움. 아임웹 칸에 쓴 글은 가려짐
   const idx = location.pathname === '/shop_view' && new URLSearchParams(location.search).get('idx');
