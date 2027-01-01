@@ -88,7 +88,7 @@
 <script>
   info.innerHTML = [['E-MAIL', `<a href="mailto:${CONTACT.email}">${CONTACT.email}</a>`],
     ['KAKAOTALK', `<a href="${CONTACT.kakaoLink}" target="_blank" rel="noopener">${CONTACT.kakao}</a>`],
-    ['HOURS', '평일 09:00 – 18:00 (주말·공휴일 휴무)']]
+    ['HOURS', '24시간 이내 답변']]
     .map(([k, v]) => `<div><b>${k}</b><span>${v}</span></div>`).join('');
   // 자주 묻는 질문: assets/faq.js 에서 고칩니다.
   const FAQ = FAQS();
