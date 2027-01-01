@@ -62,10 +62,14 @@
     + '#kakao-talk-channel-chat-button img{width:84px!important;height:48px!important;max-width:none!important;clip-path:inset(0 47px 0 10px)}.hd-buybar #kakao-talk-channel-chat-button{bottom:84px!important}.hd-buybar body{padding-bottom:70px}}' }));
   // 자사몰 상품 페이지(shop_view?idx=…): books.js에서 link가 이 상품인 책을 찾아
   // 아임웹 상세정보 칸(PC·모바일)을 그 책의 detail 페이지로 바꿔 채움. 아임웹 칸에 쓴 글은 가려짐
-  const idx = location.pathname === '/shop_view' && new URLSearchParams(location.search).get('idx');
+  // 주소 모양 셋을 모두 알아봄: /shop_view?idx=23 · /shop_view/?idx=23 (검색 대표 주소) · /shop_view/23 (사이트맵)
+  const at = location.pathname.match(/^\/shop_view(?:\/(\d+))?\/?$/);
+  const idx = at && (at[1] || new URLSearchParams(location.search).get('idx'));
+  let sellAt; // 이 책을 파는 곳이 아임웹이 아닐 때 그 주소 (books.js의 link)
   const shop = () => idx && loadShared().then(() => {
     const book = typeof BOOKS !== 'undefined' && BOOKS.find(b => b.detail && new URL(b.shop || b.link, location.href).searchParams.get('idx') === idx);
     if (!book) return;
+    if (new URL(book.link, location.href).host !== location.host) sellAt = book.link;
     document.querySelectorAll('.shop_view_body').forEach(body => {
       if (!body.children.length || body.querySelector('#handal')) return; // 아임웹이 아직 안 채웠거나 이미 넣음
       body.replaceChildren(Object.assign(document.createElement('div'), { id: 'handal' }));
@@ -73,6 +77,12 @@
       mount(body.firstChild);
     });
   });
+  // link가 다른 곳(와디즈)이면 아임웹 구매하기·장바구니도 그리로 보냄. link를 이 쇼핑몰로 바꾸면 아임웹 결제로 돌아옴 (2027-01-01: 여기서 따로 결제한 주문이 생겨서)
+  if (idx) document.addEventListener('click', e => {
+    if (!sellAt || !e.target.closest('.buy_btns .buy, .buy_btns .cart, .buy_btns .defualt-cart')) return; // defualt: 아임웹 오타 그대로
+    e.preventDefault(); e.stopImmediatePropagation();
+    location.href = sellAt;
+  }, true);
   if (idx) add('link', { rel: 'stylesheet', href: BASE + 'assets/shop.css?v=' + Date.now() }); // 상품 페이지 위쪽(아임웹 부분) 모양
   // 구매평·Q&A가 0개면 탭과 칸을 숨김 (빈 칸이 오히려 손해). 하나라도 생기면 저절로 다시 보임
   const hideEmpty = () => { for (const k of ['review', 'qna']) {
